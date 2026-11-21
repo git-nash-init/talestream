@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --surface: #121212;
+  --surface-2: #1c1c1e;
+  --border: #2a2a2d;
+  --fg: #ffffff;
+  --muted: #9a9aa0;
+  --accent: #e50914;
+  --accent-hover: #ff2a35;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Micro-interaction utilities (shared by every page) ---------- */
+
+/* card: lift + soft glow, poster zooms inside its frame */
+.hover-card {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.hover-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 14px 30px -10px rgb(229 9 20 / 0.35);
+}
+.hover-card .poster-img {
+  transition: transform 0.5s var(--ease);
+}
+.hover-card:hover .poster-img {
+  transform: scale(1.08);
+}
+.hover-card .play-fab {
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.hover-card:hover .play-fab {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* text link underline slide */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease);
+}
+.hover-underline:hover::after,
+.hover-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* buttons: press + shine */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease),
+    box-shadow 0.15s var(--ease), color 0.15s var(--ease);
+}
+.btn:active {
+  transform: scale(0.95);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 0 4px rgb(229 9 20 / 0.25);
+}
+.btn-ghost {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.btn-ghost:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+/* icon buttons: round highlight + tiny pop */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.5rem;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.icon-btn:hover {
+  background: rgb(255 255 255 / 0.12);
+  transform: scale(1.1);
+}
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* chips / pills */
+.chip {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+.chip:hover {
+  background: var(--surface-2);
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+.chip[data-active="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* skeleton shimmer + entrance */
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #151515 25%, #232323 50%, #151515 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 0.5rem;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.4s var(--ease) both;
+}
+
+/* hide scrollbars on horizontal shelves */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

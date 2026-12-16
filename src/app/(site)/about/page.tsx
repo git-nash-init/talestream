@@ -15,7 +15,7 @@ export default function AboutPage() {
         <div className="mt-6 max-w-[65ch] space-y-5 leading-relaxed text-muted">
           <p>
             TaleStream brings audiobooks, audio series, short video shows and one-minute bytes into
-            one catalogue. You can browse without an account. Sign in with Google to keep your likes,
+            one catalogue. You can browse without an account. Sign in to keep your likes,
             saves and your place in each show.
           </p>
           <p>

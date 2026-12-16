@@ -19,8 +19,9 @@ export default function PrivacyPage() {
             we collect, why, how long we keep it, and how to ask for a copy or for deletion.
           </p>
           <p>
-            For now, signing in with Google shares your name, email address and profile picture with
-            TaleStream. Your likes, saves and viewing progress are stored against that account.
+            For now, creating an account with an email and password stores your name, your email address
+            and a scrambled (hashed) copy of your password. Signing in with Google shares your name,
+            email address and profile picture with TaleStream. Your likes, saves and viewing progress are stored against that account.
           </p>
           <p>
             Questions are welcome, but the contact form is not connected yet.

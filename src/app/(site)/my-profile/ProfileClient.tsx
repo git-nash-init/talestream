@@ -240,7 +240,7 @@ export default function ProfileClient() {
               <p className="mt-1 text-[15px] text-muted">Sign in to keep your place and library on every device.</p>
             </div>
             <Link href="/login?next=%2Fmy-profile" className="btn btn-primary">
-              Continue with Google
+              Sign in
             </Link>
           </div>
         )}

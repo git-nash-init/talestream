@@ -1,6 +1,6 @@
 "use client";
 /**
- * Client hook for the signed-in viewer (Google). One shared fetch of GET /api/me per page
+ * Client hook for the signed-in viewer. One shared fetch of GET /api/me per page
  * load, shared across every component that uses the hook.
  *
  *   const { viewer, loading, signOut, refresh } = useViewer();

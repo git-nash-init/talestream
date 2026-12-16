@@ -15,7 +15,7 @@ const faqs = [
   {
     question: "Do I need an account?",
     answer:
-      "No. You can browse, listen and watch without signing in. Sign in with Google to save likes, saves and your progress.",
+      "No. You can browse, listen and watch without signing in. Sign in to save likes, saves and your progress.",
   },
   {
     question: "Is my progress saved?",

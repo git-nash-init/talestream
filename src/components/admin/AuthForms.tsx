@@ -64,8 +64,10 @@ function PasswordField({
   );
 }
 
+// The actions are wrapped in client functions so a submit made before hydration is held and replayed by React;
+// a native post to a partially prerendered page comes back blank (see LoginCard).
 export function LoginForm({ next }: { next: string }) {
-  const [state, action, pending] = useActionState<AuthFormState, FormData>(loginAction, null);
+  const [state, action, pending] = useActionState<AuthFormState, FormData>((prev, fd) => loginAction(prev, fd), null);
   return (
     <form action={action} className="glass space-y-5 p-6 md:p-8">
       <div>
@@ -101,7 +103,7 @@ function strength(pw: string): { score: number; label: string } {
 }
 
 export function SetupForm() {
-  const [state, action, pending] = useActionState<AuthFormState, FormData>(setupAction, null);
+  const [state, action, pending] = useActionState<AuthFormState, FormData>((prev, fd) => setupAction(prev, fd), null);
   const [pw, setPw] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
   const st = strength(pw);

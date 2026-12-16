@@ -7,7 +7,7 @@ TaleStream is a streaming app for audiobooks, audio series, short video shows an
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript
 - Tailwind CSS v4 with CSS-variable design tokens for dark and light themes; Fraunces and Hanken Grotesk fonts
 - MySQL 8 or MariaDB 10.6+ through `mysql2` (no ORM). The schema lives in `migrations/`.
-- Google sign-in for viewers; email and password (bcrypt) for admins
+- Email and password (bcrypt) for viewers and admins; optional Google sign-in for viewers, shown when its keys are set
 - Media files stored on disk under `STORAGE_DIR` and streamed from `/api/media/[id]` with HTTP Range support
 
 ## Local development

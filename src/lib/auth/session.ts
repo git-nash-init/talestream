@@ -39,9 +39,10 @@ export async function viewerFromToken(token: string | undefined | null): Promise
       avatar_url: string | null;
       is_subscriber: number;
     }>(
-      // A viewer whose (Google-verified) email belongs to an admin watches everything for free.
+      // A viewer whose Google-verified email belongs to an admin watches everything for free.
+      // Emails typed at password sign-up are unverified, so they never count here.
       `SELECT u.id, u.name, u.email, u.avatar_url,
-              (u.is_subscriber = 1 OR (u.email IS NOT NULL AND EXISTS (SELECT 1 FROM admins a WHERE a.email = LOWER(u.email)))) AS is_subscriber
+              (u.is_subscriber = 1 OR (u.google_sub IS NOT NULL AND u.email IS NOT NULL AND EXISTS (SELECT 1 FROM admins a WHERE a.email = LOWER(u.email)))) AS is_subscriber
          FROM sessions s JOIN users u ON u.id = s.user_id
         WHERE s.token_hash = ? AND s.user_id IS NOT NULL AND s.expires_at > UTC_TIMESTAMP()
         LIMIT 1`,
@@ -80,7 +81,7 @@ export async function adminFromToken(token: string | undefined | null): Promise<
   }
 }
 
-/** Current signed-in viewer (Google), or null. Deduplicated per request. */
+/** Current signed-in viewer, or null. Deduplicated per request. */
 export const getViewer = cache(async (): Promise<ViewerDTO | null> => {
   const jar = await cookies();
   return viewerFromToken(jar.get(VIEWER_COOKIE)?.value);

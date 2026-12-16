@@ -16,7 +16,7 @@ export default function ViewersTable({ viewers, filtered }: { viewers: AdminView
         <EmptyState
           icon={<Users size={22} aria-hidden />}
           title={filtered ? "No viewers match" : "No viewers yet"}
-          body={filtered ? "Try a different name or email, or clear the filters." : "People appear here after they sign in with Google on the site."}
+          body={filtered ? "Try a different name or email, or clear the filters." : "People appear here after they create an account or sign in on the site."}
         />
       </div>
     );

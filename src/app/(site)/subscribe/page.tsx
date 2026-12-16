@@ -18,7 +18,7 @@ const perMonth = (p: Plan) => Math.round(p.price / p.months);
 
 const POINTS = [
   "Every paid episode opens. The first episodes of each show stay free for everyone.",
-  "Your place in each episode follows you across devices when you sign in with Google.",
+  "Your place in each episode follows you across devices when you sign in.",
 ];
 
 export default function SubscribePage() {

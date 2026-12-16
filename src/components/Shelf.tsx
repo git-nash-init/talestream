@@ -1,55 +1,48 @@
-"use client";
-import { useRef } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ShowCard from "./ShowCard";
+import Rail from "./SeeAll/Rail";
 import type { Show } from "@/lib/types";
 
+type ShelfShow = Show & { coverUrl?: string | null };
+
+/** A titled, swipeable row of poster cards. Server component; the rail itself is the client part. */
 export default function Shelf({
   title,
+  subtitle,
   shows,
   ranked = false,
   seeAllHref,
 }: {
   title: string;
-  shows: Show[];
+  subtitle?: string;
+  shows: ShelfShow[];
   ranked?: boolean;
   seeAllHref?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const scroll = (dir: number) => ref.current?.scrollBy({ left: dir * 480, behavior: "smooth" });
   if (!shows.length) return null;
   return (
-    <section className="group/shelf fade-up px-4 py-4 md:px-8">
-      <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-lg font-bold md:text-xl">{title}</h2>
+    <section className="mx-auto w-full max-w-[1600px] px-4 py-4 sm:px-6 sm:py-5 lg:px-10" aria-label={title}>
+      <div className="mb-2 flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold leading-tight tracking-[-0.02em]">{title}</h2>
+          {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
+        </div>
         {seeAllHref && (
-          <Link href={seeAllHref} className="hover-underline text-sm text-muted hover:text-fg">
+          <Link
+            href={seeAllHref}
+            className="group/see -mr-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium text-muted transition-colors hover:text-fg"
+          >
             See all
+            <ArrowRight size={15} className="transition-transform duration-300 group-hover/see:translate-x-0.5" />
           </Link>
         )}
       </div>
-      <div className="relative">
-        <button
-          aria-label="Scroll left"
-          onClick={() => scroll(-1)}
-          className="icon-btn absolute -left-3 top-1/3 z-10 hidden bg-black/70 opacity-0 transition-opacity group-hover/shelf:opacity-100 md:inline-flex"
-        >
-          <ChevronLeft />
-        </button>
-        <div ref={ref} className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth py-2">
-          {shows.map((s, i) => (
-            <ShowCard key={s.slug} show={s} rank={ranked ? i + 1 : undefined} />
-          ))}
-        </div>
-        <button
-          aria-label="Scroll right"
-          onClick={() => scroll(1)}
-          className="icon-btn absolute -right-3 top-1/3 z-10 hidden bg-black/70 opacity-0 transition-opacity group-hover/shelf:opacity-100 md:inline-flex"
-        >
-          <ChevronRight />
-        </button>
-      </div>
+      <Rail label={title}>
+        {shows.map((s, i) => (
+          <ShowCard key={s.slug} show={s} rank={ranked ? i + 1 : undefined} />
+        ))}
+      </Rail>
     </section>
   );
 }

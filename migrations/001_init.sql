@@ -1,0 +1,165 @@
+-- TaleStream schema v1 (MySQL 8 / MariaDB 10.6+ compatible). Idempotent.
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS schema_migrations (
+  name VARCHAR(100) PRIMARY KEY,
+  applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------- people ----------
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  google_sub VARCHAR(64) NULL UNIQUE,
+  email VARCHAR(255) NULL,
+  name VARCHAR(120) NOT NULL,
+  avatar_url VARCHAR(500) NULL,
+  is_subscriber TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_login_at TIMESTAMP NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  role ENUM('owner','editor') NOT NULL DEFAULT 'editor',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_login_at TIMESTAMP NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- session token is stored as sha256 hex; the raw token lives only in the cookie
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash CHAR(64) PRIMARY KEY,
+  user_id BIGINT UNSIGNED NULL,
+  admin_id BIGINT UNSIGNED NULL,
+  expires_at DATETIME NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_sess_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_sess_admin FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE,
+  INDEX idx_sess_exp (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------- media ----------
+-- Files live on disk under STORAGE_DIR/<rel_path>. stored_name is the managed (renamable) file name.
+CREATE TABLE IF NOT EXISTS media_files (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  kind ENUM('audio','video','image') NOT NULL,
+  original_name VARCHAR(255) NOT NULL,
+  stored_name VARCHAR(255) NOT NULL,
+  rel_path VARCHAR(500) NOT NULL UNIQUE,
+  mime VARCHAR(100) NOT NULL,
+  size_bytes BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  duration_sec INT UNSIGNED NULL,
+  sha256 CHAR(64) NULL,
+  status ENUM('uploading','ready','deleted') NOT NULL DEFAULT 'uploading',
+  uploaded_by BIGINT UNSIGNED NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_media_kind (kind, status),
+  INDEX idx_media_sha (sha256)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------- catalog ----------
+CREATE TABLE IF NOT EXISTS genres (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(60) NOT NULL UNIQUE,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  sort_order INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shows (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(160) NOT NULL UNIQUE,
+  title VARCHAR(200) NOT NULL,
+  description TEXT NOT NULL,
+  kind ENUM('audiobook','original','tv','byte') NOT NULL DEFAULT 'original',
+  language VARCHAR(20) NOT NULL DEFAULT 'Hindi',
+  rating DECIMAL(2,1) NOT NULL DEFAULT 4.0,
+  plays INT UNSIGNED NOT NULL DEFAULT 0,
+  is_free TINYINT(1) NOT NULL DEFAULT 1,
+  is_new TINYINT(1) NOT NULL DEFAULT 0,
+  hue SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  episode_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 8,
+  cover_media_id BIGINT UNSIGNED NULL,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_show_cover FOREIGN KEY (cover_media_id) REFERENCES media_files(id) ON DELETE SET NULL,
+  INDEX idx_show_list (status, kind),
+  INDEX idx_show_new (status, created_at),
+  FULLTEXT KEY ft_show (title, description)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS show_genres (
+  show_id BIGINT UNSIGNED NOT NULL,
+  genre_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (show_id, genre_id),
+  CONSTRAINT fk_sg_show FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE,
+  CONSTRAINT fk_sg_genre FOREIGN KEY (genre_id) REFERENCES genres(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS episodes (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  show_id BIGINT UNSIGNED NOT NULL,
+  number INT UNSIGNED NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  duration_sec INT UNSIGNED NOT NULL DEFAULT 0,
+  is_free TINYINT(1) NOT NULL DEFAULT 1,
+  media_id BIGINT UNSIGNED NULL,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_ep (show_id, number),
+  CONSTRAINT fk_ep_show FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE,
+  CONSTRAINT fk_ep_media FOREIGN KEY (media_id) REFERENCES media_files(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------- viewer activity ----------
+CREATE TABLE IF NOT EXISTS likes (
+  user_id BIGINT UNSIGNED NOT NULL,
+  show_id BIGINT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, show_id),
+  CONSTRAINT fk_like_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_like_show FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS saves (
+  user_id BIGINT UNSIGNED NOT NULL,
+  show_id BIGINT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, show_id),
+  CONSTRAINT fk_save_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_save_show FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS progress (
+  user_id BIGINT UNSIGNED NOT NULL,
+  show_id BIGINT UNSIGNED NOT NULL,
+  episode_number INT UNSIGNED NOT NULL DEFAULT 1,
+  position_sec INT UNSIGNED NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, show_id),
+  CONSTRAINT fk_prog_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_prog_show FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------- ops ----------
+CREATE TABLE IF NOT EXISTS audit_log (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  actor_type ENUM('admin','user','system') NOT NULL,
+  actor_id BIGINT UNSIGNED NULL,
+  action VARCHAR(60) NOT NULL,
+  target VARCHAR(120) NULL,
+  meta TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_audit (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(64) NOT NULL,
+  scope VARCHAR(20) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_la (ip, scope, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

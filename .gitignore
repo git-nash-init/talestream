@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the placeholder env template in git
+!.env.example
+
+# local media storage (production uses STORAGE_DIR outside the deploy folder)
+.storage/
+
+# generated source images (the ones in use are copied to public/images by scripts/sync-bundled-images.mjs)
+/images-and-banners/

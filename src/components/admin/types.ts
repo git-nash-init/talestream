@@ -130,6 +130,8 @@ export interface AdminViewer {
   email: string | null;
   avatarUrl: string | null;
   isSubscriber: boolean;
+  /** ISO end of the paid time while it is running, else null. */
+  premiumUntil: string | null;
   createdAt: string;
   lastLoginAt: string | null;
 }

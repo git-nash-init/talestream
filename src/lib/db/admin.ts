@@ -64,6 +64,9 @@ function toId(v: unknown, label = "Item"): number {
   return n;
 }
 
+/** Access from the admin switch, or from paid time that is still running (columns of `users`). */
+const IS_PREMIUM = "(is_subscriber = 1 OR COALESCE(premium_until > UTC_TIMESTAMP(), 0))";
+
 function toBool(v: unknown): 0 | 1 {
   return v === true || v === 1 || v === "1" || v === "true" ? 1 : 0;
 }
@@ -162,7 +165,7 @@ export async function getAdminStats(): Promise<AdminStats & { recentUploads: Med
          (SELECT COUNT(*) FROM episodes) AS episodes,
          (SELECT COUNT(*) FROM media_files WHERE status = 'ready') AS media,
          (SELECT COUNT(*) FROM users) AS viewers,
-         (SELECT COUNT(*) FROM users WHERE is_subscriber = 1) AS subscribers`,
+         (SELECT COUNT(*) FROM users WHERE ${IS_PREMIUM}) AS subscribers`,
     ),
     query<{ kind: "audio" | "video" | "image"; bytes: string | number }>(
       "SELECT kind, COALESCE(SUM(size_bytes), 0) AS bytes FROM media_files WHERE status = 'ready' GROUP BY kind",
@@ -980,8 +983,7 @@ export async function listViewers(
     params.push(like, like);
   }
   if (opts.subscriber !== undefined) {
-    where.push("is_subscriber = ?");
-    params.push(opts.subscriber ? 1 : 0);
+    where.push(opts.subscriber ? IS_PREMIUM : `NOT ${IS_PREMIUM}`);
   }
   const w = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const [rows, total] = await Promise.all([
@@ -991,10 +993,12 @@ export async function listViewers(
       email: string | null;
       avatar_url: string | null;
       is_subscriber: number;
+      premium_until: Date | string | null;
       created_at: Date | string;
       last_login_at: Date | string | null;
     }>(
-      `SELECT id, name, email, avatar_url, is_subscriber, created_at, last_login_at
+      `SELECT id, name, email, avatar_url, ${IS_PREMIUM} AS is_subscriber,
+              IF(premium_until > UTC_TIMESTAMP(), premium_until, NULL) AS premium_until, created_at, last_login_at
          FROM users ${w} ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?`,
       [...params, limit, offset],
     ),
@@ -1007,6 +1011,7 @@ export async function listViewers(
       email: r.email,
       avatarUrl: r.avatar_url,
       isSubscriber: !!r.is_subscriber,
+      premiumUntil: isoOrNull(r.premium_until),
       createdAt: iso(r.created_at),
       lastLoginAt: isoOrNull(r.last_login_at),
     })),
@@ -1014,10 +1019,11 @@ export async function listViewers(
   };
 }
 
+/** On gives access with no end date. Off ends all access, including time the viewer paid for (e.g. after a refund). */
 export async function setSubscriber(userId: number, on: boolean): Promise<{ name: string }> {
   const uid = toId(userId, "Viewer");
   const u = await queryOne<{ name: string }>("SELECT name FROM users WHERE id = ?", [uid]);
   if (!u) throw new AdminError("That viewer no longer exists.");
-  await exec("UPDATE users SET is_subscriber = ? WHERE id = ?", [toBool(on), uid]);
+  await exec(on ? "UPDATE users SET is_subscriber = 1 WHERE id = ?" : "UPDATE users SET is_subscriber = 0, premium_until = NULL WHERE id = ?", [uid]);
   return u;
 }

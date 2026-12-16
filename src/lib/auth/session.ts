@@ -38,11 +38,13 @@ export async function viewerFromToken(token: string | undefined | null): Promise
       email: string | null;
       avatar_url: string | null;
       is_subscriber: number;
+      premium_until: Date | null;
     }>(
       // A viewer whose Google-verified email belongs to an admin watches everything for free.
       // Emails typed at password sign-up are unverified, so they never count here.
       `SELECT u.id, u.name, u.email, u.avatar_url,
-              (u.is_subscriber = 1 OR (u.google_sub IS NOT NULL AND u.email IS NOT NULL AND EXISTS (SELECT 1 FROM admins a WHERE a.email = LOWER(u.email)))) AS is_subscriber
+              (u.is_subscriber = 1 OR COALESCE(u.premium_until > UTC_TIMESTAMP(), 0) OR (u.google_sub IS NOT NULL AND u.email IS NOT NULL AND EXISTS (SELECT 1 FROM admins a WHERE a.email = LOWER(u.email)))) AS is_subscriber,
+              IF(u.is_subscriber = 0 AND u.premium_until > UTC_TIMESTAMP(), u.premium_until, NULL) AS premium_until
          FROM sessions s JOIN users u ON u.id = s.user_id
         WHERE s.token_hash = ? AND s.user_id IS NOT NULL AND s.expires_at > UTC_TIMESTAMP()
         LIMIT 1`,
@@ -55,6 +57,7 @@ export async function viewerFromToken(token: string | undefined | null): Promise
       email: row.email ?? null,
       avatarUrl: row.avatar_url ?? null,
       isSubscriber: Boolean(Number(row.is_subscriber)),
+      premiumUntil: row.premium_until ? new Date(row.premium_until).toISOString() : null,
     };
   } catch (e) {
     logErr("viewer lookup", e);

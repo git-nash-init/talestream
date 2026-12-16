@@ -98,3 +98,16 @@ src/
     filenames.ts   upload filename parsing and slugs
     storage.ts     media storage on disk
 ```
+
+## Payments (Easebuzz)
+
+Premium is bought at `/subscribe`. Set `EASEBUZZ_MERCHANT_KEY`, `EASEBUZZ_SALT` and `EASEBUZZ_ENV=prod`; without a key and salt, buying is off.
+
+- Plans and prices: `src/lib/payments/plans.ts`. A plan is paid once and doesn't renew.
+- Premium is added only after the server asks Easebuzz about the order (`settlePayment` in `src/lib/payments/payments.ts`). The return address and webhook only say which order to check.
+- Webhook address for the Easebuzz dashboard: `<APP_URL>/api/payments/easebuzz/webhook`. Without it, unpaid orders from the last day are rechecked every few minutes.
+- Refunds are made in the Easebuzz dashboard. Afterwards, turn the viewer off in Admin > Viewers.
+
+## Admin logins
+
+`node scripts/admin-sql.mjs someone@example.com` prints the SQL that creates an admin or resets a password. Run that SQL in phpMyAdmin.

@@ -30,6 +30,13 @@ export async function register() {
     }
   }
 
+  // Orders whose buyer never came back to the site.
+  try {
+    (await import("./lib/payments/payments")).watchOpenPayments();
+  } catch (e) {
+    console.error(`[payments] could not start the recheck: ${e instanceof Error ? e.message : "unknown"}`);
+  }
+
   // Video pipeline (docs/VIDEO.md): fire-and-forget so startup is never delayed.
   void startVideoPipeline();
 }

@@ -13,7 +13,7 @@ export async function GET() {
   const admin = await getAdmin();
   if (admin) {
     return json(
-      { viewer: { id: 0, name: "Admin", email: admin.email, avatarUrl: null, isSubscriber: true } },
+      { viewer: { id: 0, name: "Admin", email: admin.email, avatarUrl: null, isSubscriber: true, premiumUntil: null } },
       200,
       { Vary: "Cookie" },
     );

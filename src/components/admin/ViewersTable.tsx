@@ -76,6 +76,7 @@ function ViewerRow({ v }: { v: AdminViewer }) {
           <div className="min-w-0">
             <p className="truncate font-semibold">{v.name}</p>
             <p className="truncate text-[0.8125rem] text-muted">{v.email ?? "No email on file"}</p>
+            {v.premiumUntil && <p className="text-[0.8125rem] text-muted">Paid until {formatDate(v.premiumUntil)}</p>}
           </div>
         </div>
         <p className="text-sm tabular-nums text-muted">

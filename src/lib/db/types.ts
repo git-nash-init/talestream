@@ -82,6 +82,8 @@ export interface ViewerDTO {
   email: string | null;
   avatarUrl: string | null;
   isSubscriber: boolean;
+  /** ISO end of the paid time while it is running; null for free viewers and for access without an end date. */
+  premiumUntil: string | null;
 }
 
 export interface AdminDTO {

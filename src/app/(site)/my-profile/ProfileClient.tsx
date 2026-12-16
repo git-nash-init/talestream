@@ -224,6 +224,11 @@ export default function ProfileClient() {
             {viewer.isSubscriber ? (
               <span className="glass-pill inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium">
                 <Crown size={16} strokeWidth={1.75} className="text-accent" /> Premium
+                {viewer.premiumUntil && (
+                  <span className="font-normal text-muted">
+                    until {new Date(viewer.premiumUntil).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                  </span>
+                )}
               </span>
             ) : (
               <Link href="/subscribe" className="btn btn-ghost">

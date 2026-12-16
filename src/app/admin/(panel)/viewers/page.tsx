@@ -24,7 +24,7 @@ export default async function ViewersPage({ searchParams }: { searchParams: Prom
       <PageHeader
         crumbs={[{ label: "Viewers" }]}
         title="Viewers"
-        subtitle={`${plural(total, "person", "people")}${q || subRaw ? " match" : " signed in so far"}. Turn Subscribed on for anyone who has paid, so they can hear the paid episodes.`}
+        subtitle={`${plural(total, "person", "people")}${q || subRaw ? " match" : " signed in so far"}. People who pay on the site are subscribed automatically. Use the switch to give someone free access, or to end it.`}
       />
       <div className="mb-4">
         <SearchFilterBar

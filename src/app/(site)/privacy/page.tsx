@@ -24,6 +24,11 @@ export default function PrivacyPage() {
             email address and profile picture with TaleStream. Your likes, saves and viewing progress are stored against that account.
           </p>
           <p>
+            When you buy Premium, your name, email address, phone number and the amount go to Easebuzz,
+            the company that handles the payment. You enter your card or UPI details on their page, and
+            they never reach TaleStream. We keep a record of each order, but not your phone number.
+          </p>
+          <p>
             Questions are welcome, but the contact form is not connected yet.
           </p>
         </div>

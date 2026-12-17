@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Devanagari, Anek_Latin, Rozha_One } from "next/font/google";
 import "./globals.css";
+import { TimeMachineScroll } from "../components/TimeMachineScroll";
 
 // Display: Rozha One, the fat poster face, drawn for Latin and Devanagari together. Text: Anek, the same in both scripts.
 const display = Rozha_One({ variable: "--f-display", weight: "400", subsets: ["latin", "devanagari"], display: "swap" });
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TimeMachineScroll />
+        {children}
+      </body>
     </html>
   );
 }

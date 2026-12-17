@@ -39,6 +39,7 @@ export default function LoginCard({ googleEnabled }: { googleEnabled: boolean })
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
+  const buying = next.startsWith("/pricing?buy=");
   const err = params.get("error");
   const { viewer, loading } = useViewer();
   const [mode, setMode] = useState<Mode>("in");
@@ -51,10 +52,12 @@ export default function LoginCard({ googleEnabled }: { googleEnabled: boolean })
   return (
     <Shell>
       <h1 className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
-        Pick up the story where you left it
+        {buying ? "Sign in to get Premium" : "Pick up the story where you left it"}
       </h1>
       <p className="mt-4 leading-relaxed text-muted">
-        Sign in to keep your place in every episode, and your saved and liked shows, on every device.
+        {buying
+          ? "Premium is added to your account, so it works on every device you sign in on. After you sign in, you go straight to payment."
+          : "Sign in to keep your place in every episode, and your saved and liked shows, on every device."}
       </p>
 
       {err && (

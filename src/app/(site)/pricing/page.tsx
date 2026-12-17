@@ -22,7 +22,7 @@ const COMPARE: { what: string; free: boolean }[] = [
 ];
 
 const STEPS = [
-  { title: "Choose a plan", body: "Sign in first, so Premium is added to the right account." },
+  { title: "Press Buy on a plan", body: "If you aren't signed in, you sign in first and come straight back, so Premium is added to the right account." },
   { title: "Pay on Easebuzz", body: "The payment happens on Easebuzz's own page. TaleStream never sees your card or bank details." },
   { title: "Start watching", body: "You come back here, and the locked episodes open as soon as the payment is confirmed." },
 ];

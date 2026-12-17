@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { getViewer } from "@/lib/auth/session";
 import { isTxnId, ownsPayment, settlePayment } from "@/lib/payments/payments";
@@ -28,6 +29,8 @@ export default function PaymentDonePage(props: Props) {
 
 // The links that follow a change of plan are plain <a>: a full page load picks the new plan up everywhere.
 async function Result({ searchParams }: Props) {
+  // a real request only: never check or settle a payment while Next prerenders or prefetches this page
+  await connection();
   const { order } = await searchParams;
   const viewer = await getViewer();
   if (!viewer) {

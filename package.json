@@ -1,6 +1,7 @@
 {
   "name": "video-stream",
   "version": "0.1.0",
+  "homepage": "https://talestream.creatorbyte.in",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -11,7 +11,7 @@ export default function AboutPage() {
     <TextPage title="About TaleStream">
         <Prose>
           <p>
-            TaleStream brings audiobooks, audio series, short video shows and one-minute bytes into
+            TaleStream brings short video series, original stories and one-minute bytes into
             one catalogue. You can browse without an account. Sign in to keep your likes,
             saves and your place in each show.
           </p>

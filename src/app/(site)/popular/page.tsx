@@ -21,7 +21,7 @@ async function PopularContent() {
   if (all.length === 0) {
     return (
       <div className="mx-auto min-h-[55dvh] max-w-[1600px] px-4 pt-10 sm:px-6 lg:px-10">
-        <EmptyState title="The shelves are being stocked" hint="New audiobooks and series are on their way. Check back soon." />
+        <EmptyState title="The shelves are being stocked" hint="New series are on their way. Check back soon." />
       </div>
     );
   }

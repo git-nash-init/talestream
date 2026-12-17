@@ -178,7 +178,7 @@ export default function SearchBox({
     <div>
       <BrowseStyles />
       <h1 className="page-title mx-auto w-full max-w-[1600px] px-4 pt-8 sm:px-6 md:pt-12 lg:px-10">{title}</h1>
-      <div className="sticky top-[var(--topnav-h,4rem)] z-30 mx-auto max-w-[1600px] bg-bg px-4 py-4 sm:px-6 lg:px-10">
+      <div className="pointer-events-none sticky top-[var(--bar-top,4rem)] z-30 mx-auto max-w-[1600px] px-4 py-3 sm:px-6 lg:px-10">
         <form
           role="search"
           onSubmit={(e) => {
@@ -186,7 +186,7 @@ export default function SearchBox({
             setQuery(input);
             saveRecent(input);
           }}
-          className="field ts-search flex h-14 max-w-3xl items-center gap-3 pl-4 pr-2"
+          className="glass ts-search pointer-events-auto flex h-14 max-w-3xl items-center gap-3 pl-4 pr-2"
         >
           <span className="grid size-6 shrink-0 place-items-center text-muted" aria-hidden>
             {pending && active ? <Lottie name="loading-ring" className="block size-6" /> : <Search size={20} />}

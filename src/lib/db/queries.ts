@@ -15,7 +15,7 @@ import type { Show } from "../types";
 
 // ---------------------------------------------------------------- helpers
 
-const KINDS = new Set<Show["kind"]>(["audiobook", "original", "tv", "byte"]);
+const KINDS = new Set<Show["kind"]>(["original", "tv", "byte"]);
 const SEP = "\n"; // genre separator inside GROUP_CONCAT (genre names never contain newlines)
 
 /** Cache profile for successful catalog reads; tags handle on-demand invalidation. */
@@ -202,7 +202,7 @@ async function listShowsRaw(f: ShowFilter): Promise<ShowDTO[]> {
   const where: string[] = [];
   const params: unknown[] = [];
 
-  if (!drafts) where.push(`s.status = 'published'`);
+  if (!drafts) where.push(`s.status = 'published' AND s.kind <> 'audiobook'`);
   if (f.kind && KINDS.has(f.kind)) {
     where.push(`s.kind = ?`);
     params.push(f.kind);
@@ -249,7 +249,7 @@ async function listShowsRaw(f: ShowFilter): Promise<ShowDTO[]> {
 async function showBySlugRaw(slug: string, drafts: boolean): Promise<ShowDTO | null> {
   if (!isDbConfigured || typeof slug !== "string" || !slug || slug.length > 160) return null;
   const row = await queryOne<ShowRow>(
-    `SELECT ${showColumns(drafts)} FROM shows s WHERE s.slug = ?${drafts ? "" : " AND s.status = 'published'"} LIMIT 1`,
+    `SELECT ${showColumns(drafts)} FROM shows s WHERE s.slug = ?${drafts ? "" : " AND s.status = 'published' AND s.kind <> 'audiobook'"} LIMIT 1`,
     [slug],
   );
   return row ? toShow(row) : null;
@@ -259,7 +259,7 @@ async function showByIdRaw(id: number, drafts: boolean): Promise<ShowDTO | null>
   const n = validId(id);
   if (!isDbConfigured || !n) return null;
   const row = await queryOne<ShowRow>(
-    `SELECT ${showColumns(drafts)} FROM shows s WHERE s.id = ?${drafts ? "" : " AND s.status = 'published'"} LIMIT 1`,
+    `SELECT ${showColumns(drafts)} FROM shows s WHERE s.id = ?${drafts ? "" : " AND s.status = 'published' AND s.kind <> 'audiobook'"} LIMIT 1`,
     [n],
   );
   return row ? toShow(row) : null;
@@ -272,7 +272,7 @@ async function episodesRaw(showId: number, drafts: boolean): Promise<EpisodeDTO[
     drafts
       ? `${EPISODE_SQL} WHERE e.show_id = ? ORDER BY e.number ASC`
       : `${EPISODE_SQL} JOIN shows s ON s.id = e.show_id
-          WHERE e.show_id = ? AND e.status = 'published' AND s.status = 'published' ORDER BY e.number ASC`,
+          WHERE e.show_id = ? AND e.status = 'published' AND s.status = 'published' AND s.kind <> 'audiobook' ORDER BY e.number ASC`,
     [n],
   );
   return rows.map(toEpisode);
@@ -286,7 +286,7 @@ async function episodeRaw(showId: number, number: number, drafts: boolean): Prom
     drafts
       ? `${EPISODE_SQL} WHERE e.show_id = ? AND e.number = ? LIMIT 1`
       : `${EPISODE_SQL} JOIN shows s ON s.id = e.show_id
-          WHERE e.show_id = ? AND e.number = ? AND e.status = 'published' AND s.status = 'published' LIMIT 1`,
+          WHERE e.show_id = ? AND e.number = ? AND e.status = 'published' AND s.status = 'published' AND s.kind <> 'audiobook' LIMIT 1`,
     [n, num],
   );
   return row ? toEpisode(row) : null;
@@ -466,7 +466,7 @@ export async function listGenres(): Promise<{ id: number; name: string; slug: st
     const rows = await query<{ id: number; name: string; slug: string; count: number }>(
       `SELECT g.id, g.name, g.slug,
               (SELECT COUNT(*) FROM show_genres sg JOIN shows s ON s.id = sg.show_id
-                WHERE sg.genre_id = g.id AND s.status = 'published') AS count
+                WHERE sg.genre_id = g.id AND s.status = 'published' AND s.kind <> 'audiobook') AS count
          FROM genres g ORDER BY g.sort_order ASC, g.name ASC`,
     );
     cacheLife(OK_LIFE);
@@ -552,7 +552,7 @@ export async function similarShows(showId: number, n = 8): Promise<ShowDTO[]> {
               (SELECT COUNT(*) FROM show_genres a JOIN show_genres b ON b.genre_id = a.genre_id
                 WHERE a.show_id = s.id AND b.show_id = ?) AS shared
          FROM shows s
-        WHERE s.status = 'published' AND s.id <> ?
+        WHERE s.status = 'published' AND s.kind <> 'audiobook' AND s.id <> ?
         ORDER BY shared DESC, (s.kind = (SELECT kind FROM shows WHERE id = ?)) DESC, s.plays DESC, s.id DESC
         LIMIT ?`,
       [id, id, id, limit],
@@ -625,7 +625,7 @@ export async function listContinueWatching(
   const rows = await query<ShowRow & { p_episode: number; p_position: number; p_updated: Date | string }>(
     `SELECT ${showColumns(false)}, p.episode_number AS p_episode, p.position_sec AS p_position, p.updated_at AS p_updated
        FROM progress p JOIN shows s ON s.id = p.show_id
-      WHERE p.user_id = ? AND s.status = 'published'
+      WHERE p.user_id = ? AND s.status = 'published' AND s.kind <> 'audiobook'
       ORDER BY p.updated_at DESC LIMIT ?`,
     [u, clampInt(limit, 1, 100, 20)],
   );
@@ -662,7 +662,7 @@ async function listJoined(table: "likes" | "saves", userId: number): Promise<Sho
   if (!isDbConfigured || !u) return [];
   const rows = await query<ShowRow>(
     `SELECT ${showColumns(false)} FROM ${table} x JOIN shows s ON s.id = x.show_id
-      WHERE x.user_id = ? AND s.status = 'published' ORDER BY x.created_at DESC LIMIT 500`,
+      WHERE x.user_id = ? AND s.status = 'published' AND s.kind <> 'audiobook' ORDER BY x.created_at DESC LIMIT 500`,
     [u],
   );
   return rows.map(toShow);

@@ -18,7 +18,6 @@ const company: FooterLink[] = [
 ];
 
 const browse: FooterLink[] = [
-  { label: "Audiobooks", href: "/audio-books" },
   { label: "Originals", href: "/originals" },
   { label: "TV", href: "/tv" },
   { label: "Bytes", href: "/bytes" },
@@ -73,7 +72,7 @@ export default function Footer() {
           <div>
             <Wordmark className="text-[2.5rem]" />
             <p className="mt-4 max-w-sm leading-relaxed text-muted">
-              Audiobooks, audio series and short video shows in Hindi, English and a handful of other languages. Pick up a story on your phone, finish it on your laptop.
+              Short video series, original stories and one-minute bytes in Hindi, English and a handful of other languages. Pick up a story on your phone, finish it on your laptop.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">

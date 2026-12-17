@@ -56,7 +56,7 @@ export default function SpeedMenu({
               role="menu"
               aria-label="Playback speed"
               style={anchor ? { right: anchor.right, bottom: anchor.bottom } : undefined}
-              className={`panel-strong ts-sheet-up !absolute inset-x-0 bottom-0 !rounded-b-none p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:w-40 sm: sm:p-1.5 ${
+              className={`glass glass-menu ts-sheet-up absolute inset-x-0 bottom-0 max-sm:!rounded-b-none p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:w-40 sm:p-1.5 ${
                 anchor ? "" : "sm:bottom-24 sm:right-6"
               }`}
             >

@@ -57,18 +57,7 @@ export function PosterArt({
   const l3 = `hsl(${hue} 44% 8%)`;
 
   let shapes: ReactNode;
-  if (kind === "audiobook") {
-    shapes = (
-      <>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <circle key={i} cx={cx} cy={cy} r={cr * (1 + i * 0.62)} fill="none" stroke={line} strokeOpacity={0.5 - i * 0.085} strokeWidth={1.4 * u} />
-        ))}
-        <circle cx={cx} cy={cy} r={cr * 0.8} fill={sun} fillOpacity={0.92} />
-        <path d={ridge(w, h, horizon + h * 0.06, h * 0.025, r() * 6, 0.5)} fill={l2} />
-        <path d={ridge(w, h, horizon + h * 0.17, h * 0.03, r() * 6, 0.4)} fill={l3} />
-      </>
-    );
-  } else if (kind === "tv") {
+  if (kind === "tv") {
     const beams = [0, 1, 2].map((i) => {
       const a = w * (0.1 + i * 0.32 + r() * 0.1);
       return `${cx},${cy} ${a},${h} ${a + w * (0.16 + r() * 0.12)},${h}`;
@@ -136,10 +125,13 @@ export default function Poster({
   ratio = "2/3",
   caption = true,
   focus,
+  priority = false,
 }: {
   show: PosterShow;
   /** anchor of the cover when it is cropped, in percent (default: centre) */
   focus?: { x: number; y: number };
+  /** the main picture on screen (the home banner): fetched first instead of waiting for layout */
+  priority?: boolean;
   className?: string;
   /** "fill" stretches to the parent (use inside an absolutely positioned box) and swaps portrait/wide art by width */
   ratio?: "2/3" | "16/9" | "9/16" | "1/1" | "fill";
@@ -158,7 +150,7 @@ export default function Poster({
     >
       {show.coverUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={show.coverUrl} alt="" loading="lazy" decoding="async" className="poster-img absolute inset-0 h-full w-full object-cover" style={focus ? { objectPosition: `${focus.x}% ${focus.y}%` } : undefined} />
+        <img src={show.coverUrl} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" className="poster-img absolute inset-0 h-full w-full object-cover" style={focus ? { objectPosition: `${focus.x}% ${focus.y}%` } : undefined} />
       ) : fill ? (
         <>
           <div className="absolute inset-0 md:hidden">

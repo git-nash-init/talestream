@@ -10,8 +10,8 @@ const deva = Anek_Devanagari({ variable: "--f-deva", subsets: ["devanagari"], di
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://talestream.creatorbyte.in"),
-  title: "TaleStream – Audiobooks, Series & Podcasts",
-  description: "Stream audiobooks, audio series and short video shows.",
+  title: "TaleStream – Short Series & Original Stories",
+  description: "Stream short video series, original stories and one-minute bytes.",
 };
 
 export const viewport: Viewport = {

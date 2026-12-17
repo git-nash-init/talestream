@@ -515,8 +515,8 @@ export default function ShowForm({
         </aside>
 
         {/* sticky save bar: always reachable on a phone */}
-        <div className="sticky bottom-[5.25rem] z-10 lg:col-span-2 md:bottom-4">
-          <div className="panel-strong flex flex-wrap items-center justify-between gap-3  px-4 py-3">
+        <div className="sticky bottom-[5.75rem] z-10 lg:col-span-2 md:bottom-4">
+          <div className="glass flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <p role="status" className="flex min-w-0 items-center gap-2 text-sm text-muted">
               {error ? (
                 <>

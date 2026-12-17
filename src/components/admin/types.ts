@@ -10,13 +10,13 @@ export type ActionResult<T = null> =
 export type PublishStatus = "draft" | "published";
 
 export const SHOW_KINDS = [
-  { value: "audiobook", label: "Audiobook", hint: "One narrated book or guide" },
   { value: "original", label: "Audio series", hint: "A story told over several episodes" },
   { value: "tv", label: "Video series", hint: "Episodes shot as video" },
   { value: "byte", label: "Short video", hint: "Quick clips, under two minutes" },
 ] as const;
 export type ShowKindValue = (typeof SHOW_KINDS)[number]["value"];
-export const kindLabel = (k: string) => SHOW_KINDS.find((x) => x.value === k)?.label ?? k;
+/** Audiobooks were taken off the site: an old one shows as hidden until it is given another kind. */
+export const kindLabel = (k: string) => SHOW_KINDS.find((x) => x.value === k)?.label ?? (k === "audiobook" ? "Audiobook (hidden)" : k);
 
 export const ADMIN_LANGUAGES = ["Hindi", "English", "Marathi", "Bengali", "Telugu", "Tamil", "Malayalam"] as const;
 

@@ -18,7 +18,7 @@ type Props = {
   searchParams: Promise<{ autoplay?: string | string[] }>;
 };
 
-const KIND_LABEL = { audiobook: "Audiobook", original: "Original series", tv: "Video series", byte: "Bytes" } as const;
+const KIND_LABEL = { original: "Original series", tv: "Video series", byte: "Bytes" } as const;
 
 export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
   const { slug } = await params;
@@ -52,7 +52,7 @@ async function ShowPageInner({ params, searchParams }: Props) {
       <PlayerStyles />
 
       {/* the show's own hoarding: poster to the bottom edge, the words on flat red */}
-      <section className="on-hoard">
+      <section className="on-hoard -mt-[var(--topnav-h)] pt-[var(--topnav-h)]">
         <div className="mx-auto grid max-w-[1600px] gap-6 px-4 pt-6 sm:px-6 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-10 md:pt-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16 lg:px-10">
           <div className="fade-up w-[55%] self-end md:w-full">
             <Cover show={show} ratio="2 / 3" rounded="rounded-none" eager />

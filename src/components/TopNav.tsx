@@ -10,7 +10,6 @@ import BrowseStyles from "./SeeAll/BrowseStyles";
 
 const TABS = [
   { href: "/popular", label: "Popular" },
-  { href: "/audio-books", label: "Audiobooks" },
   { href: "/originals", label: "Originals" },
   { href: "/new-hot", label: "New & Hot" },
   { href: "/pricing", label: "Pricing" },
@@ -31,7 +30,7 @@ function Tabs({ active, phone = false }: { active: string | null; phone?: boolea
   }, [active, phone]);
 
   return (
-    <div ref={row} className={phone ? "no-scrollbar flex gap-6 overflow-x-auto px-4 sm:gap-8 sm:px-6" : "flex gap-6 xl:gap-8"}>
+    <div ref={row} className={phone ? "no-scrollbar flex gap-6 overflow-x-auto px-3 sm:gap-8 sm:px-4" : "flex gap-6 xl:gap-8"}>
       {TABS.map((t) => (
         <Link
           key={t.href}
@@ -46,15 +45,46 @@ function Tabs({ active, phone = false }: { active: string | null; phone?: boolea
   );
 }
 
+/**
+ * Scrolling down slides the header away so the page has the whole screen; any scroll up brings it back.
+ * It stays while something in it has keyboard focus, and near the top of the page.
+ */
+function useAwayOnScroll(header: React.RefObject<HTMLElement | null>, path: string) {
+  useEffect(() => {
+    const root = document.documentElement;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      const away = y > last && y > 240 && !header.current?.querySelector(":focus-visible");
+      last = y;
+      if (away) root.dataset.nav = "away";
+      else delete root.dataset.nav;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      delete root.dataset.nav;
+    };
+  }, [header, path]);
+}
+
 export default function TopNav() {
   const path = usePathname() ?? "";
+  const header = useRef<HTMLElement>(null);
+  useAwayOnScroll(header, path);
   if (path.startsWith("/login") || path.startsWith("/admin")) return null;
   const active = activeTab(path);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg">
+    <header
+      ref={header}
+      onFocus={() => delete document.documentElement.dataset.nav}
+      className="pointer-events-none sticky top-0 z-40 px-2 pt-2 transition-transform duration-300 ease-[var(--ease)] sm:px-3 [[data-nav=away]_&]:-translate-y-[calc(100%+1rem)]"
+    >
       <BrowseStyles />
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-4 sm:px-6 lg:h-16 lg:gap-8 xl:gap-10 lg:px-10">
+      <div className="glass pointer-events-auto mx-auto max-w-[1600px]">
+      <div className="flex h-14 items-center gap-2 pl-3 pr-1 sm:px-4 lg:h-16 lg:gap-8 lg:px-6 xl:gap-10">
         <Link href="/" aria-label="TaleStream home" className="flex min-h-11 shrink-0 items-center">
           <Wordmark className="text-2xl min-[400px]:text-[1.75rem]" markClassName="max-[359px]:hidden" />
         </Link>
@@ -85,6 +115,7 @@ export default function TopNav() {
       <nav aria-label="Browse" className="lg:hidden">
         <Tabs active={active} phone />
       </nav>
+      </div>
     </header>
   );
 }

@@ -11,7 +11,7 @@ import type { ShowDTO } from "@/lib/db/types";
 const COLLECTIONS: Record<string, { title: string; hue: number; shows: () => Promise<ShowDTO[]>; sort: SortKey }> = {
   top: { title: "Top charts", hue: 352, shows: () => topShows(300), sort: "popular" },
   new: { title: "New releases", hue: 42, shows: () => newShows(300), sort: "new" },
-  free: { title: "Free to listen", hue: 150, shows: () => listShows({ sort: "popular", limit: 300 }).then((r) => r.filter((s) => s.isFree)), sort: "popular" },
+  free: { title: "Free to watch", hue: 150, shows: () => listShows({ sort: "popular", limit: 300 }).then((r) => r.filter((s) => s.isFree)), sort: "popular" },
   recommended: { title: "Recommended for you", hue: 268, shows: () => listShows({ sort: "rating", limit: 300 }), sort: "rating" },
 };
 

@@ -7,7 +7,7 @@
 /* =====================================================================
    TaleStream design tokens. Dark is default; light via [data-theme="light"].
    Every colour in a component comes from here, so both themes stay correct.
-   Depth is a step in lightness plus a hairline. No blur, no glow, no shadow.
+   Depth is a step in lightness plus a hairline. Only bars and menus that float over content are glass (.glass).
    ===================================================================== */
 :root {
   color-scheme: dark;
@@ -35,7 +35,17 @@
   --marigold: #f4b53f;
   --ink: #1b1410;
 
+  /* frosted glass: thin enough to show what passes behind, dense enough that text keeps 4.5:1 over any picture */
+  --glass: rgb(20 17 15 / 0.72);
+  --glass-sat: 1.6;
+  --glass-dense: rgb(30 26 23 / 0.86);   /* menus */
+  --glass-line: rgb(255 255 255 / 0.14);
+  --glass-sheen: rgb(255 255 255 / 0.1);
+  --glass-shadow: rgb(0 0 0 / 0.32);
+  --glass-muted: #dad1c8;
+
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --r-glass: 14px;
   --r-sm: 4px;
   --r-md: 4px;
   --r-lg: 6px;
@@ -56,6 +66,13 @@
   --accent-hover: #a01426;
   --accent-text: #b5182c;
   --accent-soft: #fae6e6;
+  --glass: rgb(251 251 250 / 0.8);
+  --glass-sat: 1.05;       /* more would turn the red blocks pink */
+  --glass-dense: rgb(255 255 255 / 0.88);
+  --glass-line: rgb(27 22 20 / 0.1);
+  --glass-sheen: rgb(255 255 255 / 0.75);
+  --glass-shadow: rgb(27 22 20 / 0.14);
+  --glass-muted: #453f3b;
 }
 
 @theme inline {
@@ -119,6 +136,11 @@ body {
 /* ---------- Surfaces ---------- */
 .panel { position: relative; background: var(--bg-solid); border: 1px solid var(--border); border-radius: var(--r-lg); }
 .panel-strong { position: relative; background: var(--bg-solid); border: 1px solid var(--border); border-radius: var(--r-lg); }
+/* Floating bars (nav, tab bar, mini player) and menus. Content scrolls behind them. */
+.glass { --muted: var(--glass-muted); --hover: color-mix(in srgb, var(--fg) 12%, transparent); background: var(--glass); border: 1px solid var(--glass-line); border-radius: var(--r-glass); -webkit-backdrop-filter: blur(22px) saturate(var(--glass-sat)); backdrop-filter: blur(22px) saturate(var(--glass-sat)); box-shadow: inset 0 1px 0 var(--glass-sheen), 0 10px 32px -8px var(--glass-shadow); }
+.glass-menu { background: var(--glass-dense); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: var(--bg-solid); } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--bg-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .pill { position: relative; background: var(--bg-solid); border: 1px solid var(--border); border-radius: var(--r-sm); }
 .field { background: var(--bg-solid); border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--fg); outline: none; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
 .field:hover { border-color: var(--fg); }

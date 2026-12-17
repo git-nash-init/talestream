@@ -15,7 +15,6 @@ const IMAGE_FIRST_MS = 2500;
 const FADE_MS = 1600;
 const KIND_LABEL: Record<Show["kind"], string> = {
   original: "original series",
-  audiobook: "audiobook",
   tv: "video series",
   byte: "short",
 };
@@ -95,7 +94,7 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
   if (!contain) {
     return (
       <div ref={box} className="relative h-full w-full overflow-hidden">
-        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
+        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} priority={active} />
         {layer}
       </div>
     );
@@ -104,7 +103,7 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
   return (
     <div className="relative flex h-full w-full items-center justify-end">
       <div className="relative w-full overflow-hidden xl:aspect-[2/3] xl:w-auto" style={{ height: `${zoom}%` }}>
-        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
+        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} priority={active} />
       </div>
       {clip && (
         <div ref={box} className="absolute inset-0 overflow-hidden xl:relative xl:inset-auto xl:aspect-[9/16]" style={{ height: `${zoom}%` }}>
@@ -187,7 +186,7 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured shows"
-      className="on-hoard relative isolate overflow-hidden"
+      className="on-hoard relative isolate -mt-[var(--topnav-h)] overflow-hidden"
       style={{ touchAction: "pan-y" }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -227,14 +226,14 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${n}`}
               inert={!active}
-              className="relative flex flex-col transition-opacity duration-500 ease-[var(--ease)] [grid-area:1/1] md:min-h-[32rem] md:justify-center xl:h-[min(calc(100dvh-7.5rem),46vw,760px)]"
+              className="relative flex flex-col transition-opacity duration-500 ease-[var(--ease)] [grid-area:1/1] md:min-h-[38rem] md:justify-center xl:h-[min(calc(100dvh-2.75rem),calc(46vw+1rem),836px)]"
               style={{ opacity: active ? 1 : 0 }}
             >
-              <div className={`relative aspect-square w-full md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[44%] ${s.heroFit === "cover" ? "xl:w-[56%]" : "xl:w-auto"}`}>
+              <div className={`relative h-[calc(100vw+3.5rem)] w-full md:absolute md:h-auto md:inset-y-0 md:right-0 md:w-[44%] ${s.heroFit === "cover" ? "xl:w-[56%]" : "xl:w-auto"}`}>
                 <HeroMedia show={s} active={active} near={i === (index + 1) % n} running={running || (active && !autoplay)} reduced={reduced} />
               </div>
 
-              <div className="relative mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 md:py-12 lg:px-10">
+              <div className="relative mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 md:pb-12 md:pt-[calc(var(--topnav-h)+2rem)] lg:px-10">
                 <div className="md:w-[50%] xl:w-[38%]">
                   <h2 className={`text-[clamp(2.75rem,6.2vw,6rem)] leading-[0.98] ${rise}`}>{s.title}</h2>
                   <p className={`mt-4 line-clamp-3 max-w-[46ch] text-[1.0625rem] leading-relaxed md:mt-6 ${rise}`} style={{ animationDelay: "60ms" }}>
@@ -243,7 +242,7 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
                   <div className={`mt-6 flex flex-wrap gap-3 md:mt-8 ${rise}`} style={{ animationDelay: "120ms" }}>
                     <Link href={`/show/${s.slug}?autoplay=1`} className="btn btn-primary !min-h-13 !px-6">
                       <Play size={18} fill="currentColor" strokeWidth={0} aria-hidden />
-                      {s.kind === "audiobook" ? "Start listening" : "Watch now"}
+                      Watch now
                     </Link>
                     <Link href={`/show/${s.slug}`} className="btn btn-ghost !min-h-13 !px-6">
                       Details

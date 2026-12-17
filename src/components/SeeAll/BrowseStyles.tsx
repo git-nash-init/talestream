@@ -4,9 +4,11 @@
  * Colours here come only from the design tokens in globals.css.
  */
 const CSS = `
-:root{--topnav-h:6.25rem;--bottomnav-h:calc(3.5rem + env(safe-area-inset-bottom))}
+:root{--topnav-h:6.875rem;--bar-top:var(--topnav-h);--bottomnav-h:calc(4.5rem + env(safe-area-inset-bottom))}
 @media (min-width:768px){:root{--bottomnav-h:0px}}
-@media (min-width:1024px){:root{--topnav-h:4rem}}
+@media (min-width:1024px){:root{--topnav-h:4.75rem}}
+/* scrolling down: the header is away, so bars that sit under it move up */
+:root[data-nav="away"]{--bar-top:.5rem}
 
 @keyframes ts-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes ts-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}

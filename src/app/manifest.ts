@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "TaleStream",
     short_name: "TaleStream",
-    description: "Stream audiobooks, audio series and short video shows.",
+    description: "Stream short video series, original stories and one-minute bytes.",
     start_url: "/",
     display: "standalone",
     background_color: "#14110f",

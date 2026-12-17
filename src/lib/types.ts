@@ -1,4 +1,4 @@
-export type ShowKind = "audiobook" | "original" | "tv" | "byte";
+export type ShowKind = "original" | "tv" | "byte";
 
 export interface Show {
   slug: string;

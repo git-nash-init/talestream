@@ -75,7 +75,7 @@ export default function AdminShell({ email, role, children }: { email: string; r
       </a>
 
       {/* desktop sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface p-3 md:flex" aria-label="Admin">
+      <aside className="hidden w-60 shrink-0 glass my-3 ml-3 flex-col p-3 md:flex" aria-label="Admin">
         <div className="px-2 pb-3 pt-2">
           <Brand />
         </div>
@@ -116,7 +116,7 @@ export default function AdminShell({ email, role, children }: { email: string; r
 
       {/* content */}
       <div ref={scroller} className="adm-scroll relative min-w-0 flex-1 overflow-y-auto">
-        <div className="sticky top-0 z-20 flex min-h-14 items-center justify-between border-b border-border bg-bg px-4 pt-safe md:hidden">
+        <div className="glass sticky top-2 z-20 mx-2 mt-2 flex min-h-14 items-center justify-between pl-2 pr-1 md:hidden">
           <Brand />
           <ThemeToggle />
         </div>
@@ -128,7 +128,7 @@ export default function AdminShell({ email, role, children }: { email: string; r
       {/* phone tab bar */}
       <nav
         aria-label="Admin sections"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-bg px-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 md:hidden"
+        className="glass fixed inset-x-2 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-30 grid grid-cols-4 px-1 py-0.5 md:hidden"
       >
         {TABS.map((n) => {
           const active = isActive(path, n);

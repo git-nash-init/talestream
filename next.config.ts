@@ -21,7 +21,11 @@ const nextConfig: NextConfig = {
   // Hostinger runs the standalone server output (same setup as the other Node sites on the account).
   output: "standalone",
   // The plans page used to live at /subscribe. /subscribe/done stays: Easebuzz sends buyers back there.
-  redirects: async () => [{ source: "/subscribe", destination: "/pricing", permanent: false }],
+  redirects: async () => [
+    { source: "/subscribe", destination: "/pricing", permanent: false },
+    // audiobooks were taken off the site: old links land on the home page
+    { source: "/audio-books", destination: "/popular", permanent: true },
+  ],
   // Shared hosting has a small CPU/process budget: keep build workers low.
   experimental: { cpus: 2 },
   outputFileTracingIncludes: {

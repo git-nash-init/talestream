@@ -111,7 +111,7 @@ export default function LanguageMenu({ onChange }: { onChange?: (lang: Lang) => 
               role="menu"
               aria-label="Choose language"
               onKeyDown={onKeyDown}
-              className={`panel-strong !fixed z-[61] ${
+              className={`glass glass-menu fixed z-[61] ${
                 wide ? "ts-pop w-60 p-1.5" : "ts-sheet inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] p-2"
               }`}
               style={wide ? { top: pos.top, right: pos.right } : undefined}

@@ -42,9 +42,9 @@ export default function MiniPlayer() {
   const href = `/watch/${show.slug}?episode=${episode.number}`;
 
   return (
-    <div className="ts-slide-up pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 md:inset-x-auto md:bottom-5 md:right-5 md:w-[400px]">
+    <div className="ts-slide-up pointer-events-none fixed inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 md:inset-x-auto md:bottom-5 md:right-5 md:w-[400px]">
       <PlayerStyles />
-      <div className="panel-strong pointer-events-auto relative overflow-hidden max-md:!rounded-none max-md:border-x-0">
+      <div className="glass pointer-events-auto relative overflow-hidden">
         <div className="flex items-center gap-2 py-1.5 pl-1.5 pr-1.5">
           <Link
             href={href}

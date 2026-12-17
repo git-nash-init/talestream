@@ -2,7 +2,7 @@
 
 **Live site:** https://talestream.creatorbyte.in
 
-TaleStream is a streaming app for audiobooks, audio series, short video shows and one-minute bytes. Viewers browse the catalogue, play episodes in an audio or video player, and keep their likes, saves and progress. Admins manage shows, episodes, media files, genres and viewers from a protected panel at `/admin`.
+TaleStream is a streaming app for short video series, original stories and one-minute bytes. Viewers browse the catalogue, play episodes in an audio or video player, and keep their likes, saves and progress. Admins manage shows, episodes, media files, genres and viewers from a protected panel at `/admin`.
 
 ## Stack
 

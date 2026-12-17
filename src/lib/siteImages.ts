@@ -20,7 +20,6 @@ const GENRE_BANNERS: [string, string][] = [
 const BANNER_HINT = "Wide banner, about 1600 x 520 px (JPG, PNG or WebP). The title sits on the left, so keep the subject to the right.";
 
 export const SITE_IMAGE_SLOTS: SiteImageSlot[] = [
-  { slot: "banner:audiobooks", group: "Main pages", label: "Audiobooks page", hint: BANNER_HINT },
   { slot: "banner:new-hot", group: "Main pages", label: "New & Hot page", hint: BANNER_HINT },
   { slot: "banner:collection:top", group: "Collections", label: "Top charts", hint: BANNER_HINT },
   { slot: "banner:collection:new", group: "Collections", label: "New releases", hint: BANNER_HINT },

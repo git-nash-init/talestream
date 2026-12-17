@@ -11,12 +11,12 @@ const faqs = [
   {
     question: "What is TaleStream?",
     answer:
-      "A streaming app for audiobooks, audio series, short video shows and one-minute bytes. Some titles are sample entries while the catalogue is being built.",
+      "A streaming app for short video series, original stories and one-minute bytes. Some titles are sample entries while the catalogue is being built.",
   },
   {
     question: "Do I need an account?",
     answer:
-      "No. You can browse, listen and watch without signing in. Sign in to save likes, saves and your progress.",
+      "No. You can browse and watch without signing in. Sign in to save likes, saves and your progress.",
   },
   {
     question: "Is my progress saved?",

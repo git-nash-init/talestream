@@ -4,6 +4,7 @@ import BrowseStyles from "./SeeAll/BrowseStyles";
 type FooterLink = { label: string; href: string };
 
 const general: FooterLink[] = [
+  { label: "Pricing", href: "/pricing" },
   { label: "Help & Support", href: "/help" },
   { label: "Contact us", href: "/contact" },
   { label: "Studio for Creators", href: "/creators" },

@@ -31,11 +31,10 @@ type HeroShow = Show & {
 };
 
 /**
- * The picture behind one slide. Two looks, chosen per show in the admin:
- *  - "contain" (default): a soft blurred copy of the cover fills the banner and the WHOLE cover sits on top of it
- *    (right-hand side on wide screens, full width on phones). Nothing is cut off.
- *  - "cover": the cover fills the whole banner and the edges are cropped.
- * When the show has a preview clip, the cover fades into the playing clip after IMAGE_FIRST_MS.
+ * The pictures of one slide. Two looks, chosen per show in the admin:
+ *  - "contain" (default): on wide screens the whole cover stands to the right of the words, with the preview clip
+ *    playing in its own frame next to it. On phones the cover fills the banner and fades into the clip.
+ *  - "cover": the cover fills the whole banner, cropped around the focus point, and fades into the clip.
  */
 function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; active: boolean; near: boolean; running: boolean; reduced: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -43,8 +42,9 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
   const [reveal, setReveal] = useState(false);
   const [failed, setFailed] = useState(false);
   const clip = show.previewUrl && !reduced && !failed ? show.previewUrl : null;
-  const focus = { x: show.heroFocusX ?? 75, y: show.heroFocusY ?? 40 };
   const contain = show.heroFit !== "cover" && !!show.coverUrl;
+  // the focus point only says which part of a cropped cover must stay in view
+  const focus = contain ? { x: 50, y: 30 } : { x: show.heroFocusX ?? 75, y: show.heroFocusY ?? 40 };
   const zoom = Math.min(100, Math.max(50, show.heroZoom ?? 100));
   const picture = show.previewPicture ?? null;
 
@@ -64,7 +64,7 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
     return () => ro.disconnect();
   }, [clip, picture]);
 
-  // start the clip from 0 each time the slide becomes active; fade it in after the image has had its moment
+  // start the clip from 0 each time the slide becomes active. Where it covers the cover, the cover gets its moment first.
   useEffect(() => {
     const v = video.current;
     if (!active || !clip || !v) return;
@@ -73,13 +73,14 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
     } catch {
       /* not seekable yet: it starts from 0 anyway */
     }
-    const t = setTimeout(() => setReveal(true), IMAGE_FIRST_MS);
+    const beside = contain && window.matchMedia("(min-width: 1024px)").matches;
+    const t = setTimeout(() => setReveal(true), beside ? 0 : IMAGE_FIRST_MS);
     return () => {
       clearTimeout(t);
       setReveal(false);
       v.pause();
     };
-  }, [active, clip]);
+  }, [active, clip, contain]);
 
   // hold the clip while the carousel is held (hover, touch, pause button)
   useEffect(() => {
@@ -89,36 +90,40 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
     else v.pause();
   }, [active, clip, running]);
 
-  // wide screens in "contain" mode: a stage the shape of the poster, placed by the focus point;
-  // everything else (phones, "cover" mode): the stage is the whole banner
-  const stageClass = contain
-    ? "absolute max-md:!inset-0 max-md:!h-full max-md:!aspect-auto max-md:!transform-none max-md:!rounded-none md:aspect-[2/3] md:overflow-hidden md:rounded-[var(--r-lg)] md:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)]"
-    : "absolute inset-0";
-  const stageStyle: React.CSSProperties | undefined = contain
-    ? { height: `${zoom}%`, top: `${focus.y}%`, left: `${focus.x}%`, transform: `translate(-${focus.x}%, -${focus.y}%)` }
-    : undefined;
+  const layer = clip && <ClipLayer video={video} clip={clip} active={active} near={near} reveal={reveal} onError={() => setFailed(true)} />;
+
+  if (!contain) {
+    return (
+      <div ref={box} className="absolute inset-0">
+        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
+        {layer}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg via-bg/70 to-transparent max-md:hidden" />
+      </div>
+    );
+  }
 
   return (
     <>
-      {contain ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={show.coverUrl!} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-3xl" />
-      ) : (
-        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
-      )}
-      {contain && <div aria-hidden className="absolute inset-0 bg-bg/30" />}
-      {contain ? (
-        <div className="absolute inset-x-0 top-[calc(var(--topnav-h,4rem)+1rem)] bottom-24 max-md:!inset-0">
-          <div ref={box} className={stageClass} style={stageStyle}>
+      {/* a faint wash of the cover's own colours, kept off the words */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={show.coverUrl!} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-125 object-cover opacity-40 blur-3xl max-md:hidden" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg from-30% via-bg/80 to-bg/30 max-md:hidden" />
+      <div className="absolute inset-0 md:bottom-16 md:top-[calc(var(--topnav-h,4rem)+2.5rem)]">
+        <div className="mx-auto flex h-full max-w-[1600px] items-center justify-end gap-4 md:px-6 lg:px-10">
+          <div className="max-md:absolute max-md:inset-0 md:max-lg:!h-auto md:max-lg:w-[44%] md:relative md:aspect-[2/3] md:overflow-hidden md:rounded-[var(--r-md)] md:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)]" style={{ height: `${zoom}%` }}>
             <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
-            {clip && <ClipLayer video={video} clip={clip} active={active} near={near} reveal={reveal} onError={() => setFailed(true)} />}
           </div>
+          {clip && (
+            <div
+              ref={box}
+              className="max-md:absolute max-md:inset-0 md:hidden lg:relative lg:block lg:aspect-[9/16] lg:overflow-hidden lg:rounded-[var(--r-md)] lg:bg-surface lg:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)]"
+              style={{ height: `${zoom}%` }}
+            >
+              {layer}
+            </div>
+          )}
         </div>
-      ) : (
-        <div ref={box} className={stageClass}>
-          {clip && <ClipLayer video={video} clip={clip} active={active} near={near} reveal={reveal} onError={() => setFailed(true)} />}
-        </div>
-      )}
+      </div>
     </>
   );
 }
@@ -157,8 +162,8 @@ function ClipLayer({
 }
 
 /**
- * Full-bleed hero. The generated poster art is the backdrop (slow Ken Burns on the live slide),
- * the glass panel carries the words. It slides under the sticky glass nav so the nav has art to blur.
+ * Home hero: the words on the left on clear space, the show's pictures on the right. On phones the picture
+ * fills the banner and the words sit in a panel at its foot. It slides under the sticky nav.
  * Swipe, arrow keys and buttons navigate; hover, keyboard focus, touch and the pause button hold the timer;
  * reduced-motion users get no autoplay and no drift.
  */
@@ -242,18 +247,18 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
                 className="absolute inset-0 transition-opacity duration-700 ease-[var(--ease)]"
                 style={{ opacity: active ? 1 : 0 }}
               >
-                <div className={`absolute inset-0 ${drifting ? "ts-kb" : ""}`} style={{ transformOrigin: "62% 40%" }}>
+                <div className={`absolute inset-0 ${drifting && s.heroFit === "cover" ? "ts-kb" : ""}`} style={{ transformOrigin: "62% 40%" }}>
                   <HeroMedia show={s} active={active} near={i === (index + 1) % n} running={running || (active && !autoplay)} reduced={reduced} />
                 </div>
-                <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-bg via-bg/60 to-transparent" />
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-bg via-bg/60 to-transparent md:h-16 md:via-transparent" />
 
-                <div className="relative mx-auto flex h-full max-w-[1600px] items-end px-4 pb-[4.75rem] sm:px-6 md:pb-28 lg:px-10">
-                  <div className="glass-strong w-full max-w-[38rem] p-5 sm:p-7">
+                <div className={`relative mx-auto pointer-events-none flex h-full max-w-[1600px] items-end px-4 ${n > 1 ? "pb-[4.75rem]" : "pb-4"} sm:px-6 md:items-center md:pb-16 md:pt-[calc(var(--topnav-h,4rem)+2.5rem)] lg:px-10`}>
+                  <div className="hero-words pointer-events-auto w-full p-5 sm:p-7 md:max-w-[50%] md:p-0 lg:max-w-[26rem] xl:max-w-[36rem]">
                     <p className={`text-[13px] text-muted ${active ? "ts-rise" : ""}`}>
                       {KIND_LABEL[s.kind]} <span aria-hidden>/</span> {s.language} <span aria-hidden>/</span> {s.genres.slice(0, 2).join(", ")}
                     </p>
                     <h2
-                      className={`font-display mt-2 text-[clamp(2.25rem,6vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.03em] ${active ? "ts-rise" : ""}`}
+                      className={`font-display mt-2 text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.03em] ${active ? "ts-rise" : ""}`}
                       style={{ animationDelay: "70ms" }}
                     >
                       {s.title}
@@ -271,8 +276,10 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
                       <span className="inline-flex items-center gap-1.5 text-fg">
                         <Star size={13} aria-hidden /> {s.rating.toFixed(1)}
                       </span>
-                      <span>{s.episodes} episodes</span>
-                      <span>{formatCount(s.plays)} plays</span>
+                      <span>
+                        {s.episodes} {s.episodes === 1 ? "episode" : "episodes"}
+                      </span>
+                      {s.plays > 0 && <span>{formatCount(s.plays)} plays</span>}
                     </p>
                     <div className={`mt-5 flex gap-3 ${active ? "ts-rise" : ""}`} style={{ animationDelay: "240ms" }}>
                       <Link href={`/show/${s.slug}?autoplay=1`} className="btn btn-primary">

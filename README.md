@@ -101,7 +101,7 @@ src/
 
 ## Payments (Easebuzz)
 
-Premium is bought at `/subscribe`. Set `EASEBUZZ_MERCHANT_KEY`, `EASEBUZZ_SALT` and `EASEBUZZ_ENV=prod`; without a key and salt, buying is off.
+Premium is bought at `/pricing` (`/subscribe` redirects there; buyers return to `/subscribe/done`). Set `EASEBUZZ_MERCHANT_KEY`, `EASEBUZZ_SALT` and `EASEBUZZ_ENV=prod`; without a key and salt, buying is off.
 
 - Plans and prices: `src/lib/payments/plans.ts`. A plan is paid once and doesn't renew.
 - Premium is added only after the server asks Easebuzz about the order (`settlePayment` in `src/lib/payments/payments.ts`). The return address and webhook only say which order to check.

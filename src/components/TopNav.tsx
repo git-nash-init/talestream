@@ -12,6 +12,7 @@ const TABS = [
   { href: "/audio-books", label: "Audiobooks" },
   { href: "/originals", label: "Originals" },
   { href: "/new-hot", label: "New & Hot" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 function activeTab(path: string): string | null {
@@ -82,7 +83,7 @@ function Tabs({ active, variant }: { active: string | null; variant: "pill" | "r
             key={t.href}
             href={t.href}
             aria-current={on ? "page" : undefined}
-            className={`relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full font-medium transition-colors duration-200 ${
+            className={`relative z-10 ${variant === "pill" && t.href === "/pricing" ? "hidden lg:inline-flex" : "inline-flex"} shrink-0 items-center justify-center whitespace-nowrap rounded-full font-medium transition-colors duration-200 ${
               variant === "pill" ? "h-9 px-4 text-sm" : "h-10 px-3 text-sm"
             } ${on ? "text-fg" : "text-muted hover:text-fg"}`}
           >
@@ -121,14 +122,14 @@ export default function TopNav() {
             <Link
               href="/explore"
               aria-label="Search"
-              className="glass-pill hidden h-11 items-center gap-2.5 pl-3.5 pr-5 text-sm text-muted transition-colors hover:bg-[var(--glass-hover)] hover:text-fg lg:inline-flex"
+              className="glass-pill hidden h-11 items-center gap-2.5 pl-3.5 pr-5 text-sm text-muted transition-colors hover:bg-[var(--glass-hover)] hover:text-fg xl:inline-flex"
             >
               <Search size={17} aria-hidden /> Search stories
             </Link>
             <Link
               href="/explore"
               aria-label="Search"
-              className="icon-btn glass-pill !hidden sm:!inline-flex lg:!hidden"
+              className="icon-btn glass-pill !hidden sm:!inline-flex xl:!hidden"
             >
               <Search size={19} />
             </Link>

@@ -142,6 +142,22 @@ p { text-wrap: pretty; }
 .glass-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(var(--tint-a) / 0.25), inset 0 1px 0 var(--glass-highlight); }
 .glass-input::placeholder { color: var(--muted); }
 
+/* hero words: a panel over the picture on phones, plain text beside it from 768px */
+@media (max-width: 767.98px) {
+  .hero-words { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: var(--r-lg); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); }
+}
+
+/* Plan ticket: notches where the price stub tears off. The stub is --stub wide. */
+.ticket {
+  --ticket: color-mix(in srgb, var(--fg) 10%, var(--bg-solid));
+  --stub: 8.5rem;
+  --n: 10px;
+  -webkit-mask: radial-gradient(circle var(--n) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--n) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--n) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--n) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+:root[data-theme="light"] .ticket { --ticket: var(--bg-solid); }
+
 /* light sweep on hover: a thin specular band, not a glow */
 .glass-sheen::before {
   content: "";

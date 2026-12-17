@@ -144,7 +144,7 @@ export default function MediaStage({
         </span>
         <p className="font-display mt-3 text-lg font-semibold leading-snug">This episode is for Premium members</p>
         <p className="mt-1 text-sm text-muted">The rest of {show.title} opens with a plan.</p>
-        <Link href="/subscribe" className="btn btn-primary mt-4 w-full">
+        <Link href="/pricing" className="btn btn-primary mt-4 w-full">
           See plans
         </Link>
       </div>

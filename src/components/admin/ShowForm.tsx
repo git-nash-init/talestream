@@ -46,15 +46,11 @@ function FocusPicker({
   url,
   x,
   y,
-  fit,
-  zoom,
   onChange,
 }: {
   url: string;
   x: number;
   y: number;
-  fit: "contain" | "cover";
-  zoom: number;
   onChange: (x: number, y: number) => void;
 }) {
   const set = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -99,23 +95,8 @@ function FocusPicker({
       </div>
       <p className="adm-hint">Preview on the home page:</p>
       <div className="relative aspect-[16/7] w-full overflow-hidden rounded-[var(--r-md)] border border-border bg-black">
-        {fit === "contain" ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt="" draggable={false} className="absolute inset-0 h-full w-full scale-125 object-cover opacity-50 blur-xl" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={url}
-              alt=""
-              draggable={false}
-              className="absolute top-1/2 aspect-[2/3] -translate-y-1/2 rounded-md object-cover shadow-xl"
-              style={{ height: `${zoom * 0.86}%`, left: `${x}%`, transform: `translate(-${x}%, -50%)` }}
-            />
-          </>
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt="" draggable={false} className="h-full w-full object-cover" style={{ objectPosition: `${x}% ${y}%` }} />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={url} alt="" draggable={false} className="h-full w-full object-cover" style={{ objectPosition: `${x}% ${y}%` }} />
       </div>
     </div>
   );
@@ -503,7 +484,7 @@ export default function ShowForm({
               </div>
               <p className="adm-hint mb-2">
                 {v.heroFit === "contain"
-                  ? "The whole cover is shown (nothing is cut off) over a soft blurred copy. Drag the dot to move it left or right, and use Size to make it smaller."
+                  ? "The whole cover stands beside the title, with the preview clip next to it on wide screens. Use Size to make them smaller."
                   : "The cover fills the whole banner and the edges are cropped. Drag the dot to choose the part that must stay in view."}
               </p>
               {v.heroFit === "contain" && (
@@ -524,14 +505,9 @@ export default function ShowForm({
                   />
                 </div>
               )}
-              <FocusPicker
-                url={cover.url}
-                x={v.heroFocusX}
-                y={v.heroFocusY}
-                fit={v.heroFit}
-                zoom={v.heroZoom}
-                onChange={(x, y) => setV((s) => ({ ...s, heroFocusX: x, heroFocusY: y }))}
-              />
+              {v.heroFit === "cover" && (
+                <FocusPicker url={cover.url} x={v.heroFocusX} y={v.heroFocusY} onChange={(x, y) => setV((s) => ({ ...s, heroFocusX: x, heroFocusY: y }))} />
+              )}
               <button
                 type="button"
                 className="btn btn-ghost mt-2"

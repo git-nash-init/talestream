@@ -27,6 +27,16 @@ async function PopularContent() {
   const topRated = [...nonByte].sort((a, b) => b.rating - a.rating || b.plays - a.plays);
   const tv = all.filter((s) => s.kind === "tv");
 
+  // a young catalogue would print the same few posters in every row: say it once instead
+  if (nonByte.length < 4) {
+    return (
+      <>
+        <HeroCarousel shows={featured} />
+        <Shelf title="Now streaming" shows={all} />
+      </>
+    );
+  }
+
   return (
     <>
       <HeroCarousel shows={featured} />

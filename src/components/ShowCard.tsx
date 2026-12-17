@@ -31,10 +31,12 @@ export function ShowCardBody({ show, rank, blur = false }: { show: CardShow; ran
         <p className="font-display line-clamp-2 text-[0.9rem] font-semibold leading-[1.15] text-fg">{show.title}</p>
         <p className="mt-1 flex items-center justify-between gap-2 text-xs tabular-nums text-muted">
           <span className="min-w-0 truncate">{show.genres[0] ?? show.language}</span>
-          <span className="inline-flex shrink-0 items-center gap-1">
-            <Icon size={11} aria-hidden />
-            {formatCount(show.plays)}
-          </span>
+          {show.plays > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-1">
+              <Icon size={11} aria-hidden />
+              {formatCount(show.plays)}
+            </span>
+          )}
         </p>
       </div>
     </div>

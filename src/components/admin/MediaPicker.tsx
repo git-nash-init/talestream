@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { LoaderCircle, Search, X, CircleAlert, Inbox } from "lucide-react";
 import Uploader from "./Uploader";
 import { MediaThumb } from "./ui";
@@ -67,8 +68,11 @@ export default function MediaPicker({
       if (e.key === "Escape") closeRef.current();
     };
     window.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
       prev?.focus?.();
     };
   }, []);
@@ -77,7 +81,8 @@ export default function MediaPicker({
     void Promise.resolve(onPick({ id: m.id, kind: m.kind }));
   };
 
-  return (
+  // portal: the glass card this opens from has a backdrop-filter, which would trap the fixed layer inside it
+  return createPortal(
     <div className="adm-fade fixed inset-0 z-[80] flex items-end justify-center bg-bg/70 md:items-center md:p-6" onClick={onClose}>
       <div
         role="dialog"
@@ -163,6 +168,7 @@ export default function MediaPicker({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

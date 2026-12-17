@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Hostinger runs the standalone server output (same setup as the other Node sites on the account).
   output: "standalone",
+  // The plans page used to live at /subscribe. /subscribe/done stays: Easebuzz sends buyers back there.
+  redirects: async () => [{ source: "/subscribe", destination: "/pricing", permanent: false }],
   // Shared hosting has a small CPU/process budget: keep build workers low.
   experimental: { cpus: 2 },
   outputFileTracingIncludes: {

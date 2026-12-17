@@ -234,7 +234,7 @@ export default function WatchView({ show, episodes, episodeParam }: { show: Show
               {s.blockedByPaywall && isThisShow && (
                 <p className="fade-up mt-2 rounded-[var(--r-sm)] bg-[var(--surface)] px-3 py-2.5 text-center text-sm text-muted">
                   The next episode is on Premium.{" "}
-                  <Link href="/subscribe" className="font-semibold text-fg underline decoration-fg/30 underline-offset-4">
+                  <Link href="/pricing" className="font-semibold text-fg underline decoration-fg/30 underline-offset-4">
                     See plans
                   </Link>
                 </p>

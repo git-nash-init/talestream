@@ -231,7 +231,7 @@ export default function ProfileClient() {
                 )}
               </span>
             ) : (
-              <Link href="/subscribe" className="btn btn-ghost">
+              <Link href="/pricing" className="btn btn-ghost">
                 <Crown size={16} strokeWidth={1.75} className="text-accent" /> See Premium plans
               </Link>
             )}

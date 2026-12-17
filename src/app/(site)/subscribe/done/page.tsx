@@ -74,7 +74,7 @@ async function Result({ searchParams }: Props) {
         title="The payment didn't go through"
         body="Premium wasn't added. If your bank took the money and confirms it within a day, Premium turns on by itself."
       >
-        <Link href="/subscribe" className="btn btn-primary">
+        <Link href="/pricing" className="btn btn-primary">
           Try again
         </Link>
       </Message>
@@ -88,7 +88,7 @@ async function Result({ searchParams }: Props) {
       <a href={`/subscribe/done?order=${order}`} className="btn btn-primary">
         Check again
       </a>
-      <Link href="/subscribe" className="btn btn-ghost">
+      <Link href="/pricing" className="btn btn-ghost">
         Back to plans
       </Link>
     </Message>

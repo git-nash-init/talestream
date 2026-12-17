@@ -4,8 +4,8 @@ export function HeroSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading featured shows" className="relative -mt-[var(--topnav-h,4rem)]">
       <div className="skeleton relative h-[min(82dvh,760px)] min-h-[34rem] !rounded-none md:min-h-[32rem]">
-        <div className="mx-auto flex h-full max-w-[1600px] items-end px-4 pb-[4.75rem] sm:px-6 md:pb-28 lg:px-10">
-          <div className="glass-strong w-full max-w-[38rem] p-5 sm:p-7">
+        <div className="mx-auto flex h-full max-w-[1600px] items-end px-4 pb-[4.75rem] sm:px-6 md:items-center md:pb-16 md:pt-[calc(var(--topnav-h,4rem)+2.5rem)] lg:px-10">
+          <div className="hero-words w-full p-5 sm:p-7 md:max-w-[50%] md:p-0 lg:max-w-[26rem] xl:max-w-[36rem]">
             <div className="skeleton h-3.5 w-48" />
             <div className="skeleton mt-4 h-10 w-4/5 sm:h-14" />
             <div className="skeleton mt-4 h-4 w-full" />

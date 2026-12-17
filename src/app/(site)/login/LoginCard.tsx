@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, LoaderCircle, TriangleAlert } from "lucide-react";
-import ArtWall from "@/components/Player/ArtWall";
+import PosterWall from "@/components/PosterWall";
+import Wordmark from "@/components/Wordmark";
 import { useViewer } from "@/lib/useViewer";
 import { signInAction, signUpAction, type FormState } from "./actions";
 
@@ -49,13 +50,10 @@ export default function LoginCard({ googleEnabled }: { googleEnabled: boolean })
 
   return (
     <Shell>
-      <p className="font-display text-xl font-semibold tracking-[-0.01em]">
-        TaleStream<span className="text-accent">.</span>
-      </p>
-      <h1 className="font-display mt-6 text-[clamp(2rem,5.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
+      <h1 className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.02]">
         Pick up the story where you left it
       </h1>
-      <p className="mt-3 text-[15px] leading-relaxed text-muted">
+      <p className="mt-4 leading-relaxed text-muted">
         Sign in to keep your place in every episode, and your saved and liked shows, on every device.
       </p>
 
@@ -66,14 +64,14 @@ export default function LoginCard({ googleEnabled }: { googleEnabled: boolean })
         </div>
       )}
 
-      <div role="group" aria-label="Sign in or create an account" className="glass-pill mt-6 grid grid-cols-2 p-1 text-sm font-medium">
+      <div role="group" aria-label="Sign in or create an account" className="tabs mt-8">
         {(["in", "up"] as const).map((m) => (
           <button
             key={m}
             type="button"
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
-            className={`h-11 rounded-full transition-colors duration-200 ${mode === m ? "bg-[var(--surface-2)] text-fg" : "text-muted [@media(hover:hover)]:hover:text-fg"}`}
+            className="tab"
           >
             {m === "in" ? "Sign in" : "Create account"}
           </button>
@@ -112,7 +110,7 @@ export default function LoginCard({ googleEnabled }: { googleEnabled: boolean })
   );
 }
 
-const inputClass = "glass-input mt-2 block h-12 w-full px-4 text-base";
+const inputClass = "field mt-2 block h-12 w-full px-4 text-base";
 
 function EmailForm({ mode }: { mode: Mode }) {
   const up = mode === "up";
@@ -134,7 +132,7 @@ function EmailForm({ mode }: { mode: Mode }) {
   }, [done, refresh]);
 
   return (
-    <form action={action} className="mt-5 space-y-4">
+    <form action={action} className="mt-6 space-y-5">
       {state && !state.ok && (
         <p role="alert" className="flex items-start gap-2.5 rounded-[var(--r-sm)] border border-accent/40 bg-accent/10 px-3 py-2.5 text-sm leading-snug">
           <TriangleAlert size={17} strokeWidth={1.75} className="mt-px shrink-0 text-accent" aria-hidden />
@@ -142,17 +140,17 @@ function EmailForm({ mode }: { mode: Mode }) {
         </p>
       )}
       {up && (
-        <label className="block text-sm font-medium">
+        <label className="block font-medium">
           Name
           <input name="name" type="text" autoComplete="name" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
         </label>
       )}
-      <label className="block text-sm font-medium">
+      <label className="block font-medium">
         Email
         <input name="email" type="email" inputMode="email" autoComplete={up ? "email" : "username"} autoCapitalize="none" spellCheck={false} required maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
       </label>
       <div>
-        <label htmlFor="viewer-password" className="block text-sm font-medium">
+        <label htmlFor="viewer-password" className="block font-medium">
           Password
         </label>
         <div className="relative mt-2">
@@ -167,14 +165,14 @@ function EmailForm({ mode }: { mode: Mode }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             aria-describedby={up ? "viewer-password-hint" : undefined}
-            className="glass-input block h-12 w-full pl-4 pr-12 text-base"
+            className="field block h-12 w-full pl-4 pr-12 text-base"
           />
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
             aria-label={show ? "Hide password" : "Show password"}
             aria-pressed={show}
-            className="absolute right-0.5 top-0.5 grid h-11 w-11 place-items-center rounded-full text-muted hover:text-fg"
+            className="absolute right-0.5 top-0.5 grid h-11 w-11 place-items-center rounded-[var(--r-sm)] text-muted hover:text-fg"
           >
             {show ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
           </button>
@@ -193,15 +191,19 @@ function EmailForm({ mode }: { mode: Mode }) {
   );
 }
 
+/** Form on the left, the poster wall on the right (a strip above the form on phones). */
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative isolate flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden px-4 py-10">
-      <ArtWall />
-      <div className="glass-strong fade-up w-full max-w-[26rem] p-6 sm:p-8">
-        <Link href="/" aria-label="Back to home" className="icon-btn -ml-2 -mt-2 mb-1 text-muted">
-          <ArrowLeft size={20} strokeWidth={1.75} />
+    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="flex flex-col px-4 py-6 sm:px-10 lg:order-none lg:px-16">
+        <Link href="/" aria-label="TaleStream home" className="inline-flex min-h-11 w-fit items-center gap-2">
+          <ArrowLeft size={20} strokeWidth={1.75} aria-hidden className="text-muted" />
+          <Wordmark />
         </Link>
-        {children}
+        <div className="fade-up mx-auto my-auto w-full max-w-[28rem] py-10">{children}</div>
+      </div>
+      <div className="relative max-lg:hidden">
+        <PosterWall />
       </div>
     </div>
   );

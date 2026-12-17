@@ -31,7 +31,7 @@ async function SeeAllContent({ params }: { params: Promise<{ collection: string 
   return (
     <>
       <BrowseHeader title={c.title} count={shows.length} hue={shows[0]?.hue ?? c.hue} kind={shows[0]?.kind} imageUrl={images[`banner:collection:${key}`] ?? bundledImage(`banner:collection:${key}`)} />
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-6 pt-6 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pt-8 sm:px-6 lg:px-10">
         <SortableGrid shows={shows} defaultSort={c.sort} emptyTitle="Nothing in this collection yet" />
       </div>
     </>

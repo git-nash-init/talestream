@@ -33,12 +33,12 @@ export function ProcessingBadge({ status, error }: { status: ProcessingStatus | 
   const [open, setOpen] = useState(false);
   if (!status || status === "none") return null;
 
-  const base = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold";
+  const base = "inline-flex items-center gap-1.5 rounded-[var(--r-sm)] px-2.5 py-0.5 text-xs font-semibold";
   const Icon = status === "queued" ? Clock : status === "processing" ? LoaderCircle : status === "ready" ? Check : TriangleAlert;
   const icon = <Icon size={13} className={`shrink-0 ${status === "processing" ? "adm-spin" : ""}`} aria-hidden />;
   const tone =
     status === "failed"
-      ? "bg-accent/15 text-accent border border-accent/50"
+      ? "bg-accent-soft text-accent border border-accent/50"
       : status === "ready"
         ? "border border-border bg-surface text-fg"
         : "border border-border bg-surface text-muted";
@@ -82,7 +82,7 @@ export function AudioReadyTick() {
       className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-fg"
       title="A small audio-only copy of this video exists."
     >
-      <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[var(--accent-ink)]" aria-hidden>
+      <span className="inline-flex h-4 w-4 items-center justify-center rounded-[var(--r-sm)] bg-accent text-[var(--accent-ink)]" aria-hidden>
         <Check size={11} strokeWidth={3} />
       </span>
       <Headphones size={14} className="text-muted" aria-hidden />

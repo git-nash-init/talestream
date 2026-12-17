@@ -73,7 +73,7 @@ export default function SearchFilterBar({
           placeholder={placeholder}
           aria-label={placeholder}
           maxLength={LIMITS.search}
-          className="glass-input adm-input !pl-10 !pr-10"
+          className="field adm-input !pl-10 !pr-10"
         />
         {pending ? (
           <LoaderCircle size={16} aria-hidden className="adm-spin absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -83,7 +83,7 @@ export default function SearchFilterBar({
               type="button"
               aria-label="Clear search"
               onClick={() => onSearch("")}
-              className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-fg"
+              className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[var(--r-sm)] text-muted hover:text-fg"
             >
               <X size={16} aria-hidden />
             </button>

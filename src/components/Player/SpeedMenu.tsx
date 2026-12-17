@@ -8,7 +8,7 @@ const label = (s: number) => (s === 1 ? "Normal" : `${s}x`);
 
 /**
  * Playback speed. Phones get a bottom sheet with 52px rows; larger screens get a small popover
- * anchored to the button. Rendered in a portal so the glass control panel can't trap it.
+ * anchored to the button. Rendered in a portal so nothing around it can clip it.
  */
 export default function SpeedMenu({
   rate,
@@ -56,7 +56,7 @@ export default function SpeedMenu({
               role="menu"
               aria-label="Playback speed"
               style={anchor ? { right: anchor.right, bottom: anchor.bottom } : undefined}
-              className={`glass-strong ts-sheet-up !absolute inset-x-0 bottom-0 !rounded-b-none p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:w-40 sm:!rounded-[var(--r-md)] sm:p-1.5 ${
+              className={`panel-strong ts-sheet-up !absolute inset-x-0 bottom-0 !rounded-b-none p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:w-40 sm: sm:p-1.5 ${
                 anchor ? "" : "sm:bottom-24 sm:right-6"
               }`}
             >
@@ -73,7 +73,7 @@ export default function SpeedMenu({
                     onChange(s);
                     setOpen(false);
                   }}
-                  className={`flex min-h-[52px] w-full items-center justify-between rounded-[var(--r-sm)] px-4 text-base tabular-nums outline-none transition-colors duration-200 focus-visible:bg-[var(--glass-hover)] active:bg-[var(--glass-hover)] sm:min-h-10 sm:px-3 sm:text-sm [@media(hover:hover)]:hover:bg-[var(--glass-hover)] ${
+                  className={`flex min-h-[52px] w-full items-center justify-between rounded-[var(--r-sm)] px-4 text-base tabular-nums outline-none transition-colors duration-200 focus-visible:bg-[var(--hover)] active:bg-[var(--hover)] sm:min-h-10 sm:px-3 sm:text-sm [@media(hover:hover)]:hover:bg-[var(--hover)] ${
                     s === rate ? "font-semibold text-accent" : "text-fg"
                   }`}
                 >

@@ -1,8 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Shelf from "@/components/Shelf";
-import Top10Row from "@/components/Top10Row";
-import ComingSoon from "@/components/SeeAll/ComingSoon";
 import BrowseHeader from "@/components/SeeAll/PageHeader";
 import Stagger from "@/components/SeeAll/Stagger";
 import EmptyState from "@/components/SeeAll/EmptyState";
@@ -23,24 +21,24 @@ async function NewHotContent() {
   }
 
   const freshSlugs = new Set(fresh.map((s) => s.slug));
-  // Deterministic "upcoming" slate: shows not already marked new, lowest plays first.
-  const upcoming = all
+  // the quiet end of the catalogue: not marked new, fewest plays first
+  const missed = all
     .filter((s) => !freshSlugs.has(s.slug) && s.kind !== "byte")
     .sort((a, b) => a.plays - b.plays)
     .slice(0, 8);
 
   return (
     <>
-      <BrowseHeader title="New & Hot" hue={8} kind="tv" backHref={null} description="What everyone is playing, and what lands next" imageUrl={images["banner:new-hot"] ?? bundledImage("banner:new-hot")} />
-      <div className="mt-2">
+      <BrowseHeader title="New & Hot" hue={8} kind="tv" backHref={null} description="What everyone is playing, and what just arrived" imageUrl={images["banner:new-hot"] ?? bundledImage("banner:new-hot")} />
+      <div>
         <Stagger index={0}>
-          <Top10Row title="Hottest this week" subtitle="Top 15 by plays" shows={hottest} />
+          <Shelf ranked title="Hottest" subtitle="Top 15 by plays" shows={hottest} />
         </Stagger>
         <Stagger index={1}>
           <Shelf title="Just added" shows={fresh} seeAllHref="/see-all/new" />
         </Stagger>
         <Stagger index={2}>
-          <ComingSoon title="Coming soon" shows={upcoming} />
+          <Shelf title="You may have missed" subtitle="Fewer people have found these yet" shows={missed} />
         </Stagger>
       </div>
     </>

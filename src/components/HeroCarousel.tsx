@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Poster from "./Poster";
 import { pictureCss, type Picture } from "./Player/framing";
 import BrowseStyles from "./SeeAll/BrowseStyles";
@@ -14,10 +14,10 @@ const VIDEO_SLIDE = 8000;
 const IMAGE_FIRST_MS = 2500;
 const FADE_MS = 1600;
 const KIND_LABEL: Record<Show["kind"], string> = {
-  original: "Original series",
-  audiobook: "Audiobook",
-  tv: "TV series",
-  byte: "Bytes",
+  original: "original series",
+  audiobook: "audiobook",
+  tv: "video series",
+  byte: "short",
 };
 
 type HeroShow = Show & {
@@ -32,9 +32,9 @@ type HeroShow = Show & {
 
 /**
  * The pictures of one slide. Two looks, chosen per show in the admin:
- *  - "contain" (default): on wide screens the whole cover stands to the right of the words, with the preview clip
- *    playing in its own frame next to it. On phones the cover fills the banner and fades into the clip.
- *  - "cover": the cover fills the whole banner, cropped around the focus point, and fades into the clip.
+ *  - "contain" (default): the whole cover stands at the right edge of the hoarding, and on wide screens the preview
+ *    clip plays in the panel next to it. Below that width the cover fades into the clip.
+ *  - "cover": the picture fills everything beside the words, cropped around the focus point, and fades into the clip.
  */
 function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; active: boolean; near: boolean; running: boolean; reduced: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -73,7 +73,7 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
     } catch {
       /* not seekable yet: it starts from 0 anyway */
     }
-    const beside = contain && window.matchMedia("(min-width: 1024px)").matches;
+    const beside = contain && window.matchMedia("(min-width: 1280px)").matches;
     const t = setTimeout(() => setReveal(true), beside ? 0 : IMAGE_FIRST_MS);
     return () => {
       clearTimeout(t);
@@ -94,37 +94,24 @@ function HeroMedia({ show, active, near, running, reduced }: { show: HeroShow; a
 
   if (!contain) {
     return (
-      <div ref={box} className="absolute inset-0">
+      <div ref={box} className="relative h-full w-full overflow-hidden">
         <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
         {layer}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg via-bg/70 to-transparent max-md:hidden" />
       </div>
     );
   }
 
   return (
-    <>
-      {/* a faint wash of the cover's own colours, kept off the words */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={show.coverUrl!} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-125 object-cover opacity-40 blur-3xl max-md:hidden" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg from-30% via-bg/80 to-bg/30 max-md:hidden" />
-      <div className="absolute inset-0 md:bottom-16 md:top-[calc(var(--topnav-h,4rem)+2.5rem)]">
-        <div className="mx-auto flex h-full max-w-[1600px] items-center justify-end gap-4 md:px-6 lg:px-10">
-          <div className="max-md:absolute max-md:inset-0 md:max-lg:!h-auto md:max-lg:w-[44%] md:relative md:aspect-[2/3] md:overflow-hidden md:rounded-[var(--r-md)] md:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)]" style={{ height: `${zoom}%` }}>
-            <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
-          </div>
-          {clip && (
-            <div
-              ref={box}
-              className="max-md:absolute max-md:inset-0 md:hidden lg:relative lg:block lg:aspect-[9/16] lg:overflow-hidden lg:rounded-[var(--r-md)] lg:bg-surface lg:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)]"
-              style={{ height: `${zoom}%` }}
-            >
-              {layer}
-            </div>
-          )}
-        </div>
+    <div className="relative flex h-full w-full items-center justify-end">
+      <div className="relative w-full overflow-hidden xl:aspect-[2/3] xl:w-auto" style={{ height: `${zoom}%` }}>
+        <Poster show={show} ratio="fill" caption={false} className="!rounded-none" focus={focus} />
       </div>
-    </>
+      {clip && (
+        <div ref={box} className="absolute inset-0 overflow-hidden xl:relative xl:inset-auto xl:aspect-[9/16]" style={{ height: `${zoom}%` }}>
+          {layer}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -162,15 +149,13 @@ function ClipLayer({
 }
 
 /**
- * Home hero: the words on the left on clear space, the show's pictures on the right. On phones the picture
- * fills the banner and the words sit in a panel at its foot. It slides under the sticky nav.
- * Swipe, arrow keys and buttons navigate; hover, keyboard focus, touch and the pause button hold the timer;
- * reduced-motion users get no autoplay and no drift.
+ * Home hero: a painted hoarding. The words sit on flat red, the show's pictures run to the edge beside them
+ * (above them on phones). Swipe, arrow keys and buttons navigate; hover, keyboard focus, touch and the pause
+ * button hold the timer; reduced-motion users get no autoplay.
  */
 export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
   const n = shows.length;
   const [index, setIndex] = useState(0);
-  const [prev, setPrev] = useState(-1);
   const [userPaused, setUserPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [focusIn, setFocusIn] = useState(false);
@@ -189,10 +174,9 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
   const go = useCallback(
     (i: number) => {
       if (!n) return;
-      setPrev(index);
       setIndex(((i % n) + n) % n);
     },
-    [n, index],
+    [n],
   );
 
   if (!n) return null;
@@ -203,7 +187,7 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured shows"
-      className="relative isolate -mt-[var(--topnav-h,4rem)] overflow-hidden"
+      className="on-hoard relative isolate overflow-hidden"
       style={{ touchAction: "pan-y" }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -232,122 +216,87 @@ export default function HeroCarousel({ shows }: { shows: HeroShow[] }) {
       }}
     >
       <BrowseStyles />
-      <div className="relative h-[min(82dvh,760px)] min-h-[34rem] w-full md:min-h-[32rem]">
-        <div aria-live={running ? "off" : "polite"} className="absolute inset-0">
-          {shows.map((s, i) => {
-            const active = i === index;
-            const drifting = active || i === prev;
-            return (
-              <div
-                key={s.slug}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${n}`}
-                inert={!active}
-                className="absolute inset-0 transition-opacity duration-700 ease-[var(--ease)]"
-                style={{ opacity: active ? 1 : 0 }}
-              >
-                <div className={`absolute inset-0 ${drifting && s.heroFit === "cover" ? "ts-kb" : ""}`} style={{ transformOrigin: "62% 40%" }}>
-                  <HeroMedia show={s} active={active} near={i === (index + 1) % n} running={running || (active && !autoplay)} reduced={reduced} />
-                </div>
-                <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-bg via-bg/60 to-transparent md:h-16 md:via-transparent" />
+      <div aria-live={running ? "off" : "polite"} className="grid">
+        {shows.map((s, i) => {
+          const active = i === index;
+          const rise = active ? "ts-rise" : "";
+          return (
+            <div
+              key={s.slug}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${n}`}
+              inert={!active}
+              className="relative flex flex-col transition-opacity duration-500 ease-[var(--ease)] [grid-area:1/1] md:min-h-[32rem] md:justify-center xl:h-[min(calc(100dvh-7.5rem),46vw,760px)]"
+              style={{ opacity: active ? 1 : 0 }}
+            >
+              <div className={`relative aspect-square w-full md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[44%] ${s.heroFit === "cover" ? "xl:w-[56%]" : "xl:w-auto"}`}>
+                <HeroMedia show={s} active={active} near={i === (index + 1) % n} running={running || (active && !autoplay)} reduced={reduced} />
+              </div>
 
-                <div className={`relative mx-auto pointer-events-none flex h-full max-w-[1600px] items-end px-4 ${n > 1 ? "pb-[4.75rem]" : "pb-4"} sm:px-6 md:items-center md:pb-16 md:pt-[calc(var(--topnav-h,4rem)+2.5rem)] lg:px-10`}>
-                  <div className="hero-words pointer-events-auto w-full p-5 sm:p-7 md:max-w-[50%] md:p-0 lg:max-w-[26rem] xl:max-w-[36rem]">
-                    <p className={`text-[13px] text-muted ${active ? "ts-rise" : ""}`}>
-                      {KIND_LABEL[s.kind]} <span aria-hidden>/</span> {s.language} <span aria-hidden>/</span> {s.genres.slice(0, 2).join(", ")}
-                    </p>
-                    <h2
-                      className={`font-display mt-2 text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.03em] ${active ? "ts-rise" : ""}`}
-                      style={{ animationDelay: "70ms" }}
-                    >
-                      {s.title}
-                    </h2>
-                    <p
-                      className={`mt-3 line-clamp-3 max-w-[52ch] text-[15px] leading-relaxed text-fg/80 sm:text-base ${active ? "ts-rise" : ""}`}
-                      style={{ animationDelay: "130ms" }}
-                    >
-                      {s.description}
-                    </p>
-                    <p
-                      className={`mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] tabular-nums text-muted ${active ? "ts-rise" : ""}`}
-                      style={{ animationDelay: "180ms" }}
-                    >
-                      <span className="inline-flex items-center gap-1.5 text-fg">
-                        <Star size={13} aria-hidden /> {s.rating.toFixed(1)}
-                      </span>
-                      <span>
-                        {s.episodes} {s.episodes === 1 ? "episode" : "episodes"}
-                      </span>
-                      {s.plays > 0 && <span>{formatCount(s.plays)} plays</span>}
-                    </p>
-                    <div className={`mt-5 flex gap-3 ${active ? "ts-rise" : ""}`} style={{ animationDelay: "240ms" }}>
-                      <Link href={`/show/${s.slug}?autoplay=1`} className="btn btn-primary">
-                        <Play size={17} fill="currentColor" strokeWidth={0} aria-hidden />
-                        {s.kind === "tv" || s.kind === "byte" ? "Watch now" : "Start listening"}
-                      </Link>
-                      <Link href={`/show/${s.slug}`} className="btn btn-ghost">
-                        Details
-                      </Link>
-                    </div>
+              <div className="relative mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 md:py-12 lg:px-10">
+                <div className="md:w-[50%] xl:w-[38%]">
+                  <h2 className={`text-[clamp(2.75rem,6.2vw,6rem)] leading-[0.98] ${rise}`}>{s.title}</h2>
+                  <p className={`mt-4 line-clamp-3 max-w-[46ch] text-[1.0625rem] leading-relaxed md:mt-6 ${rise}`} style={{ animationDelay: "60ms" }}>
+                    {s.description}
+                  </p>
+                  <div className={`mt-6 flex flex-wrap gap-3 md:mt-8 ${rise}`} style={{ animationDelay: "120ms" }}>
+                    <Link href={`/show/${s.slug}?autoplay=1`} className="btn btn-primary !min-h-13 !px-6">
+                      <Play size={18} fill="currentColor" strokeWidth={0} aria-hidden />
+                      {s.kind === "audiobook" ? "Start listening" : "Watch now"}
+                    </Link>
+                    <Link href={`/show/${s.slug}`} className="btn btn-ghost !min-h-13 !px-6">
+                      Details
+                    </Link>
                   </div>
+                  <p className={`mt-6 text-[15px] tabular-nums text-muted max-md:hidden ${rise}`} style={{ animationDelay: "160ms" }}>
+                    {s.language} {KIND_LABEL[s.kind]}, {s.episodes} {s.episodes === 1 ? "episode" : "episodes"}, rated {s.rating.toFixed(1)}
+                    {s.plays > 0 && `, ${formatCount(s.plays)} plays`}
+                  </p>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {n > 1 && (
-          <div className="absolute inset-x-0 bottom-0 z-20">
-            <div className="mx-auto flex max-w-[1600px] items-center gap-2 px-4 pb-3 sm:px-6 md:pb-8 lg:px-10">
-              <div role="tablist" aria-label="Choose slide" className="flex flex-1 md:max-w-sm md:flex-none md:basis-96">
-                {shows.map((s, i) => (
-                  <button
-                    key={s.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === index}
-                    aria-label={`Show ${i + 1}: ${s.title}`}
-                    onClick={() => go(i)}
-                    className="flex h-11 flex-1 items-center px-[3px]"
-                  >
-                    <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-fg/20">
-                      {i < index ? (
-                        <span className="absolute inset-0 bg-fg/70" />
-                      ) : i === index ? (
-                        <span
-                          key={index}
-                          className={`absolute inset-0 bg-fg ${autoplay ? "ts-progress" : ""}`}
-                          style={{ ["--dur" as string]: `${shows[index].previewUrl && !reduced ? VIDEO_SLIDE : INTERVAL}ms`, animationPlayState: running ? "running" : "paused" }}
-                          onAnimationEnd={() => go(index + 1)}
-                        />
-                      ) : null}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              {autoplay && (
-                <button
-                  type="button"
-                  onClick={() => setUserPaused((p) => !p)}
-                  aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"}
-                  className="icon-btn glass-pill"
-                >
-                  {userPaused ? <Play size={16} fill="currentColor" strokeWidth={0} /> : <Pause size={16} fill="currentColor" strokeWidth={0} />}
-                </button>
-              )}
-              <div className="ml-auto hidden gap-2 md:flex">
-                <button type="button" onClick={() => go(index - 1)} aria-label="Previous show" className="icon-btn glass-pill">
-                  <ChevronLeft size={20} />
-                </button>
-                <button type="button" onClick={() => go(index + 1)} aria-label="Next show" className="icon-btn glass-pill">
-                  <ChevronRight size={20} />
-                </button>
               </div>
             </div>
-          </div>
-        )}
+          );
+        })}
       </div>
+
+      {n > 1 && (
+        <div className="bg-hoard-deep">
+          <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-4 sm:px-6 lg:px-10">
+            <div role="tablist" aria-label="Choose slide" className="flex flex-1 md:max-w-md">
+              {shows.map((s, i) => (
+                <button key={s.slug} type="button" role="tab" aria-selected={i === index} aria-label={`Show ${i + 1}: ${s.title}`} onClick={() => go(i)} className="flex h-11 flex-1 items-center px-1">
+                  <span className="relative block h-1 w-full overflow-hidden bg-cream/30">
+                    {i < index ? (
+                      <span className="absolute inset-0 bg-cream" />
+                    ) : i === index ? (
+                      <span
+                        key={index}
+                        className={`absolute inset-0 bg-cream ${autoplay ? "ts-progress" : ""}`}
+                        style={{ ["--dur" as string]: `${shows[index].previewUrl && !reduced ? VIDEO_SLIDE : INTERVAL}ms`, animationPlayState: running ? "running" : "paused" }}
+                        onAnimationEnd={() => go(index + 1)}
+                      />
+                    ) : null}
+                  </span>
+                </button>
+              ))}
+            </div>
+            {autoplay && (
+              <button type="button" onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? "Resume slideshow" : "Pause slideshow"} className="icon-btn">
+                {userPaused ? <Play size={17} fill="currentColor" strokeWidth={0} /> : <Pause size={17} fill="currentColor" strokeWidth={0} />}
+              </button>
+            )}
+            <div className="ml-auto hidden md:flex">
+              <button type="button" onClick={() => go(index - 1)} aria-label="Previous show" className="icon-btn">
+                <ChevronLeft size={22} />
+              </button>
+              <button type="button" onClick={() => go(index + 1)} aria-label="Next show" className="icon-btn">
+                <ChevronRight size={22} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

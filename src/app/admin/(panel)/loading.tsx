@@ -8,7 +8,7 @@ export default function Loading() {
         <div className="skeleton h-10 w-72 max-w-full" />
       </div>
       <div className="skeleton mb-4 h-11 w-full max-w-md" />
-      <div className="glass overflow-hidden">
+      <div className="panel overflow-hidden">
         <SkeletonRows rows={6} />
       </div>
     </div>

@@ -53,7 +53,7 @@ export default async function ShowsPage({ searchParams }: { searchParams: Promis
         />
       </div>
 
-      <div className="glass overflow-hidden">
+      <div className="panel overflow-hidden">
         {items.length === 0 ? (
           filtered ? (
             <EmptyState
@@ -80,7 +80,7 @@ export default async function ShowsPage({ searchParams }: { searchParams: Promis
           )
         ) : (
           <>
-            <div className="hidden border-b border-border px-4 py-2.5 text-[0.8125rem] font-semibold text-muted md:grid md:grid-cols-[minmax(0,1fr)_9rem_7rem_auto] md:gap-4" aria-hidden>
+            <div className="hidden border-b border-border px-4 py-2.5 text-[0.8125rem] font-semibold text-muted lg:grid lg:grid-cols-[minmax(0,1fr)_9rem_7rem_auto] lg:gap-4" aria-hidden>
               <span>Show</span>
               <span>Kind</span>
               <span>Episodes</span>
@@ -88,8 +88,8 @@ export default async function ShowsPage({ searchParams }: { searchParams: Promis
             </div>
             <ul className="adm-list">
               {items.map((s) => (
-                <li key={s.id} className="px-3 py-3 md:px-4">
-                  <div className="flex flex-col gap-1 md:grid md:grid-cols-[minmax(0,1fr)_9rem_7rem_auto] md:items-center md:gap-4">
+                <li key={s.id} className="px-3 py-3 lg:px-4">
+                  <div className="flex flex-col gap-1 lg:grid lg:grid-cols-[minmax(0,1fr)_9rem_7rem_auto] lg:items-center lg:gap-4">
                     <Link href={`/admin/shows/${s.id}`} className="group flex min-w-0 items-center gap-3 rounded-[var(--r-sm)]">
                       {s.coverUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -102,20 +102,20 @@ export default async function ShowsPage({ searchParams }: { searchParams: Promis
                       <span className="min-w-0">
                         <span className="block truncate font-semibold group-hover:underline">{s.title}</span>
                         <span className="block truncate text-[0.8125rem] text-muted">/{s.slug}</span>
-                        <span className="block text-[0.8125rem] text-muted md:hidden">
-                          {kindLabel(s.kind)} · {s.language} · {plural(s.episodeCount, "episode")}
+                        <span className="block text-[0.8125rem] text-muted lg:hidden">
+                          {kindLabel(s.kind)}, {s.language}, {plural(s.episodeCount, "episode")}
                         </span>
                       </span>
                     </Link>
-                    <p className="hidden text-sm md:block">
+                    <p className="hidden text-sm lg:block">
                       {kindLabel(s.kind)}
                       <span className="block text-[0.8125rem] text-muted">{s.language}</span>
                     </p>
-                    <p className="hidden text-sm tabular-nums md:block">
+                    <p className="hidden text-sm tabular-nums lg:block">
                       {s.episodeCount}
                       <span className="block text-[0.8125rem] text-muted">{s.publishedEpisodes} live</span>
                     </p>
-                    <div className="flex items-center justify-between gap-3 pl-14 md:w-[10.5rem] md:justify-end md:pl-0">
+                    <div className="flex items-center justify-between gap-3 pl-14 lg:w-[10.5rem] lg:justify-end lg:pl-0">
                       <PublishSwitch kind="show" id={s.id} status={s.status} />
                       <Link href={`/admin/shows/${s.id}`} className="icon-btn text-muted hover:text-fg" aria-label={`Edit ${s.title}`}>
                         <Pencil size={18} aria-hidden />

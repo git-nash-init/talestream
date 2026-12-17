@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TextPage, { Prose } from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "Privacy policy | TaleStream",
@@ -7,13 +8,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="fade-up mx-auto w-full max-w-3xl px-4 py-10 sm:py-16">
-      <article className="glass p-6 sm:p-10">
-        <h1 className="font-display text-3xl font-semibold leading-tight text-fg sm:text-4xl">
-          Privacy policy
-        </h1>
-        <p className="mt-3 text-sm text-muted">Placeholder. This is not the final policy yet.</p>
-        <div className="mt-6 max-w-[65ch] space-y-5 leading-relaxed text-muted">
+    <TextPage title="Privacy policy">
+        <p className="mb-6 border-l-4 border-accent pl-4 font-medium">Placeholder. This is not the final policy yet.</p>
+        <Prose>
           <p>
             The full policy will be published before TaleStream has real viewers. It will say what
             we collect, why, how long we keep it, and how to ask for a copy or for deletion.
@@ -31,8 +28,7 @@ export default function PrivacyPage() {
           <p>
             Questions are welcome, but the contact form is not connected yet.
           </p>
-        </div>
-      </article>
-    </main>
+        </Prose>
+      </TextPage>
   );
 }

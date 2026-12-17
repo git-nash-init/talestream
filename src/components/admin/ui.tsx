@@ -1,12 +1,10 @@
 /* Server-safe presentational pieces shared by the admin pages (no hooks, no event handlers). */
 import Link from "next/link";
+import { Badge } from "@astryxdesign/core/Badge";
+import { EmptyState as AstryxEmptyState } from "@astryxdesign/core/EmptyState";
 import { ChevronLeft, ChevronRight, Film, Headphones, ImageIcon } from "lucide-react";
 import type { ReactNode } from "react";
-
-export interface Crumb {
-  label: string;
-  href?: string;
-}
+import Crumbs, { type Crumb } from "./Crumbs";
 
 export function PageHeader({
   crumbs = [],
@@ -23,35 +21,15 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="adm-in mb-6 pt-2 md:mb-8 md:pt-6">
+    <header className="mb-6 pt-4 md:pt-8">
       {!root && (
-      <nav aria-label="Breadcrumb" className="mb-2">
-        <ol className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-sm text-muted">
-          <li>
-            <Link href="/admin" className="inline-flex min-h-8 items-center rounded px-1 hover:text-fg">
-              Dashboard
-            </Link>
-          </li>
-          {crumbs.map((c, i) => (
-            <li key={`${c.label}-${i}`} className="flex min-w-0 items-center gap-1">
-              <ChevronRight size={14} aria-hidden className="shrink-0 opacity-60" />
-              {c.href ? (
-                <Link href={c.href} className="inline-flex min-h-8 items-center rounded px-1 hover:text-fg">
-                  {c.label}
-                </Link>
-              ) : (
-                <span aria-current="page" className="max-w-[60vw] truncate px-1 text-fg">
-                  {c.label}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+        <div className="mb-2">
+          <Crumbs crumbs={crumbs} />
+        </div>
       )}
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
-          <h1 className="font-display text-[clamp(1.6rem,3.6vw,2.5rem)] leading-[1.1]">{title}</h1>
+          <h1 className="text-[1.75rem] leading-tight">{title}</h1>
           {subtitle && <p className="mt-1.5 max-w-[65ch] text-[0.9375rem] text-muted">{subtitle}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -72,21 +50,14 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-start gap-3 px-5 py-10 sm:items-center sm:text-center md:py-14">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-surface text-muted">{icon}</span>
-      <h2 className="font-display text-xl">{title}</h2>
-      {body && <p className="max-w-[48ch] text-[0.9375rem] text-muted">{body}</p>}
-      {action && <div className="mt-1 flex flex-wrap gap-2">{action}</div>}
+    <div className="px-5 py-8 md:py-12">
+      <AstryxEmptyState icon={icon} title={title} description={body} headingLevel={2} actions={action} />
     </div>
   );
 }
 
 export function StatusPill({ status, liveLabel = "Live" }: { status: "draft" | "published"; liveLabel?: string }) {
-  return status === "published" ? (
-    <span className="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">{liveLabel}</span>
-  ) : (
-    <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted">Draft</span>
-  );
+  return status === "published" ? <Badge variant="green" label={liveLabel} /> : <Badge variant="neutral" label="Draft" />;
 }
 
 /** Thumbnail for a media file: the image itself, or an icon for audio / video. */

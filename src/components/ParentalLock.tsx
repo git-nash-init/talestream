@@ -103,15 +103,15 @@ export function ModalShell({
   }, [open, onClose]);
 
   if (!mounted || typeof document === "undefined") return null;
-  // portal: ancestors with backdrop-filter would otherwise become the containing block of this fixed layer
+  // portal: an ancestor with a transform would otherwise become the containing block of this fixed layer
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={label}>
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-black/55 transition-opacity duration-200 sm:bg-black/45 ${shown ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-black/65 transition-opacity duration-200 ${shown ? "opacity-100" : "opacity-0"}`}
       />
       <div
-        className={`glass-strong relative w-full max-w-md !rounded-b-none p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:!rounded-[var(--r-lg)] sm:pb-6 ${
+        className={`panel-strong relative w-full max-w-md !rounded-b-none p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-6 ${
           shown ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
         }`}
         style={{ transition: shown ? "transform .4s cubic-bezier(0.32,0.72,0,1), opacity .25s ease" : "transform .2s ease, opacity .2s ease" }}
@@ -227,10 +227,10 @@ export default function ParentalLock({
   return (
     <ModalShell open={open} onClose={onClose} label="Parental lock PIN">
       <div className="flex flex-col items-center text-center">
-        <span className="mb-4 grid h-12 w-12 place-items-center rounded-full bg-[var(--surface-2)] text-fg">
+        <span className="mb-4 grid h-12 w-12 place-items-center rounded-[var(--r-sm)] bg-[var(--surface-2)] text-fg">
           <Lock size={22} strokeWidth={1.75} />
         </span>
-        <h2 className="font-display text-2xl font-semibold">{title}</h2>
+        <h2 className="text-[2rem] leading-tight">{title}</h2>
         <p className="mt-1 text-sm text-muted">{sub}</p>
 
         <div ref={boxesRef} className="relative mt-6 flex gap-3" onClick={() => inputRef.current?.focus()}>
@@ -240,7 +240,7 @@ export default function ParentalLock({
             return (
               <div
                 key={i}
-                className={`glass-input grid h-14 w-12 place-items-center !rounded-[var(--r-sm)] text-2xl font-semibold transition-[border-color,transform] duration-200 ${
+                className={`field grid h-14 w-12 place-items-center !rounded-[var(--r-sm)] text-2xl font-semibold transition-[border-color,transform] duration-200 ${
                   error ? "!border-accent" : active ? "!border-fg" : filled ? "!border-accent" : ""
                 }`}
               >

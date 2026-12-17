@@ -53,7 +53,7 @@ export default function SeekBar({
         aria-valuenow={Math.round(shown)}
         aria-valuetext={`${formatTime(shown)} of ${formatTime(duration)}`}
         data-dragging={dragging}
-        className={`group relative flex h-11 ${compact ? "min-w-0 flex-1" : ""} cursor-pointer touch-none select-none items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent/70`}
+        className={`group relative flex h-11 ${compact ? "min-w-0 flex-1" : ""} cursor-pointer touch-none select-none items-center rounded-[var(--r-sm)] outline-none focus-visible:ring-2 focus-visible:ring-accent/70`}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
           setDrag(secAt(e.clientX));
@@ -86,13 +86,13 @@ export default function SeekBar({
         </div>
         {/* handle */}
         <div
-          className="pointer-events-none absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent bg-bg shadow-[0_2px_8px_rgb(0_0_0/0.35)] transition-transform duration-200 [@media(hover:hover)]:scale-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-focus-visible:scale-100 group-data-[dragging=true]:!scale-125"
+          className="pointer-events-none absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent bg-bg transition-transform duration-200 [@media(hover:hover)]:scale-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-focus-visible:scale-100 group-data-[dragging=true]:!scale-125"
           style={{ left: `${pct}%` }}
         />
         {/* time bubble */}
         {bubble !== null && (
           <div
-            className="glass-pill pointer-events-none !absolute -top-8 -translate-x-1/2 px-2.5 py-1 text-xs font-semibold tabular-nums"
+            className="pill pointer-events-none !absolute -top-8 -translate-x-1/2 px-2.5 py-1 text-xs font-semibold tabular-nums"
             style={{ left: `clamp(24px, ${bubblePct}%, calc(100% - 24px))` }}
           >
             {formatTime(bubble)}

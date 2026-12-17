@@ -1,6 +1,7 @@
 import "./admin.css";
 import type { Metadata } from "next";
 import AdminProviders from "@/components/admin/AdminProviders";
+import AdminTheme from "@/components/admin/AdminTheme";
 
 export const metadata: Metadata = {
   title: { default: "Admin | TaleStream", template: "%s | TaleStream Admin" },
@@ -13,8 +14,10 @@ export const metadata: Metadata = {
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AdminProviders>
-      <div className="adm-root">{children}</div>
-    </AdminProviders>
+    <AdminTheme>
+      <AdminProviders>
+        <div className="adm-root">{children}</div>
+      </AdminProviders>
+    </AdminTheme>
   );
 }

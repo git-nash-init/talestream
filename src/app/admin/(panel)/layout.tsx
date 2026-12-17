@@ -23,7 +23,7 @@ async function PanelFrame({ children }: { children: React.ReactNode }) {
 function ShellSkeleton() {
   return (
     <div className="flex h-full" aria-busy aria-label="Loading the admin panel">
-      <div className="glass-strong m-3 mr-0 hidden w-60 shrink-0 flex-col gap-2 p-4 md:flex">
+      <div className="hidden w-60 shrink-0 flex-col gap-2 border-r border-border bg-surface p-4 md:flex">
         <div className="skeleton mb-4 h-7 w-32" />
         {[0, 1, 2, 3, 4].map((i) => (
           <div key={i} className="skeleton h-11 w-full" />

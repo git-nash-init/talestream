@@ -53,7 +53,7 @@ export default function ActionRow({
     const url = `${window.location.origin}${path}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: show.title, text: `Listen to ${show.title} on TaleStream`, url });
+        await navigator.share({ title: show.title, text: `Watch ${show.title} on TaleStream`, url });
         return;
       }
     } catch (e) {
@@ -97,7 +97,7 @@ export default function ActionRow({
       </button>
       <span
         role="status"
-        className={`glass-pill pointer-events-none !absolute -top-12 left-0 z-30 flex items-center gap-1.5 px-3.5 py-2 text-sm transition-[opacity,transform] duration-200 ${
+        className={`pill pointer-events-none !absolute -top-12 left-0 z-30 flex items-center gap-1.5 px-3.5 py-2 text-sm transition-[opacity,transform] duration-200 ${
           toast ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
         }`}
       >

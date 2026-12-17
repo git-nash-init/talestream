@@ -10,8 +10,8 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default function PaymentDonePage(props: Props) {
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-16 md:py-24">
-      <div className="glass-strong p-6 sm:p-10">
+    <div className="mx-auto w-full max-w-[1600px] px-4 py-14 sm:px-6 md:py-24 lg:px-10">
+      <div className="min-h-[20rem] max-w-[46rem]">
         <Suspense
           fallback={
             <p role="status" className="text-muted">
@@ -22,7 +22,7 @@ export default function PaymentDonePage(props: Props) {
           <Result {...props} />
         </Suspense>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -98,8 +98,8 @@ async function Result({ searchParams }: Props) {
 function Message({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
   return (
     <>
-      <h1 className="font-display text-3xl font-semibold leading-tight">{title}</h1>
-      <p className="mt-3 text-[16px] leading-relaxed text-muted">{body}</p>
+      <h1 className="page-title">{title}</h1>
+      <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-muted">{body}</p>
       <div className="mt-7 flex flex-wrap gap-3">{children}</div>
     </>
   );

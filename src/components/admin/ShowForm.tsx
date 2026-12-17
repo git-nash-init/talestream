@@ -1,5 +1,6 @@
 "use client";
 
+import Choice from "./Choice";
 import { useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -269,12 +270,12 @@ export default function ShowForm({
     });
   };
 
-  const inputCls = "glass-input adm-input";
+  const inputCls = "field adm-input";
 
   return (
     <>
       <form onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
-        <div className="glass space-y-6 p-5 md:p-7">
+        <div className="panel space-y-6 p-5 md:p-7">
           <div>
             <label htmlFor="sf-title" className="adm-label">
               Title
@@ -390,17 +391,10 @@ export default function ShowForm({
               </select>
             </div>
             <div>
-              <span className="adm-label" id="sf-access-label">
+              <span className="adm-label" aria-hidden>
                 New episodes start as
               </span>
-              <div className="adm-seg" role="group" aria-labelledby="sf-access-label">
-                <button type="button" aria-pressed={v.isFree} onClick={() => set("isFree", true)}>
-                  Free
-                </button>
-                <button type="button" aria-pressed={!v.isFree} onClick={() => set("isFree", false)}>
-                  Paid
-                </button>
-              </div>
+              <Choice label="New episodes start as" value={v.isFree ? "free" : "paid"} options={[{ value: "free", label: "Free" }, { value: "paid", label: "Paid" }]} onChange={(x) => set("isFree", x === "free")} />
               <p className="adm-hint">You can change each episode later.</p>
             </div>
           </div>
@@ -445,7 +439,7 @@ export default function ShowForm({
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-4">
-          <div className="glass p-4">
+          <div className="panel p-4">
             <h2 className="adm-label">Cover image</h2>
             <div className="mx-auto aspect-[2/3] w-40 overflow-hidden rounded-[var(--r-md)] border border-border bg-surface lg:w-full">
               {cover.url ? (
@@ -472,20 +466,15 @@ export default function ShowForm({
           </div>
 
           {cover.url && (
-            <div className="glass p-4">
+            <div className="panel p-4">
               <h2 className="adm-label">Home banner picture</h2>
-              <div className="adm-seg mb-3" role="group" aria-label="How the picture fills the home banner">
-                <button type="button" aria-pressed={v.heroFit === "contain"} onClick={() => set("heroFit", "contain")}>
-                  Whole image
-                </button>
-                <button type="button" aria-pressed={v.heroFit === "cover"} onClick={() => set("heroFit", "cover")}>
-                  Fill banner
-                </button>
+              <div className="mb-3">
+                <Choice label="How the picture fills the home banner" value={v.heroFit} options={[{ value: "contain", label: "Whole image" }, { value: "cover", label: "Fill banner" }]} onChange={(x) => set("heroFit", x)} />
               </div>
               <p className="adm-hint mb-2">
                 {v.heroFit === "contain"
-                  ? "The whole cover stands beside the title, with the preview clip next to it on wide screens. Use Size to make them smaller."
-                  : "The cover fills the whole banner and the edges are cropped. Drag the dot to choose the part that must stay in view."}
+                  ? "The whole cover stands at the right edge, with the preview clip next to it on wide screens. Use Size to make them smaller."
+                  : "The cover fills the banner beside the title and the edges are cropped. Drag the dot to choose the part that must stay in view."}
               </p>
               {v.heroFit === "contain" && (
                 <div className="mb-3">
@@ -527,7 +516,7 @@ export default function ShowForm({
 
         {/* sticky save bar: always reachable on a phone */}
         <div className="sticky bottom-[5.25rem] z-10 lg:col-span-2 md:bottom-4">
-          <div className="glass-strong flex flex-wrap items-center justify-between gap-3 !rounded-[var(--r-md)] px-4 py-3">
+          <div className="panel-strong flex flex-wrap items-center justify-between gap-3  px-4 py-3">
             <p role="status" className="flex min-w-0 items-center gap-2 text-sm text-muted">
               {error ? (
                 <>
@@ -550,7 +539,7 @@ export default function ShowForm({
 
       {mode === "edit" && show && (
         <section className="mt-10 border-t border-border pt-6" aria-labelledby="danger-title">
-          <h2 id="danger-title" className="font-display text-xl">
+          <h2 id="danger-title" className="text-lg">
             Delete this show
           </h2>
           <p className="mt-1 max-w-[60ch] text-[0.9375rem] text-muted">

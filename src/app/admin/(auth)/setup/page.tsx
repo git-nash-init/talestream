@@ -24,7 +24,7 @@ async function SetupGate() {
 
 function FormSkeleton() {
   return (
-    <div className="glass space-y-5 p-6 md:p-8" aria-busy aria-label="Loading">
+    <div className="panel space-y-5 p-6 md:p-8" aria-busy aria-label="Loading">
       <div className="skeleton h-8 w-48" />
       <div className="skeleton h-11 w-full" />
       <div className="skeleton h-11 w-full" />

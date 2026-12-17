@@ -3,7 +3,6 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Check, Minus } from "lucide-react";
-import SubscribeBackdrop from "@/components/SubscribeBackdrop";
 import { paymentsEnabled } from "@/lib/payments/easebuzz";
 import { PLANS } from "@/lib/payments/plans";
 import PlanPicker from "./PlanPicker";
@@ -37,25 +36,20 @@ const QUESTIONS = [
 export default function PricingPage() {
   return (
     <>
-      <div className="relative isolate overflow-hidden">
-        <SubscribeBackdrop />
-        <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-10 sm:px-6 md:pb-20 md:pt-16 lg:px-10">
-          <header className="max-w-[40rem]">
-            <h1 className="font-display text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.04] tracking-[-0.025em]">A ticket to every locked episode</h1>
-            <p className="mt-4 max-w-[34rem] text-[17px] leading-relaxed text-fg/85">
-              Pay once and watch every show until your time runs out. Nothing renews by itself.
-            </p>
-          </header>
-          <Suspense fallback={<div className="min-h-[36rem]" />}>
-            <Plans />
-          </Suspense>
-        </div>
+      <div className="mx-auto max-w-[1600px] px-4 pb-12 pt-10 sm:px-6 md:pb-20 md:pt-16 lg:px-10">
+        <header>
+          <h1 className="page-title max-w-[14ch]">A ticket to every locked episode</h1>
+          <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-muted">Pay once and watch every show until your time runs out. Nothing renews by itself.</p>
+        </header>
+        <Suspense fallback={<div className="min-h-[36rem]" />}>
+          <Plans />
+        </Suspense>
       </div>
 
-      <div className="mx-auto grid max-w-[1200px] gap-16 px-4 py-8 sm:px-6 md:gap-20 md:py-12 lg:px-10">
-        <section aria-labelledby="compare-title">
-          <h2 id="compare-title" className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium">What a plan changes</h2>
-          <table className="mt-6 w-full border-collapse text-left text-[15px]">
+      <div className="mx-auto grid max-w-[1600px] gap-16 border-t border-border px-4 py-12 sm:px-6 md:gap-24 md:py-20 lg:px-10">
+        <section aria-labelledby="compare-title" className="grid gap-x-16 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <h2 id="compare-title" className="section-title">What a plan changes</h2>
+          <table className="w-full border-collapse text-left max-lg:mt-6">
             <thead>
               <tr className="text-sm text-muted">
                 <th scope="col" className="pb-3 font-normal">
@@ -78,13 +72,13 @@ export default function PricingPage() {
         </section>
 
         <section aria-labelledby="steps-title">
-          <h2 id="steps-title" className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium">How paying works</h2>
+          <h2 id="steps-title" className="section-title">How paying works</h2>
           <ol className="mt-6 grid gap-8 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="border-t border-border pt-4">
-                <span className="text-sm tabular-nums text-muted">{i + 1}</span>
-                <p className="mt-1 font-medium">{s.title}</p>
-                <p className="mt-1 max-w-[36ch] text-[15px] leading-relaxed text-muted">{s.body}</p>
+              <li key={s.title}>
+                <span className="font-display text-[3rem] leading-none text-accent">{i + 1}</span>
+                <p className="mt-3 text-lg font-semibold">{s.title}</p>
+                <p className="mt-1 max-w-[40ch] leading-relaxed text-muted">{s.body}</p>
               </li>
             ))}
           </ol>
@@ -92,10 +86,10 @@ export default function PricingPage() {
 
         <section aria-labelledby="questions-title" className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-16">
           <div>
-            <h2 id="questions-title" className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium">Before you buy</h2>
-            <p className="mt-2 text-[15px] text-muted">
+            <h2 id="questions-title" className="section-title">Before you buy</h2>
+            <p className="mt-2 text-muted">
               Something else?{" "}
-              <Link href="/contact" className="text-fg underline decoration-fg/30 underline-offset-4">
+              <Link href="/contact" className="text-link">
                 Contact us
               </Link>
             </p>
@@ -103,8 +97,8 @@ export default function PricingPage() {
           <dl>
             {QUESTIONS.map((x) => (
               <div key={x.q} className="border-t border-border py-5 first:border-t-0 first:pt-0 lg:first:pt-1">
-                <dt className="font-medium">{x.q}</dt>
-                <dd className="mt-1 max-w-[62ch] text-[15px] leading-relaxed text-muted">{x.a}</dd>
+                <dt className="text-lg font-semibold">{x.q}</dt>
+                <dd className="mt-1 max-w-[62ch] leading-relaxed text-muted">{x.a}</dd>
               </div>
             ))}
           </dl>

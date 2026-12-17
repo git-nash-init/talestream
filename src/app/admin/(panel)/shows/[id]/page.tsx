@@ -30,7 +30,7 @@ export default async function EditShowPage({ params }: { params: Promise<{ id: s
             <a href="#episodes-title" className="btn btn-ghost">
               <ArrowDown size={18} aria-hidden /> Episodes
             </a>
-            <span className="glass-pill inline-flex items-center px-4">
+            <span className="pill inline-flex items-center px-4">
               <PublishSwitch kind="show" id={show.id} status={show.status} onText="Live on the site" offText="Draft" />
             </span>
           </>

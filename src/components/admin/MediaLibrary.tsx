@@ -1,5 +1,6 @@
 "use client";
 
+import Choice from "./Choice";
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -133,7 +134,7 @@ export default function MediaLibrary({
 
   return (
     <>
-      <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0 flex-1">
           <SearchFilterBar
             placeholder="Search files by name"
@@ -157,14 +158,9 @@ export default function MediaLibrary({
       </div>
 
       {uploadOpen && (
-        <section id="media-upload" aria-label="Upload files" className="adm-in glass mb-5 p-4 md:p-5">
-          <div className="adm-seg mb-3" role="group" aria-label="What are you uploading?">
-            <button type="button" aria-pressed={uploadKind === "media"} onClick={() => setUploadKind("media")}>
-              Audio or video
-            </button>
-            <button type="button" aria-pressed={uploadKind === "image"} onClick={() => setUploadKind("image")}>
-              Images
-            </button>
+        <section id="media-upload" aria-label="Upload files" className="panel mb-5 p-4 md:p-5">
+          <div className="mb-3">
+            <Choice label="What are you uploading?" value={uploadKind} options={[{ value: "media", label: "Audio or video" }, { value: "image", label: "Images" }]} onChange={setUploadKind} />
           </div>
           <Uploader key={uploadKind} accept={uploadKind} multiple onUploaded={onUploaded} />
           {uploadKind === "media" && <p className="adm-hint mt-2">Videos up to 10 GB; processing starts automatically.</p>}
@@ -189,7 +185,7 @@ export default function MediaLibrary({
         </div>
       )}
 
-      <div className="glass overflow-hidden">
+      <div className="panel overflow-hidden">
         {items.length === 0 ? (
           filtered ? (
             <EmptyState
@@ -207,7 +203,7 @@ export default function MediaLibrary({
           )
         ) : (
           <>
-            <div className="hidden border-b border-border px-4 py-2.5 text-[0.8125rem] font-semibold text-muted md:grid md:grid-cols-[minmax(0,1fr)_7.5rem_minmax(0,13rem)_auto] md:gap-4" aria-hidden>
+            <div className="hidden border-b border-border px-4 py-2.5 text-[0.8125rem] font-semibold text-muted lg:grid lg:grid-cols-[minmax(0,1fr)_7.5rem_minmax(0,13rem)_auto] lg:gap-4" aria-hidden>
               <span>File</span>
               <span>Size</span>
               <span>Used by</span>
@@ -227,7 +223,7 @@ export default function MediaLibrary({
                       onReprocess={() => void reprocess(m)}
                     />
                     {kids.length > 0 && (
-                      <ul className="ml-5 mb-2 border-l-2 border-border md:ml-[3.75rem]" aria-label={`Files made from ${m.storedName}`}>
+                      <ul className="ml-5 mb-2 border-l-2 border-border lg:ml-[3.75rem]" aria-label={`Files made from ${m.storedName}`}>
                         {kids.map((k) => (
                           <li key={k.id} className="border-t border-border first:border-t-0">
                             <MediaRow m={k} proc={null} parentName={m.storedName} hasKids={false} reprocessing={false} onReprocess={() => {}} nested />
@@ -321,8 +317,8 @@ function MediaRow({
   const dur = m.durationSec || proc?.durationSec || null;
 
   return (
-    <div className={`px-3 py-3 md:px-4 ${pending ? "opacity-60" : ""}`}>
-      <div className="flex flex-col gap-2 md:grid md:grid-cols-[minmax(0,1fr)_7.5rem_minmax(0,13rem)_auto] md:items-center md:gap-4">
+    <div className={`px-3 py-3 lg:px-4 ${pending ? "opacity-60" : ""}`}>
+      <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_7.5rem_minmax(0,13rem)_auto] lg:items-center lg:gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <MediaThumb kind={m.kind} src={m.kind === "image" ? `/api/media/${m.id}` : null} className={nested ? "h-11 w-11" : "h-14 w-14"} />
           <div className="min-w-0 flex-1">
@@ -346,7 +342,7 @@ function MediaRow({
                     }
                   }}
                   aria-label="New file name"
-                  className="glass-input adm-input min-w-0"
+                  className="field adm-input min-w-0"
                 />
                 <span className="shrink-0 text-sm text-muted">{ext}</span>
                 <button type="submit" className="icon-btn text-accent" aria-label="Save name" disabled={pending}>
@@ -371,9 +367,9 @@ function MediaRow({
                 </p>
                 <p className="truncate text-[0.8125rem] text-muted">
                   {derived
-                    ? `Audio-only copy · ${m.storedName}`
-                    : `${m.kind === "audio" ? "Audio" : m.kind === "video" ? "Video" : "Image"} · added ${formatDate(m.createdAt)}${
-                        m.originalName !== m.storedName ? ` · from “${m.originalName}”` : ""
+                    ? `Audio-only copy, ${m.storedName}`
+                    : `${m.kind === "audio" ? "Audio" : m.kind === "video" ? "Video" : "Image"}, added ${formatDate(m.createdAt)}${
+                        m.originalName !== m.storedName ? `, from “${m.originalName}”` : ""
                       }`}
                 </p>
                 {proc && proc.status !== "none" && (
@@ -414,7 +410,7 @@ function MediaRow({
         </div>
 
         {!editing && (
-          <div className="flex items-center md:w-[8.25rem] md:justify-end">
+          <div className="flex items-center lg:w-[8.25rem] lg:justify-end">
             <a href={`/api/media/${m.id}`} target="_blank" rel="noreferrer" className="icon-btn text-muted hover:text-fg" aria-label={`Open ${displayName}`}>
               <ExternalLink size={18} aria-hidden />
             </a>

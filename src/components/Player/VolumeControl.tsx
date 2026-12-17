@@ -30,8 +30,8 @@ export default function VolumeControl({
         value={level}
         aria-label="Volume"
         onChange={(e) => onVolume(Number(e.target.value))}
-        style={{ background: `linear-gradient(to right, var(--accent) ${level * 100}%, color-mix(in srgb, var(--fg) 18%, transparent) ${level * 100}%)` }}
-        className="h-1.5 w-20 shrink-0 cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-28 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[var(--fg)] [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--fg)]"
+        style={{ backgroundImage: `linear-gradient(to right, var(--accent) ${level * 100}%, color-mix(in srgb, var(--fg) 18%, transparent) ${level * 100}%)` }}
+        className="h-11 w-20 bg-transparent bg-clip-content bg-origin-content py-[19px] shrink-0 cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-28 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[var(--fg)] [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--fg)]"
       />
     </div>
   );

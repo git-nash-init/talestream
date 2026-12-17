@@ -1,8 +1,8 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { Switch as AstryxSwitch } from "@astryxdesign/core/Switch";
 
-/** Accessible on/off switch with a text label next to it (never colour alone). */
+/** On/off switch with its state written next to it (never colour alone). */
 export default function Switch({
   checked,
   onChange,
@@ -25,21 +25,14 @@ export default function Switch({
 }) {
   const text = checked ? onText : offText;
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled || busy}
-      onClick={() => onChange(!checked)}
-      className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-1 disabled:opacity-60 ${className}`}
-    >
-      <span className="adm-switch" aria-checked={checked} aria-hidden />
-      {busy ? (
-        <LoaderCircle size={16} className="adm-spin text-muted" aria-hidden />
-      ) : (
-        text && <span className={`min-w-[2.6rem] text-sm font-semibold ${checked ? "text-fg" : "text-muted"}`}>{text}</span>
+    <span className={`inline-flex min-h-[44px] items-center gap-2.5 ${className}`}>
+      <AstryxSwitch label={label} isLabelHidden value={checked} onChange={(next) => onChange(next)} isLoading={busy} isDisabled={disabled} />
+      {text && (
+        // the words are part of the tap target; the switch itself carries the name and keyboard focus
+        <span aria-hidden onClick={() => !busy && !disabled && onChange(!checked)} className={`inline-flex min-h-[44px] min-w-[2.6rem] cursor-pointer items-center text-sm font-semibold ${checked ? "text-fg" : "text-muted"}`}>
+          {text}
+        </span>
       )}
-    </button>
+    </span>
   );
 }

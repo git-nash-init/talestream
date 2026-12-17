@@ -61,9 +61,9 @@ export default function LibraryView() {
       </div>
 
       {!rows ? (
-        <div className="grid grid-cols-2 gap-4 min-[480px]:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+        <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-3 gap-y-8 min-[480px]:grid-cols-[repeat(3,minmax(0,1fr))] sm:gap-x-5 md:grid-cols-[repeat(4,minmax(0,1fr))] xl:grid-cols-[repeat(6,minmax(0,1fr))]">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="skeleton aspect-[2/3] !rounded-[var(--r-md)]" />
+            <div key={i} className="skeleton aspect-[2/3] " />
           ))}
         </div>
       ) : rows.length === 0 ? (
@@ -73,7 +73,7 @@ export default function LibraryView() {
           cta={{ href: "/popular", label: "Find something to play" }}
         />
       ) : (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-6 min-[480px]:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+        <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-3 gap-y-8 min-[480px]:grid-cols-[repeat(3,minmax(0,1fr))] sm:gap-x-5 md:grid-cols-[repeat(4,minmax(0,1fr))] xl:grid-cols-[repeat(6,minmax(0,1fr))]">
           {rows.map(({ show }, i) => (
             <div key={show.slug} className="fade-up" style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}>
               <ShowCard show={show} className="w-full" />

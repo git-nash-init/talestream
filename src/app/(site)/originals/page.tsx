@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Shelf from "@/components/Shelf";
-import Top10Row from "@/components/Top10Row";
 import FeaturedBanner from "@/components/SeeAll/FeaturedBanner";
 import Stagger from "@/components/SeeAll/Stagger";
 import EmptyState from "@/components/SeeAll/EmptyState";
@@ -25,10 +24,10 @@ async function OriginalsContent() {
 
   return (
     <>
-      {featured && <FeaturedBanner show={featured} eyebrow="TaleStream Original" />}
-      <div className="mt-2">
+      {featured && <FeaturedBanner show={featured} label="TaleStream Original" />}
+      <div>
         <Stagger index={0}>
-          <Top10Row title="Trending originals" subtitle="Made for TaleStream" shows={originals.slice(0, 10)} />
+          <Shelf ranked title="Trending originals" subtitle="Made for TaleStream" shows={originals.slice(0, 10)} />
         </Stagger>
         {genres.map((g, i) => (
           <Stagger key={g} index={i + 1}>
@@ -47,9 +46,7 @@ export default function OriginalsPage() {
       <Suspense
         fallback={
           <>
-            <div className="mx-auto w-full max-w-[1600px] px-4 pt-4 sm:px-6 sm:pt-5 lg:px-10">
-              <div aria-busy="true" className="skeleton min-h-[26rem] !rounded-[var(--r-lg)] sm:min-h-[30rem] lg:min-h-[34rem]" />
-            </div>
+            <div aria-busy="true" className="skeleton min-h-[34rem] !rounded-none" />
             <ShelfSkeleton />
           </>
         }

@@ -12,7 +12,7 @@ import { pullLibrary, setServerSync } from "@/lib/progress";
 import { useViewer } from "@/lib/useViewer";
 
 /**
- * Floating glass pill with the current session. Mounted once in the root layout.
+ * Docked bar with the current session (a floating card on wide screens). Mounted once in the root layout.
  * Phones: a pill above the bottom tab bar. Desktop: bottom-right card.
  * Hidden on /watch (the full player is there), /login and /admin.
  * This is also where the signed-in viewer is handed to the player store and progress sync.
@@ -42,16 +42,16 @@ export default function MiniPlayer() {
   const href = `/watch/${show.slug}?episode=${episode.number}`;
 
   return (
-    <div className="ts-slide-up pointer-events-none fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 md:inset-x-auto md:bottom-5 md:right-5 md:w-[380px]">
+    <div className="ts-slide-up pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-50 md:inset-x-auto md:bottom-5 md:right-5 md:w-[400px]">
       <PlayerStyles />
-      <div className="glass-strong pointer-events-auto relative mx-auto max-w-md overflow-hidden !rounded-full md:max-w-none">
+      <div className="panel-strong pointer-events-auto relative overflow-hidden max-md:!rounded-none max-md:border-x-0">
         <div className="flex items-center gap-2 py-1.5 pl-1.5 pr-1.5">
           <Link
             href={href}
             aria-label={`Open player: ${show.title}, ${episode.title}`}
-            className="flex min-w-0 flex-1 items-center gap-3 rounded-full"
+            className="flex min-w-0 flex-1 items-center gap-3 rounded-[var(--r-sm)]"
           >
-            <Cover show={show} ratio="1 / 1" rounded="rounded-full" className="w-11 shrink-0" />
+            <Cover show={show} ratio="1 / 1" rounded="rounded-[var(--r-sm)]" className="w-11 shrink-0" />
             <span className="min-w-0">
               <span className="block truncate text-[15px] font-semibold leading-tight">{show.title}</span>
               <span className="flex items-center gap-1.5 text-[13px] leading-tight text-muted">
@@ -65,7 +65,7 @@ export default function MiniPlayer() {
             aria-label={s.playing ? "Pause" : "Play"}
             onClick={player.toggle}
             disabled={locked}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-[var(--accent-ink)] transition-[transform,background-color] duration-200 active:scale-90 disabled:opacity-40 [@media(hover:hover)]:hover:bg-[var(--accent-hover)]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-sm)] bg-accent text-[var(--accent-ink)] transition-[transform,background-color] duration-200 active:scale-90 disabled:opacity-40 [@media(hover:hover)]:hover:bg-[var(--accent-hover)]"
           >
             {s.playing ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" className="translate-x-px" />}
           </button>
@@ -76,8 +76,8 @@ export default function MiniPlayer() {
             <X size={18} strokeWidth={1.75} />
           </button>
         </div>
-        <div aria-hidden className="absolute inset-x-5 bottom-0 h-[3px] overflow-hidden rounded-full bg-fg/10">
-          <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-fg/15">
+          <div className="h-full w-full origin-left bg-accent" style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
       </div>
     </div>

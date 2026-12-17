@@ -22,7 +22,7 @@ const NATIVE: Record<Lang, string> = {
 
 /**
  * Language picker. A popover on tablets and desktops, a bottom sheet on phones.
- * The list is portalled to <body> so it can use real glass (a backdrop-filter parent would flatten it).
+ * The list is portalled to <body> so the sticky header cannot trap it.
  * The choice persists in localStorage and is broadcast via a window event.
  */
 export default function LanguageMenu({ onChange }: { onChange?: (lang: Lang) => void }) {
@@ -95,7 +95,7 @@ export default function LanguageMenu({ onChange }: { onChange?: (lang: Lang) => 
         aria-expanded={open}
         aria-label={`Language: ${lang}. Change`}
         onClick={toggle}
-        className="glass-pill inline-flex h-11 items-center justify-center gap-1.5 px-3 text-sm font-medium transition-colors hover:bg-[var(--glass-hover)] max-sm:w-11 max-sm:px-0"
+        className="icon-btn gap-1.5 text-[15px] font-medium sm:!px-3"
       >
         <Languages size={19} className="sm:hidden" aria-hidden />
         <span className="hidden leading-[1.65] sm:inline">{NATIVE[lang]}</span>
@@ -111,7 +111,7 @@ export default function LanguageMenu({ onChange }: { onChange?: (lang: Lang) => 
               role="menu"
               aria-label="Choose language"
               onKeyDown={onKeyDown}
-              className={`glass-strong !fixed z-[61] ${
+              className={`panel-strong !fixed z-[61] ${
                 wide ? "ts-pop w-60 p-1.5" : "ts-sheet inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] p-2"
               }`}
               style={wide ? { top: pos.top, right: pos.right } : undefined}
@@ -126,7 +126,7 @@ export default function LanguageMenu({ onChange }: { onChange?: (lang: Lang) => 
                     role="menuitemradio"
                     aria-checked={on}
                     onClick={() => choose(l)}
-                    className={`flex min-h-11 w-full items-center justify-between rounded-[10px] px-3 text-left text-[15px] transition-colors hover:bg-[var(--glass-hover)] ${
+                    className={`flex min-h-11 w-full items-center justify-between rounded-[var(--r-sm)] px-3 text-left text-[15px] transition-colors hover:bg-[var(--hover)] ${
                       on ? "font-semibold text-accent" : ""
                     }`}
                   >

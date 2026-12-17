@@ -5,7 +5,7 @@ import { Check, Heart, Pause, Play, Plus, Share2, Volume2, VolumeX } from "lucid
 import Poster from "./Poster";
 import Lottie from "./SeeAll/SafeLottie";
 import BrowseStyles from "./SeeAll/BrowseStyles";
-import { formatCount, formatTime } from "@/lib/data";
+import { formatTime } from "@/lib/data";
 import type { Show } from "@/lib/types";
 
 type FeedShow = Show & { coverUrl?: string | null };
@@ -15,7 +15,6 @@ interface Clip {
   show: FeedShow;
   part: number;
   durationSec: number;
-  likes: number;
 }
 
 /** Turns shows into short clips, interleaved so neighbouring cards differ. */
@@ -29,15 +28,14 @@ function buildClips(shows: FeedShow[], perShow: number): Clip[] {
         show,
         part,
         durationSec: show.kind === "byte" ? 20 + (seed % 25) : 30 + (seed % 40),
-        likes: 800 + ((seed * 977) % 90_000),
       });
     }
   }
   return clips;
 }
 
-/** dark glass for controls that sit on top of the artwork (always white text there) */
-const OVER_ART = "border border-white/20 bg-black/40 text-white backdrop-blur-md";
+/** controls that sit on top of the artwork: always white on near-black */
+const OVER_ART = "bg-black/70 text-white";
 
 function Card({
   clip,
@@ -144,15 +142,12 @@ function Card({
   return (
     <section data-clip className="flex h-full snap-start snap-always items-center justify-center py-2">
       <div
-        className="relative h-full max-w-full overflow-hidden rounded-[var(--r-lg)] border border-border shadow-[0_24px_60px_-28px_rgb(0_0_0/0.7)]"
+        className="relative h-full max-w-full overflow-hidden rounded-[var(--r-sm)]"
         style={{ aspectRatio: "9 / 16", backgroundColor: "var(--bg-solid)" }}
       >
         {/* artwork + tap target */}
         <button type="button" aria-label={paused ? "Play" : "Pause"} onClick={onFrameClick} className="absolute inset-0 block cursor-pointer">
-          <span
-            className="ts-kb absolute inset-0 block"
-            style={{ animationIterationCount: "infinite", animationDirection: "alternate", animationDuration: "22s", animationPlayState: playing ? "running" : "paused" }}
-          >
+          <span className="absolute inset-0 block">
             <Poster show={show} ratio="9/16" caption={false} className="!absolute inset-0 !rounded-none" />
           </span>
         </button>
@@ -165,13 +160,13 @@ function Card({
           <span
             key={flash}
             aria-hidden
-            className={`ts-flash pointer-events-none absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full ${OVER_ART}`}
+            className={`ts-flash pointer-events-none absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[var(--r-sm)] ${OVER_ART}`}
           >
             {paused ? <Pause size={34} fill="currentColor" strokeWidth={0} /> : <Play size={34} fill="currentColor" strokeWidth={0} />}
           </span>
         )}
         {paused && active && (
-          <span aria-hidden className={`pointer-events-none absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full ${OVER_ART}`}>
+          <span aria-hidden className={`pointer-events-none absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[var(--r-sm)] ${OVER_ART}`}>
             <Play size={28} fill="currentColor" strokeWidth={0} />
           </span>
         )}
@@ -185,11 +180,11 @@ function Card({
 
         {/* status + mute */}
         <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between">
-          <div className={`pointer-events-none flex h-9 items-center gap-2 rounded-full px-3 text-xs font-medium ${OVER_ART}`}>
+          <div className={`pointer-events-none flex h-9 items-center gap-2 rounded-[var(--r-sm)] px-3 text-xs font-medium ${OVER_ART}`}>
             {playing && !muted ? <Lottie name="equalizer" className="block size-4" /> : paused ? <Pause size={13} aria-hidden /> : <VolumeX size={13} aria-hidden />}
             <span aria-live="polite">{status}</span>
           </div>
-          <button type="button" aria-label={muted ? "Unmute" : "Mute"} aria-pressed={!muted} onClick={onMute} className={`icon-btn ${OVER_ART} !text-white hover:!bg-black/55`}>
+          <button type="button" aria-label={muted ? "Unmute" : "Mute"} aria-pressed={!muted} onClick={onMute} className={`icon-btn ${OVER_ART} !text-white hover:!bg-black`}>
             {muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
           </button>
         </div>
@@ -200,7 +195,7 @@ function Card({
             <Link
               href={`/show/${show.slug}`}
               aria-label={`Open ${show.title}`}
-              className="block size-12 overflow-hidden rounded-full border-2 border-white/90 transition-transform active:scale-95 [@media(hover:hover)]:hover:scale-105"
+              className="block size-12 overflow-hidden rounded-[var(--r-sm)] border-2 border-white"
             >
               <Poster show={show} ratio="1/1" caption={false} className="h-full w-full !rounded-none" />
             </Link>
@@ -209,7 +204,7 @@ function Card({
               aria-label={followed ? `Unfollow ${show.title}` : `Follow ${show.title}`}
               aria-pressed={followed}
               onClick={onFollow}
-              className={`absolute -bottom-2 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full transition-colors duration-200 active:scale-90 ${
+              className={`absolute -bottom-2 left-1/2 grid size-6 -translate-x-1/2 after:absolute after:-inset-x-2.5 after:-bottom-2.5 after:-top-2 place-items-center rounded-[var(--r-sm)] transition-colors duration-200 active:scale-90 ${
                 followed ? "bg-white text-black" : "bg-accent text-accent-ink"
               }`}
             >
@@ -224,14 +219,14 @@ function Card({
             onClick={() => (liked ? onLike() : like())}
             className="group flex flex-col items-center gap-1 text-xs font-medium tabular-nums"
           >
-            <span className={`grid size-12 place-items-center rounded-full transition-transform duration-150 group-active:scale-90 ${OVER_ART}`}>
+            <span className={`grid size-12 place-items-center rounded-[var(--r-sm)] transition-transform duration-150 group-active:scale-90 ${OVER_ART}`}>
               <Heart key={liked ? "on" : "off"} size={22} fill={liked ? "currentColor" : "none"} className={liked ? "ts-like-pop text-accent" : ""} />
             </span>
-            {formatCount(clip.likes + (liked ? 1 : 0))}
+            {liked ? "Liked" : "Like"}
           </button>
 
           <button type="button" aria-label="Share" onClick={share} className="group flex flex-col items-center gap-1 text-xs font-medium">
-            <span className={`grid size-12 place-items-center rounded-full transition-transform duration-150 group-active:scale-90 ${OVER_ART}`}>
+            <span className={`grid size-12 place-items-center rounded-[var(--r-sm)] transition-transform duration-150 group-active:scale-90 ${OVER_ART}`}>
               <Share2 size={20} />
             </span>
             Share
@@ -240,29 +235,23 @@ function Card({
 
         {/* caption */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-4 pr-[4.75rem] text-white">
-          <p className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-medium">
-            {show.kind === "byte" ? "Byte" : "TV"} <span aria-hidden className="opacity-50">/</span> Part {clip.part}
-          </p>
-          <Link href={`/show/${show.slug}`} className="font-display block text-[1.35rem] font-medium leading-[1.1] tracking-[-0.02em]">
+          <p className="mb-1 text-sm text-white/85">Part {clip.part}</p>
+          <Link href={`/show/${show.slug}`} className="font-display block text-[1.875rem] leading-none">
             {show.title}
           </Link>
           <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-white/80">{show.description}</p>
-          <p className="mt-1.5 flex flex-wrap gap-x-2 text-xs text-white/65">
-            {show.genres.map((g) => (
-              <span key={g}>#{g.replace(/\s+/g, "")}</span>
-            ))}
-          </p>
-          <div className="mt-3 flex items-center gap-2 text-[11px] tabular-nums text-white/75">
+          <p className="mt-1.5 text-xs text-white/80">{show.genres.join(", ")}</p>
+          <div className="mt-3 flex items-center gap-2 text-xs tabular-nums text-white/85">
             <span>{formatTime(elapsed)}</span>
             <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/25">
-              <div className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: `${progress * 100}%` }} />
+              <div className="absolute inset-0 origin-left bg-accent" style={{ transform: `scaleX(${progress})` }} />
             </div>
             <span>{formatTime(clip.durationSec)}</span>
           </div>
         </div>
 
         {toast && (
-          <div role="status" className={`fade-up absolute left-1/2 top-16 -translate-x-1/2 rounded-full px-4 py-1.5 text-sm font-medium ${OVER_ART}`}>
+          <div role="status" className={`fade-up absolute left-1/2 top-16 -translate-x-1/2 rounded-[var(--r-sm)] px-4 py-1.5 text-sm font-medium ${OVER_ART}`}>
             {toast}
           </div>
         )}
@@ -330,15 +319,15 @@ export default function VerticalFeed({
     return (
       <div className="grid h-[60dvh] place-items-center px-6 text-center">
         <div>
-          <h1 className="font-display text-2xl font-medium">{title}</h1>
-          <p className="mt-2 text-muted">Nothing to watch yet. New clips arrive every week.</p>
+          <h1 className="page-title">{title}</h1>
+          <p className="mt-2 text-muted">Nothing to watch here yet.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative mx-auto h-[calc(100dvh-var(--topnav-h,4rem)-var(--bottomnav-h,4.75rem))] w-full max-w-xl px-1 md:h-[calc(100dvh-var(--topnav-h,4rem)-1.5rem)] md:px-0">
+    <div className="relative mx-auto h-[calc(100dvh-var(--topnav-h,4rem)-var(--bottomnav-h,3.5rem))] w-full max-w-xl px-1 md:h-[calc(100dvh-var(--topnav-h,4rem)-1.5rem)] md:px-0">
       <BrowseStyles />
       <h1 className="sr-only">{title}</h1>
       <div

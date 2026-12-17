@@ -37,14 +37,14 @@ export default function GenresManager({ genres }: { genres: AdminGenre[] }) {
 
   return (
     <>
-      <form onSubmit={add} className="glass mb-5 p-4 md:p-5" noValidate>
+      <form onSubmit={add} className="panel mb-5 p-4 md:p-5" noValidate>
         <label htmlFor="new-genre" className="adm-label">
           Add a genre
         </label>
         <div className="flex gap-2">
           <input
             id="new-genre"
-            className="glass-input adm-input"
+            className="field adm-input"
             value={name}
             maxLength={LIMITS.genre}
             onChange={(e) => {
@@ -67,7 +67,7 @@ export default function GenresManager({ genres }: { genres: AdminGenre[] }) {
         )}
       </form>
 
-      <div className="glass overflow-hidden">
+      <div className="panel overflow-hidden">
         {genres.length === 0 ? (
           <EmptyState icon={<Tags size={22} aria-hidden />} title="No genres yet" body="Genres help viewers browse. Add a few, like Drama, Crime or Business, then tag your shows with them." />
         ) : (
@@ -166,7 +166,7 @@ function GenreRow({ g }: { g: AdminGenre }) {
               }
             }}
             aria-label={`New name for ${g.name}`}
-            className="glass-input adm-input min-w-0"
+            className="field adm-input min-w-0"
           />
           <button type="submit" className="icon-btn text-accent" aria-label="Save name" disabled={pending}>
             {pending ? <LoaderCircle size={18} className="adm-spin" aria-hidden /> : <Check size={20} aria-hidden />}
@@ -203,7 +203,7 @@ function GenreRow({ g }: { g: AdminGenre }) {
             <p className="truncate font-semibold">{g.name}</p>
             <p className="text-[0.8125rem] tabular-nums text-muted">
               {g.count} {g.count === 1 ? "show" : "shows"}
-              {!g.coverUrl && (genreTileDefault(g.name) ? " · default image" : " · generated artwork")}
+              {!g.coverUrl && (genreTileDefault(g.name) ? ", default image" : ", generated artwork")}
             </p>
           </div>
           {g.coverUrl && (

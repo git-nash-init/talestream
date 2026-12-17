@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import ShowCard from "./ShowCard";
 import Rail from "./SeeAll/Rail";
 import type { Show } from "@/lib/types";
 
 type ShelfShow = Show & { coverUrl?: string | null };
 
-/** A titled, swipeable row of poster cards. Server component; the rail itself is the client part. */
+/** A titled, swipeable row of posters. Server component; the rail itself is the client part. */
 export default function Shelf({
   title,
   subtitle,
@@ -22,19 +21,15 @@ export default function Shelf({
 }) {
   if (!shows.length) return null;
   return (
-    <section className="mx-auto w-full max-w-[1600px] px-4 py-4 sm:px-6 sm:py-5 lg:px-10" aria-label={title}>
-      <div className="mb-2 flex items-end justify-between gap-4">
+    <section className="mx-auto w-full max-w-[1600px] px-4 pt-10 sm:px-6 md:pt-14 lg:px-10" aria-label={title}>
+      <div className="mb-3 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold leading-tight tracking-[-0.02em]">{title}</h2>
-          {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
+          <h2 className="section-title">{title}</h2>
+          {subtitle && <p className="mt-1 text-[15px] text-muted">{subtitle}</p>}
         </div>
         {seeAllHref && (
-          <Link
-            href={seeAllHref}
-            className="group/see -mr-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium text-muted transition-colors hover:text-fg"
-          >
+          <Link href={seeAllHref} aria-label={`See all: ${title}`} className="text-link inline-flex min-h-11 shrink-0 items-center text-[15px] font-medium">
             See all
-            <ArrowRight size={15} className="transition-transform duration-300 group-hover/see:translate-x-0.5" />
           </Link>
         )}
       </div>

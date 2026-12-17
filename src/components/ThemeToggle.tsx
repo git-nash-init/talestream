@@ -24,7 +24,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     root.classList.add("theme-anim");
     root.dataset.theme = next;
     try { localStorage.setItem(KEY, next); } catch {}
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#0b0a0d" : "#efeae3");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#14110f" : "#fbfbfa");
     window.setTimeout(() => root.classList.remove("theme-anim"), 450);
   };
 
@@ -34,10 +34,10 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={theme === "light"}
-      className={`icon-btn glass-pill relative overflow-hidden ${className}`}
+      className={`icon-btn relative overflow-hidden ${className}`}
     >
-      <Sun size={19} className={`absolute transition-all duration-500 ${theme === "light" ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"}`} />
-      <Moon size={19} className={`transition-all duration-500 ${theme === "dark" ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-50 opacity-0"}`} />
+      <Sun size={19} className={`absolute transition-[opacity,transform] duration-300 ${theme === "light" ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"}`} />
+      <Moon size={19} className={`transition-[opacity,transform] duration-300 ${theme === "dark" ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-50 opacity-0"}`} />
     </button>
   );
 }

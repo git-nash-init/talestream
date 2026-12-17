@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TextPage, { Prose } from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "About | TaleStream",
@@ -7,12 +8,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="fade-up mx-auto w-full max-w-3xl px-4 py-10 sm:py-16">
-      <article className="glass p-6 sm:p-10">
-        <h1 className="font-display text-3xl font-semibold leading-tight text-fg sm:text-4xl">
-          About TaleStream
-        </h1>
-        <div className="mt-6 max-w-[65ch] space-y-5 leading-relaxed text-muted">
+    <TextPage title="About TaleStream">
+        <Prose>
           <p>
             TaleStream brings audiobooks, audio series, short video shows and one-minute bytes into
             one catalogue. You can browse without an account. Sign in to keep your likes,
@@ -22,8 +19,7 @@ export default function AboutPage() {
             Some titles here are sample entries used while the catalogue is being built. Their names,
             artwork and descriptions do not refer to real releases.
           </p>
-        </div>
-      </article>
-    </main>
+        </Prose>
+      </TextPage>
   );
 }

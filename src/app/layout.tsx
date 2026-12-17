@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Hanken_Grotesk, Noto_Sans_Devanagari } from "next/font/google";
+import { Anek_Devanagari, Anek_Latin, Rozha_One } from "next/font/google";
 import "./globals.css";
 
-// Display: Fraunces (warm, high-contrast serif) for titles. UI: Hanken Grotesk. Hindi: Noto Sans Devanagari.
-const display = Fraunces({ variable: "--f-display", subsets: ["latin"], axes: ["opsz"], display: "swap" });
-const sans = Hanken_Grotesk({ variable: "--f-sans", subsets: ["latin"], display: "swap" });
-const deva = Noto_Sans_Devanagari({ variable: "--f-deva", subsets: ["devanagari"], display: "swap" });
+// Display: Rozha One, the fat poster face, drawn for Latin and Devanagari together. Text: Anek, the same in both scripts.
+const display = Rozha_One({ variable: "--f-display", weight: "400", subsets: ["latin", "devanagari"], display: "swap" });
+const sans = Anek_Latin({ variable: "--f-sans", subsets: ["latin"], display: "swap" });
+const deva = Anek_Devanagari({ variable: "--f-deva", subsets: ["devanagari"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "TaleStream – Audiobooks, Series & Podcasts",
@@ -17,8 +17,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efeae3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0a0d" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#14110f" },
   ],
 };
 

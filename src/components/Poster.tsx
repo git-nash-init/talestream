@@ -173,7 +173,7 @@ export default function Poster({
       )}
       {caption && (
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-3 pt-10">
-          <p className="font-display line-clamp-3 text-[0.95rem] font-semibold leading-[1.1] text-white">{show.title}</p>
+          <p className="font-display line-clamp-3 text-[0.95rem] leading-[1.1] text-white">{show.title}</p>
         </div>
       )}
     </div>

@@ -81,18 +81,18 @@ export default function MediaPicker({
     void Promise.resolve(onPick({ id: m.id, kind: m.kind }));
   };
 
-  // portal: the glass card this opens from has a backdrop-filter, which would trap the fixed layer inside it
+  // portal: an ancestor with a transform would trap the fixed layer inside it
   return createPortal(
-    <div className="adm-fade fixed inset-0 z-[80] flex items-end justify-center bg-bg/70 md:items-center md:p-6" onClick={onClose}>
+    <div className="adm-fade fixed inset-0 z-[80] flex items-end justify-center bg-black/65 md:items-center md:p-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="adm-sheet glass-strong flex max-h-[88dvh] w-full max-w-2xl flex-col !rounded-b-none md:max-h-[80dvh] md:!rounded-b-[var(--r-lg)]"
+        className="adm-sheet panel-strong flex max-h-[88dvh] w-full max-w-2xl flex-col !rounded-b-none md:max-h-[80dvh] md:!rounded-b-[var(--r-lg)]"
       >
         <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
-          <h2 className="font-display text-xl">{title}</h2>
+          <h2 className="text-lg">{title}</h2>
           <button type="button" className="icon-btn" aria-label="Close" onClick={onClose}>
             <X size={20} aria-hidden />
           </button>
@@ -114,7 +114,7 @@ export default function MediaPicker({
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search by file name"
               aria-label="Search files"
-              className="glass-input adm-input !pl-10"
+              className="field adm-input !pl-10"
             />
           </div>
 
@@ -145,14 +145,14 @@ export default function MediaPicker({
                   <button
                     type="button"
                     onClick={() => void Promise.resolve(onPick({ id: m.id, kind: m.kind }))}
-                    className="flex min-h-[64px] w-full items-center gap-3 rounded-[var(--r-sm)] px-2 py-2 text-left hover:bg-[var(--glass-hover)]"
+                    className="flex min-h-[64px] w-full items-center gap-3 rounded-[var(--r-sm)] px-2 py-2 text-left hover:bg-[var(--hover)]"
                   >
                     <MediaThumb kind={m.kind} src={m.url} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium">{m.name}</span>
                       <span className="block text-[0.8125rem] tabular-nums text-muted">
                         {formatBytes(m.sizeBytes)}
-                        {m.durationSec ? ` · ${formatDuration(m.durationSec)}` : ""}
+                        {m.durationSec ? `, ${formatDuration(m.durationSec)}` : ""}
                       </span>
                     </span>
                     <span className="shrink-0 text-sm font-semibold text-accent">Use</span>

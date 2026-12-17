@@ -1,12 +1,16 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import HeroCarousel from "@/components/HeroCarousel";
 import Shelf from "@/components/Shelf";
-import Top10Row from "@/components/Top10Row";
+import GenreTiles from "@/components/GenreTiles";
+import PremiumBand from "@/components/PremiumBand";
+import EpisodeGrid from "@/components/EpisodeGrid";
+import { toPlayEpisodes } from "@/components/Player/types";
 import Stagger from "@/components/SeeAll/Stagger";
 import EmptyState from "@/components/SeeAll/EmptyState";
 import { HeroSkeleton, ShelfSkeleton } from "@/components/SeeAll/Skeletons";
-import { listShows } from "@/lib/catalog";
+import { listEpisodes, listShows } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Popular – TaleStream" };
 
@@ -29,10 +33,25 @@ async function PopularContent() {
 
   // a young catalogue would print the same few posters in every row: say it once instead
   if (nonByte.length < 4) {
+    const lead = featured[0] ?? all[0];
+    const episodes = toPlayEpisodes(await listEpisodes(lead.slug)).slice(0, 6);
     return (
       <>
         <HeroCarousel shows={featured} />
-        <Shelf title="Now streaming" shows={all} />
+        {all.length > 1 && <Shelf title="Now streaming" shows={all} />}
+        {episodes.length > 0 && (
+          <section className="mx-auto w-full max-w-[1600px] px-4 pt-10 sm:px-6 md:pt-14 lg:px-10" aria-label={`Episodes of ${lead.title}`}>
+            <div className="mb-3 flex items-end justify-between gap-4">
+              <h2 className="section-title">Start {lead.title}</h2>
+              <Link href={`/show/${lead.slug}`} className="text-link inline-flex min-h-11 shrink-0 items-center text-[15px] font-medium">
+                All episodes
+              </Link>
+            </div>
+            <EpisodeGrid show={lead} episodes={episodes} wide />
+          </section>
+        )}
+        <GenreTiles shows={all} stockedOnly />
+        <PremiumBand />
       </>
     );
   }
@@ -40,9 +59,9 @@ async function PopularContent() {
   return (
     <>
       <HeroCarousel shows={featured} />
-      <div className="mt-2">
+      <div>
         <Stagger index={0}>
-          <Top10Row title="Top 10 this week" subtitle="Ranked by plays" shows={top10} seeAllHref="/see-all/top" />
+          <Shelf ranked title="Top 10" subtitle="Ranked by plays" shows={top10} seeAllHref="/see-all/top" />
         </Stagger>
         <Stagger index={1}>
           <Shelf title="Highest rated" shows={topRated} seeAllHref="/see-all/recommended" />
@@ -56,6 +75,8 @@ async function PopularContent() {
           </Stagger>
         ))}
       </div>
+      <GenreTiles shows={all} stockedOnly />
+      <PremiumBand />
     </>
   );
 }

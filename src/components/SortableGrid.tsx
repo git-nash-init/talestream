@@ -22,9 +22,9 @@ function sortShows(shows: GridShow[], key: SortKey): GridShow[] {
 }
 
 /** 2 / 3 / 4 / 6 poster columns by width. */
-export const GRID_CLASS = "grid grid-cols-2 gap-x-3 gap-y-6 min-[480px]:grid-cols-3 sm:gap-x-4 md:grid-cols-4 xl:grid-cols-6";
+export const GRID_CLASS = "grid grid-cols-[repeat(2,minmax(0,1fr))] gap-x-3 gap-y-8 min-[480px]:grid-cols-[repeat(3,minmax(0,1fr))] sm:gap-x-5 md:grid-cols-[repeat(4,minmax(0,1fr))] xl:grid-cols-[repeat(6,minmax(0,1fr))]";
 
-/** Poster grid with a Popular / New / Top rated segmented control and a designed empty state. */
+/** Poster grid with a Popular / New / Top rated tabs and a designed empty state. */
 export default function SortableGrid({
   shows,
   defaultSort = "popular",
@@ -43,34 +43,21 @@ export default function SortableGrid({
     return <EmptyState title={emptyTitle} hint={emptyHint} action={{ href: "/explore", label: "Explore stories" }} />;
   }
 
-  const idx = SORTS.findIndex((s) => s.key === sort);
   return (
     <>
-      <div role="tablist" aria-label="Sort by" className="glass-pill relative mb-6 inline-grid grid-cols-3 p-1">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full border border-border transition-transform duration-[350ms] ease-[var(--ease)]"
-          style={{ transform: `translateX(${idx * 100}%)`, background: "color-mix(in srgb, var(--fg) 9%, transparent)", boxShadow: "inset 0 1px 0 var(--glass-highlight)" }}
-        />
-        {SORTS.map(({ key, label }) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={sort === key}
-            onClick={() => setSort(key)}
-            className={`relative z-10 inline-flex h-10 min-w-[5.5rem] items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors duration-200 ${
-              sort === key ? "text-fg" : "text-muted hover:text-fg"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      {shows.length > 1 && (
+        <div role="tablist" aria-label="Sort by" className="tabs mb-8">
+          {SORTS.map(({ key, label }) => (
+            <button key={key} type="button" role="tab" aria-selected={sort === key} onClick={() => setSort(key)} className="tab">
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className={GRID_CLASS}>
         {sorted.map((s, i) => (
           <div key={`${sort}-${s.slug}`} className="fade-up" style={{ animationDelay: `${Math.min(i, 12) * 30}ms` }}>
-            <ShowCard show={s} className="w-full" blur />
+            <ShowCard show={s} className="w-full" />
           </div>
         ))}
       </div>

@@ -11,20 +11,16 @@ export default function Paywall({ open, onClose, showTitle }: { open: boolean; o
   return (
     <ModalShell open={open} onClose={onClose} label="Premium episode">
       <div className="text-left">
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--surface-2)]">
-          <Lock size={22} strokeWidth={1.75} />
-        </span>
-        <h2 className="font-display mt-4 text-[1.65rem] font-semibold leading-tight">The next part of the story is on Premium</h2>
-        <p className="mt-2 text-[15px] leading-relaxed text-muted">
+        <Lock size={26} strokeWidth={1.75} className="text-accent" aria-hidden />
+        <h2 className="mt-4 pr-8 text-[2.125rem] leading-[1.05]">The next part of the story is on Premium</h2>
+        <p className="mt-3 leading-relaxed text-muted">
           This episode of <span className="text-fg">{showTitle}</span> opens with a plan. Episodes without a lock stay free.
         </p>
 
-        <ul className="mt-5 space-y-3 text-[15px]">
+        <ul className="mt-5 space-y-3">
           {PERKS.map((p) => (
             <li key={p} className="flex items-start gap-3">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-[var(--accent-ink)]">
-                <Check size={12} strokeWidth={3} />
-              </span>
+              <Check size={20} strokeWidth={2.25} className="mt-0.5 shrink-0 text-accent" aria-hidden />
               {p}
             </li>
           ))}

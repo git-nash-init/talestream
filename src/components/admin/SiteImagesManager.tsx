@@ -29,8 +29,8 @@ export default function SiteImagesManager({ images }: { images: Images }) {
         </section>
       ))}
 
-      <section className="glass p-4 md:p-5">
-        <h2 className="font-display text-xl">Other pictures</h2>
+      <section className="panel p-4 md:p-5">
+        <h2 className="text-lg">Other pictures</h2>
         <ul className="mt-2 space-y-1 text-[0.9375rem] text-muted">
           <li>
             <strong className="text-fg">Show covers</strong> and the home banner position: open a show in <Link href="/admin/shows" className="font-semibold text-accent hover:underline">Shows</Link>.
@@ -70,7 +70,7 @@ function SlotCard({ slot, current }: { slot: SiteImageSlot; current: { mediaId: 
     });
 
   return (
-    <li className={`glass overflow-hidden ${pending ? "opacity-60" : ""}`}>
+    <li className={`panel overflow-hidden ${pending ? "opacity-60" : ""}`}>
       <button
         type="button"
         onClick={() => setPicker(true)}

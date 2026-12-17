@@ -23,6 +23,7 @@ export default function EpisodeGrid({
   playing = false,
   onSelect,
   layout = "list",
+  wide = false,
 }: {
   show: { slug: string; title: string };
   episodes: PlayEpisode[];
@@ -30,6 +31,8 @@ export default function EpisodeGrid({
   playing?: boolean;
   onSelect?: (episode: PlayEpisode) => void;
   layout?: "list" | "grid";
+  /** two columns of rows on wide screens */
+  wide?: boolean;
 }) {
   const { subscriber } = usePlayer();
   const ranges = useMemo(
@@ -61,21 +64,20 @@ export default function EpisodeGrid({
   if (!episodes.length) return null;
   const [from, to] = ranges[tab] ?? ranges[0];
   const visible = episodes.slice(from, to);
-  const label = (a: number, b: number) => `${episodes[a].number} - ${episodes[b - 1].number}`;
+  const label = (a: number, b: number) => `${episodes[a].number} to ${episodes[b - 1].number}`;
 
   return (
     <section aria-label="Episodes">
       {ranges.length > 1 && (
-        <div role="tablist" aria-label="Episode ranges" className="no-scrollbar -mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-1">
+        <div role="tablist" aria-label="Episode ranges" className="no-scrollbar tabs mb-3 overflow-x-auto">
           {ranges.map(([a, b], i) => (
             <button
               key={a}
               role="tab"
               type="button"
               aria-selected={i === tab}
-              data-active={i === tab}
               onClick={() => setTab(i)}
-              className="chip shrink-0 whitespace-nowrap !min-h-10 tabular-nums"
+              className="tab shrink-0 tabular-nums"
             >
               {label(a, b)}
             </button>
@@ -83,7 +85,7 @@ export default function EpisodeGrid({
         </div>
       )}
 
-      <ul key={tab} className={`fade-up ${layout === "grid" ? "grid grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10" : "flex flex-col"}`}>
+      <ul key={tab} className={`fade-up ${layout === "grid" ? "grid grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10" : wide ? "grid lg:grid-cols-2 lg:gap-x-10" : "flex flex-col"}`}>
         {visible.map((ep) => {
           const active = ep.number === current;
           const locked = isLocked(ep, subscriber);
@@ -128,8 +130,8 @@ export default function EpisodeGrid({
               ? `relative grid aspect-square min-h-11 w-full place-items-center rounded-[var(--r-sm)] text-sm font-semibold transition-[background-color,transform] duration-200 active:scale-95 ${
                   active ? "bg-accent text-[var(--accent-ink)]" : locked ? "bg-[var(--surface)] text-muted" : "bg-[var(--surface-2)]"
                 }`
-              : `group flex min-h-16 w-full items-center gap-3.5 rounded-[var(--r-md)] px-2.5 py-2 text-left transition-[background-color,transform] duration-200 active:scale-[0.99] [@media(hover:hover)]:hover:bg-[var(--glass-hover)] ${
-                  active ? "bg-[var(--glass-hover)]" : ""
+              : `group flex min-h-16 w-full items-center gap-3.5 rounded-[var(--r-md)] px-2.5 py-2 text-left transition-[background-color,transform] duration-200 active:scale-[0.99] [@media(hover:hover)]:hover:bg-[var(--hover)] ${
+                  active ? "bg-[var(--hover)]" : ""
                 }`;
 
           const row = locked ? (
@@ -147,7 +149,7 @@ export default function EpisodeGrid({
           );
 
           return (
-            <li key={ep.number} className={layout === "list" ? "border-b border-[var(--border)] last:border-b-0" : undefined}>
+            <li key={ep.number} className={layout === "list" ? "border-t border-border" : undefined}>
               {row}
             </li>
           );

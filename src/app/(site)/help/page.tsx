@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
+import TextPage from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "Help and support | TaleStream",
@@ -40,19 +41,12 @@ const faqs = [
 
 export default function HelpPage() {
   return (
-    <main className="fade-up mx-auto w-full max-w-3xl px-4 py-10 sm:py-16">
-      <article className="glass p-6 sm:p-10">
-        <h1 className="font-display text-3xl font-semibold leading-tight text-fg sm:text-4xl">
-          Help and support
-        </h1>
-        <p className="mt-3 max-w-[65ch] leading-relaxed text-muted">
-          Short answers to the questions we hear most.
-        </p>
+    <TextPage title="Help and support" intro="Short answers to the questions we hear most.">
 
-        <div className="mt-8 divide-y divide-border border-t border-border">
+        <div className="divide-y divide-border border-y border-border">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group py-4 [&::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md font-semibold text-fg transition-colors duration-200 hover:text-accent [&::-webkit-details-marker]:hidden">
+            <details key={faq.question} className="group [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold transition-colors duration-200 hover:text-accent [&::-webkit-details-marker]:hidden">
                 <span>{faq.question}</span>
                 <ChevronDown
                   aria-hidden="true"
@@ -61,13 +55,12 @@ export default function HelpPage() {
                   className="shrink-0 text-muted transition-transform duration-300 ease-[var(--ease)] group-open:rotate-180"
                 />
               </summary>
-              <p className="mt-3 max-w-[65ch] pr-2 leading-relaxed text-muted group-open:animate-[fade-up_0.35s_var(--ease)_both]">
+              <p className="max-w-[60ch] pb-6 pr-8 leading-relaxed text-muted group-open:animate-[fade-up_0.35s_var(--ease)_both]">
                 {faq.answer}
               </p>
             </details>
           ))}
         </div>
-      </article>
-    </main>
+      </TextPage>
   );
 }

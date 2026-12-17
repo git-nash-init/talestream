@@ -1,5 +1,6 @@
 "use client";
 
+import Choice from "./Choice";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, FileAudio, FileVideo, GripVertical, Info, ListMusic, Paperclip, Plus, Trash2, TriangleAlert, Unlink } from "lucide-react";
 import Uploader from "./Uploader";
@@ -315,7 +316,7 @@ export default function EpisodeManager({ showId, episodes }: { showId: number; e
     <section aria-labelledby="episodes-title" className="mt-10">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="episodes-title" className="font-display text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight">
+          <h2 id="episodes-title" className="text-xl leading-tight">
             Episodes <span className="tabular-nums text-muted">({items.length})</span>
           </h2>
           <p className="mt-1 max-w-[62ch] text-[0.9375rem] text-muted">
@@ -327,7 +328,7 @@ export default function EpisodeManager({ showId, episodes }: { showId: number; e
         </button>
       </div>
 
-      <div className="glass mb-5 p-4 md:p-5">
+      <div className="panel mb-5 p-4 md:p-5">
         <Uploader accept="media" multiple showId={showId} as="episode" onUploaded={(m) => void onUploaded(m)} />
         <p className="adm-hint mt-2">Videos up to 10 GB; processing starts automatically.</p>
         {adding > 0 && (
@@ -366,7 +367,7 @@ export default function EpisodeManager({ showId, episodes }: { showId: number; e
         </p>
       )}
 
-      <div className="glass overflow-hidden">
+      <div className="panel overflow-hidden">
         {items.length === 0 ? (
           <EmptyState
             icon={<ListMusic size={22} aria-hidden />}
@@ -559,7 +560,7 @@ function EpisodeRow({
                   }
                 }}
                 aria-label={`Title of episode ${position}`}
-                className="glass-input adm-input !bg-transparent !shadow-none"
+                className="field adm-input !bg-transparent !shadow-none"
               />
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 pl-10 text-[0.8125rem] text-muted">
@@ -570,7 +571,7 @@ function EpisodeRow({
                     <span className="truncate">{ep.mediaName}</span>
                   </span>
                   <span className="tabular-nums">
-                    {[dur ? formatDuration(dur) : "", ep.mediaSize ? formatBytes(ep.mediaSize) : ""].filter(Boolean).join(" · ")}
+                    {[dur ? formatDuration(dur) : "", ep.mediaSize ? formatBytes(ep.mediaSize) : ""].filter(Boolean).join(", ")}
                   </span>
                   {proc && proc.status !== "none" && <ProcessingBadge status={proc.status} error={proc.error} />}
                   {proc && proc.audioMediaId != null && <AudioReadyTick />}
@@ -595,27 +596,12 @@ function EpisodeRow({
 
         {/* access, publish, reorder, delete */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-1 lg:order-3 lg:flex-nowrap lg:pl-0">
-          <div className="adm-seg" role="group" aria-label={`Access for episode ${position}`}>
-            <button type="button" aria-pressed={free} onClick={() => void setAccess(true)}>
-              Free
-            </button>
-            <button type="button" aria-pressed={!free} onClick={() => void setAccess(false)}>
-              Paid
-            </button>
-          </div>
+          <Choice label={`Access for episode ${position}`} value={free ? "free" : "paid"} options={[{ value: "free", label: "Free" }, { value: "paid", label: "Paid" }]} onChange={(x) => void setAccess(x === "free")} />
           {ep.mediaKind === "video" && (
             <div
-              className="adm-seg"
-              role="group"
-              aria-label={`Picture framing for episode ${position}`}
               title="Fit: the whole picture is always visible (black bars if the shapes differ). Fill: the picture fills the frame and the edges are cropped. Black bars inside the file are removed automatically."
             >
-              <button type="button" aria-pressed={fit === "fit"} onClick={() => void setFraming("fit")}>
-                Fit
-              </button>
-              <button type="button" aria-pressed={fit === "fill"} onClick={() => void setFraming("fill")}>
-                Fill
-              </button>
+              <Choice label={`Picture framing for episode ${position}`} value={fit === "fill" ? "fill" : "fit"} options={[{ value: "fit", label: "Fit" }, { value: "fill", label: "Fill" }]} onChange={(x) => void setFraming(x)} />
             </div>
           )}
           <PublishSwitch kind="episode" id={ep.id} status={ep.status} />

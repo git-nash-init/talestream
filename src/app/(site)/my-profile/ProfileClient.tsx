@@ -27,14 +27,14 @@ function Avatar({ name, src, size = 80 }: { name: string; src: string | null; si
   if (src && !broken) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt="" style={box} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="shrink-0 rounded-full object-cover shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]" />
+      <img src={src} alt="" style={box} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="shrink-0 rounded-[var(--r-sm)] object-cover" />
     );
   }
   return (
     <div
       aria-hidden
       style={{ ...box, fontSize: size * 0.42, background: coverBackground(hashHue(name)) }}
-      className="font-display grid shrink-0 place-items-center rounded-full font-semibold text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]"
+      className="font-display grid shrink-0 place-items-center rounded-[var(--r-sm)] text-white"
     >
       {(Array.from(name.trim())[0] ?? "T").toLocaleUpperCase()}
     </div>
@@ -69,19 +69,19 @@ function ContinueCard({ entry, r }: { entry: ProgressEntry; r: ResolvedShow }) {
   return (
     <Link
       href={`/watch/${r.show.slug}?episode=${entry.episode}`}
-      className="group flex w-[19rem] shrink-0 snap-start items-center gap-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] p-2.5 pr-3.5 transition-colors duration-200 [@media(hover:hover)]:hover:bg-[var(--glass-hover)]"
+      className="group panel flex w-[19rem] shrink-0 snap-start items-center gap-3.5 p-2.5 pr-3.5 transition-colors duration-200 [@media(hover:hover)]:hover:bg-[var(--hover)]"
     >
       <Cover show={r.show} ratio="3 / 4" rounded="rounded-[var(--r-md)]" className="w-16 shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{r.show.title}</span>
         <span className="mt-0.5 block truncate text-[13px] tabular-nums text-muted">
-          Episode {entry.episode} · {formatTime(left)} left
+          Episode {entry.episode}, {formatTime(left)} left
         </span>
         <span className="mt-2.5 block h-1 overflow-hidden rounded-full bg-fg/15">
           <span className="block h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
         </span>
       </span>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-[var(--accent-ink)] transition-transform duration-200 group-active:scale-90">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-sm)] bg-accent text-[var(--accent-ink)] transition-transform duration-200 group-active:scale-90">
         <Play size={17} fill="currentColor" className="translate-x-px" />
       </span>
     </Link>
@@ -94,14 +94,14 @@ function HistoryRow({ entry, r }: { entry: ProgressEntry; r: ResolvedShow }) {
   return (
     <Link
       href={`/watch/${r.show.slug}?episode=${entry.episode}`}
-      className="group flex min-h-[72px] items-center gap-3.5 rounded-[var(--r-md)] p-2 transition-colors duration-200 active:scale-[0.99] [@media(hover:hover)]:hover:bg-[var(--glass-hover)]"
+      className="group flex min-h-[72px] items-center gap-3.5 border-b border-border py-3 pr-2 transition-colors duration-200 active:scale-[0.99] [@media(hover:hover)]:hover:bg-[var(--hover)]"
     >
       <Cover show={r.show} ratio="3 / 4" rounded="rounded-[var(--r-sm)]" className="w-12 shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{r.show.title}</span>
         <span className="block truncate text-[13px] text-muted">
           Episode {entry.episode}
-          {r.episode ? `, ${r.episode.title}` : ""} · {new Date(entry.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+          {r.episode ? `, ${r.episode.title}` : ""}, {new Date(entry.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
         </span>
         <span className="mt-2 block h-1 overflow-hidden rounded-full bg-fg/15">
           <span className="block h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
@@ -114,7 +114,7 @@ function HistoryRow({ entry, r }: { entry: ProgressEntry; r: ResolvedShow }) {
 
 function SettingRow({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3.5 sm:px-5">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-5">
       <div className="min-w-0 flex-1 basis-48">
         <p className="font-medium">{title}</p>
         {sub && <p className="text-[14px] leading-snug text-muted">{sub}</p>}
@@ -199,12 +199,11 @@ export default function ProfileClient() {
   const name = viewer?.name?.trim() || viewer?.email?.split("@")[0] || "Listener";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-10 pt-4 md:px-8 md:pt-8">
-      {/* profile header: a glass panel over the page tint */}
-      <section className="glass-strong fade-up relative overflow-hidden p-5 sm:p-7">
+    <div className="mx-auto max-w-[1600px] px-4 pb-10 pt-8 sm:px-6 md:pt-12 lg:px-10">
+      <section className="fade-up">
         {loading ? (
           <div className="flex items-center gap-5" aria-busy="true">
-            <div className="skeleton h-20 w-20 !rounded-full" />
+            <div className="skeleton h-20 w-20" />
             <div className="flex-1">
               <div className="skeleton h-4 w-20" />
               <div className="skeleton mt-3 h-8 w-48" />
@@ -214,16 +213,15 @@ export default function ProfileClient() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <Avatar name={name} src={viewer.avatarUrl} />
             <div className="min-w-0 flex-1 basis-56">
-              <p className="text-sm text-muted">My Space</p>
-              <h1 className="font-display truncate text-[clamp(1.75rem,4.5vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.02em]">{name}</h1>
-              {viewer.email && <p className="truncate text-[14px] text-muted">{viewer.email}</p>}
-              <p className="mt-2 text-[14px] tabular-nums text-muted">
-                {progress?.length ?? 0} in progress <span aria-hidden>·</span> {counts.saved} saved <span aria-hidden>·</span> {counts.liked} liked
+              <h1 className="page-title truncate pb-1">{name}</h1>
+              {viewer.email && <p className="mt-1 truncate text-muted">{viewer.email}</p>}
+              <p className="mt-1 tabular-nums text-muted">
+                {progress?.length ?? 0} in progress, {counts.saved} saved, {counts.liked} liked
               </p>
             </div>
             {viewer.isSubscriber ? (
-              <span className="glass-pill inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium">
-                <Crown size={16} strokeWidth={1.75} className="text-accent" /> Premium
+              <span className="on-marigold inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-4 font-semibold">
+                <Crown size={18} strokeWidth={1.75} aria-hidden /> Premium
                 {viewer.premiumUntil && (
                   <span className="font-normal text-muted">
                     until {new Date(viewer.premiumUntil).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
@@ -232,17 +230,15 @@ export default function ProfileClient() {
               </span>
             ) : (
               <Link href="/pricing" className="btn btn-ghost">
-                <Crown size={16} strokeWidth={1.75} className="text-accent" /> See Premium plans
+                <Crown size={18} strokeWidth={1.75} aria-hidden /> See Premium plans
               </Link>
             )}
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Avatar name="Guest" src={null} />
             <div className="min-w-0 flex-1 basis-56">
-              <p className="text-sm text-muted">My Space</p>
-              <h1 className="font-display text-[clamp(1.75rem,4.5vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.02em]">You&apos;re not signed in</h1>
-              <p className="mt-1 text-[15px] text-muted">Sign in to keep your place and library on every device.</p>
+              <h1 className="page-title">My Space</h1>
+              <p className="mt-3 text-muted">You&apos;re not signed in. Sign in to keep your place and library on every device.</p>
             </div>
             <Link href="/login?next=%2Fmy-profile" className="btn btn-primary">
               Sign in
@@ -252,16 +248,16 @@ export default function ProfileClient() {
       </section>
 
       {/* continue watching */}
-      <section className="mt-8">
-        <h2 className="font-display mb-3 text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold">Continue watching</h2>
+      <section className="mt-12">
+        <h2 className="section-title mb-4">Continue watching</h2>
         {rows === null ? (
           <div className="no-scrollbar -mx-4 flex gap-3 overflow-hidden px-4 md:mx-0 md:px-0">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="skeleton h-[7.25rem] w-[19rem] shrink-0 !rounded-[var(--r-lg)]" />
+              <div key={i} className="skeleton h-[7.25rem] w-[19rem] shrink-0 " />
             ))}
           </div>
         ) : rows.length === 0 ? (
-          <div className="glass">
+          <div>
             <EmptyState
               compact
               title="Nothing in progress"
@@ -279,44 +275,44 @@ export default function ProfileClient() {
       </section>
 
       {/* tabs */}
-      <section className="mt-9">
+      <section className="mt-12">
         <Tabs tabs={tabs} value={tab} onChange={setTab} />
         <div key={tab} className="fade-up pt-5">
           {tab === "library" && <LibraryView />}
 
           {tab === "history" &&
             (rows === null ? (
-              <div className="glass p-2">
+              <div className="max-w-4xl">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <div key={i} className="skeleton my-1 h-[72px]" />
                 ))}
               </div>
             ) : rows.length > 0 ? (
-              <div className="glass p-2">
+              <div className="max-w-4xl">
                 {rows.map(({ entry, r }) => (
                   <HistoryRow key={entry.showSlug} entry={entry} r={r} />
                 ))}
               </div>
             ) : (
-              <div className="glass">
-                <EmptyState title="No history yet" sub="Episodes you play will be listed here, newest first." cta={{ href: "/popular", label: "Start listening" }} />
+              <div>
+                <EmptyState title="No history yet" sub="Episodes you play will be listed here, newest first." cta={{ href: "/popular", label: "Find something to play" }} />
               </div>
             ))}
 
           {tab === "downloads" && (
-            <div className="glass">
-              <EmptyState title="Downloads aren't available yet" sub="Offline listening hasn't been built. When it is, your downloaded episodes will live here." />
+            <div>
+              <EmptyState title="Downloads aren't available yet" sub="Offline playback hasn't been built. When it is, your downloaded episodes will live here." />
             </div>
           )}
 
           {tab === "settings" && (
-            <div className="glass divide-y divide-[var(--border)] overflow-hidden">
+            <div className="max-w-3xl divide-y divide-border border-b border-border">
               <SettingRow title="Language" sub="Your preferred language, kept on this device.">
                 <select
                   value={prefs.language}
                   onChange={(e) => updatePrefs({ language: e.target.value })}
                   aria-label="Language"
-                  className="glass-input min-h-11 !rounded-full px-4 text-[15px] font-medium"
+                  className="field min-h-11 px-4 text-[15px] font-medium"
                 >
                   {LANGUAGES.map((l) => (
                     <option key={l} value={l} className="bg-[var(--bg-solid)] text-[var(--fg)]">
@@ -348,7 +344,7 @@ export default function ProfileClient() {
               </SettingRow>
 
               {viewer && (
-                <div className="px-4 py-3.5 sm:px-5">
+                <div className="py-5">
                   <button type="button" onClick={doSignOut} className="btn btn-ghost w-full sm:w-auto">
                     <LogOut size={17} strokeWidth={1.75} /> Sign out
                   </button>

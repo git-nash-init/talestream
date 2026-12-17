@@ -2,11 +2,10 @@
 import { useEffect, useState } from "react";
 
 /**
- * Animated poster wall behind the subscribe page (a looping, muted clip made from the supplied GIF).
- * Purely decorative. Dark scrims in the page colour keep every word readable in both themes.
- * People who ask for reduced motion (or whose browser cannot play it) get the still first frame.
+ * Moving wall of posters (a looping, muted clip made from the supplied GIF) beside the sign-in form.
+ * Decorative. People who ask for reduced motion, or whose browser cannot play it, get the still first frame.
  */
-export default function SubscribeBackdrop() {
+export default function PosterWall() {
   const [still, setStill] = useState(false);
 
   useEffect(() => {
@@ -18,7 +17,7 @@ export default function SubscribeBackdrop() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-black">
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-ink">
       {still ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src="/media/subscribe-bg.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -38,10 +37,6 @@ export default function SubscribeBackdrop() {
           <source src="/media/subscribe-bg.mp4" type="video/mp4" />
         </video>
       )}
-      {/* readability: an even wash, a heavier one behind the words on wide screens, and a melt into the page at the bottom */}
-      <div className="absolute inset-0 bg-bg/60" />
-      <div className="absolute inset-0 bg-gradient-to-r from-bg/90 via-bg/60 to-transparent max-lg:hidden" />
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/35 via-transparent to-bg" />
     </div>
   );
 }

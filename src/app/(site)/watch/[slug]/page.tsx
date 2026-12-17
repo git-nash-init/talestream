@@ -14,10 +14,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { slug } = await params;
   const { episode } = await searchParams;
   const show = await getShow(slug);
-  if (!show) return { title: "Not found – TaleStream" };
+  if (!show) return { title: "Not found | TaleStream" };
   const n = Number(Array.isArray(episode) ? episode[0] : episode);
   return {
-    title: `${show.title}${n ? ` · Episode ${n}` : ""} – TaleStream`,
+    title: `${show.title}${n ? `, episode ${n}` : ""} | TaleStream`,
     description: show.description,
   };
 }
@@ -38,28 +38,28 @@ async function WatchPageInner({ params, searchParams }: Props) {
 
 function WatchSkeleton() {
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-10 pt-3 md:px-8" aria-busy="true" aria-label="Loading player">
+    <div className="mx-auto max-w-[1600px] px-4 pb-10 pt-4 sm:px-6 lg:px-10" aria-busy="true" aria-label="Loading player">
       <div className="mb-4 flex items-center justify-between">
-        <div className="skeleton h-11 w-40 !rounded-full" />
-        <div className="skeleton h-12 w-48 !rounded-full" />
+        <div className="skeleton h-11 w-40" />
+        <div className="skeleton h-12 w-48" />
       </div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_440px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_460px]">
         <div>
-          <div className="skeleton mx-auto aspect-[9/16] w-[min(100%,calc(min(78dvh,50rem)*9/16))] !rounded-[var(--r-lg)]" />
-          <div className="glass-strong mt-5 p-4 sm:p-6">
+          <div className="skeleton mx-auto aspect-[9/16] w-[min(100%,calc(min(78dvh,50rem)*9/16))] " />
+          <div className="mt-5">
             <div className="skeleton h-8 w-2/3" />
             <div className="skeleton mt-3 h-4 w-1/2" />
-            <div className="skeleton mt-6 h-3 w-full !rounded-full" />
+            <div className="skeleton mt-6 h-3 w-full" />
             <div className="mt-6 flex items-center justify-center gap-4">
-              <div className="skeleton h-12 w-12 !rounded-full" />
-              <div className="skeleton h-14 w-14 !rounded-full" />
-              <div className="skeleton h-[72px] w-[72px] !rounded-full" />
-              <div className="skeleton h-14 w-14 !rounded-full" />
-              <div className="skeleton h-12 w-12 !rounded-full" />
+              <div className="skeleton h-12 w-12" />
+              <div className="skeleton h-14 w-14" />
+              <div className="skeleton h-[72px] w-[72px]" />
+              <div className="skeleton h-14 w-14" />
+              <div className="skeleton h-12 w-12" />
             </div>
           </div>
         </div>
-        <div className="glass hidden p-4 lg:block">
+        <div className="hidden border-l border-border pl-8 lg:block">
           <div className="skeleton mb-3 h-7 w-28" />
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="skeleton mb-2 h-16 w-full" />

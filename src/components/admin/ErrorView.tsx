@@ -11,11 +11,11 @@ export default function ErrorView({ error, reset, backHref = "/admin" }: { error
   }, [error]);
   return (
     <div className="mx-auto mt-16 max-w-lg" role="alert">
-      <div className="glass p-6 md:p-8">
-        <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent">
+      <div className="panel p-6 md:p-8">
+        <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-[var(--r-sm)] bg-accent-soft text-accent">
           <TriangleAlert size={24} aria-hidden />
         </span>
-        <h1 className="font-display text-2xl">This page did not load</h1>
+        <h1 className="text-xl">This page did not load</h1>
         <p className="mt-2 text-[0.9375rem] text-muted">
           Nothing you saved was lost. This is usually a short database hiccup or a lost connection. If it keeps happening, check that the database settings on the server are correct.
         </p>

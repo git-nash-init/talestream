@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Wordmark from "./Wordmark";
 import BrowseStyles from "./SeeAll/BrowseStyles";
 
 type FooterLink = { label: string; href: string };
@@ -36,14 +37,11 @@ const languages = ["Hindi", "English", "Tamil", "Telugu", "Bengali", "Marathi"];
 function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <nav aria-label={title}>
-      <h3 className="font-display text-base font-semibold tracking-[-0.01em]">{title}</h3>
-      <ul className="mt-3 space-y-0.5">
+      <h3 className="font-semibold">{title}</h3>
+      <ul className="mt-2">
         {links.map((link) => (
           <li key={link.href + link.label}>
-            <Link
-              href={link.href}
-              className="-mx-2 inline-flex min-h-11 min-w-11 items-center rounded-md px-2 text-sm text-muted transition-colors hover:text-fg"
-            >
+            <Link href={link.href} className="inline-flex min-h-11 items-center text-muted underline-offset-4 transition-colors hover:text-fg hover:underline md:min-h-9">
               {link.label}
             </Link>
           </li>
@@ -53,40 +51,31 @@ function LinkColumn({ title, links }: { title: string; links: FooterLink[] }) {
   );
 }
 
-function ChipRow({ title, base, items }: { title: string; base: string; items: string[] }) {
+function LinkRow({ title, base, items }: { title: string; base: string; items: string[] }) {
   return (
-    <div>
-      <h3 className="font-display text-base font-semibold tracking-[-0.01em]">{title}</h3>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {items.map((it) => (
-          <li key={it}>
-            <Link href={`${base}/${encodeURIComponent(it)}`} className="ts-chip">
-              {it}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <nav aria-label={title} className="flex flex-wrap items-baseline gap-x-5">
+      <h3 className="w-24 shrink-0 font-semibold">{title}</h3>
+      {items.map((it) => (
+        <Link key={it} href={`${base}/${encodeURIComponent(it)}`} className="inline-flex min-h-11 items-center text-muted underline-offset-4 transition-colors hover:text-fg hover:underline md:min-h-9">
+          {it}
+        </Link>
+      ))}
+    </nav>
   );
 }
 
 export default function Footer() {
   return (
-    <footer className="mt-12 px-3 pb-4 sm:px-6 md:mt-16 lg:px-10">
+    <footer className="border-t border-border bg-surface max-md:pb-[var(--bottomnav-h,3.5rem)]">
       <BrowseStyles />
-      <div className="glass mx-auto max-w-[1600px] p-6 sm:p-8 lg:p-10">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)]">
-          <div className="max-w-sm">
-            <p className="font-display flex items-baseline text-[1.75rem] leading-none tracking-[-0.035em]">
-              <span className="font-semibold">Tale</span>
-              <span className="font-light">Stream</span>
-              <span aria-hidden className="ml-0.5 size-1.5 rounded-full bg-accent" />
-            </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-muted">
+      <div className="mx-auto max-w-[1600px] px-4 py-12 text-[15px] sm:px-6 md:py-16 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] lg:gap-16">
+          <div>
+            <Wordmark className="text-[2.5rem]" />
+            <p className="mt-4 max-w-sm leading-relaxed text-muted">
               Audiobooks, audio series and short video shows in Hindi, English and a handful of other languages. Pick up a story on your phone, finish it on your laptop.
             </p>
           </div>
-
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             <LinkColumn title="General" links={general} />
             <LinkColumn title="Company" links={company} />
@@ -95,11 +84,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
-          <ChipRow title="Genres" base="/genre" items={genres} />
-          <ChipRow title="Languages" base="/language" items={languages} />
+        <div className="mt-10 space-y-2 border-t border-border pt-6">
+          <LinkRow title="Genres" base="/genre" items={genres} />
+          <LinkRow title="Languages" base="/language" items={languages} />
         </div>
-
         <p className="mt-8 text-sm text-muted">© 2026 TaleStream</p>
       </div>
     </footer>

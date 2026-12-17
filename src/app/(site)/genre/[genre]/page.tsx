@@ -31,7 +31,7 @@ async function GenreContent({ params }: { params: Promise<{ genre: string }> }) 
   return (
     <>
       <BrowseHeader title={name} count={shows.length} hue={lead?.hue ?? 20} kind={lead?.kind} imageUrl={banner} />
-      <div className="mx-auto w-full max-w-[1600px] px-4 pb-6 pt-6 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pt-8 sm:px-6 lg:px-10">
         <SortableGrid shows={shows} emptyTitle={`No ${name} stories yet`} emptyHint="We add more every week. Try another genre in the meantime." />
       </div>
     </>

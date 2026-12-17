@@ -6,8 +6,8 @@ import BrowseStyles from "./BrowseStyles";
 import type { ShowKind } from "@/lib/types";
 
 /**
- * Header for genre / language / collection pages: a generated-art banner with a glass title plate,
- * so the glass has something to sit on. `hue` tints the art.
+ * Header for genre / language / collection pages: the name in poster type on the page itself,
+ * with the picture beside it running to the edge. `hue` tints the generated art used when there is no picture.
  */
 export default function BrowseHeader({
   title,
@@ -33,36 +33,40 @@ export default function BrowseHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="mx-auto w-full max-w-[1600px] px-4 pt-4 sm:px-6 sm:pt-5 lg:px-10">
+    <header className="fade-up">
       <BrowseStyles />
-      <div className="fade-up relative isolate overflow-hidden rounded-[var(--r-lg)] border border-border">
-        <div className="absolute inset-0 -z-10">
+      <div className="relative border-b border-border">
+        <div className="relative h-32 overflow-hidden sm:h-44 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2">
           {imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={imageUrl} alt="" className="h-full w-full object-cover" />
+            <img src={imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_25%]" />
           ) : (
             <PosterArt hue={hue} kind={kind} seed={hue * 13 + title.length} variant="wide" />
           )}
         </div>
-        <div className="flex min-h-[10.5rem] flex-col justify-between gap-6 p-3 sm:min-h-[13rem] sm:p-5">
-          {backHref && (
-            <Link href={backHref} className="glass-pill inline-flex h-11 w-fit items-center gap-1 pl-2.5 pr-4 text-sm font-medium transition-colors hover:bg-[var(--glass-hover)]">
-              <ChevronLeft size={17} aria-hidden /> {backLabel}
-            </Link>
-          )}
-          <div className="glass-strong mt-auto w-fit max-w-full px-5 py-4 sm:px-6">
-            <h1 className="font-display text-[clamp(1.75rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em]">{title}</h1>
-            {(count !== undefined || description) && (
-              <p className="mt-1 text-sm tabular-nums text-muted">
-                {count !== undefined && `${count} ${count === 1 ? "title" : "titles"}`}
-                {count !== undefined && description && " / "}
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-col justify-end gap-4 py-6 md:min-h-[20rem] md:w-1/2 md:py-10 md:pr-10">
+            {backHref && (
+              <Link href={backHref} className="-ml-1.5 mb-auto inline-flex min-h-11 w-fit items-center gap-1 text-[15px] font-medium text-muted transition-colors hover:text-fg">
+                <ChevronLeft size={18} aria-hidden /> {backLabel}
+              </Link>
+            )}
+            <h1 className="page-title">{title}</h1>
+            {(count || description) && (
+              <p className="text-muted">
                 {description}
+                {!!count && description && ". "}
+                {!!count && (
+                  <span className="tabular-nums">
+                    {count} {count === 1 ? "title" : "titles"}
+                  </span>
+                )}
               </p>
             )}
           </div>
         </div>
       </div>
-      {children}
+      {children && <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">{children}</div>}
     </header>
   );
 }

@@ -59,7 +59,7 @@ export default function Cover({
         </>
       )}
       {/* hairline edge so covers hold their shape on both themes */}
-      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)]" />
+      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" />
     </div>
   );
 }

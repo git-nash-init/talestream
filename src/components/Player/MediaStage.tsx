@@ -137,12 +137,12 @@ export default function MediaStage({
   const pe = controlsOn ? "pointer-events-auto" : "pointer-events-none";
 
   const overlay = locked ? (
-    <div className="ts-fade absolute inset-0 z-30 grid place-items-center bg-black/55 p-4">
-      <div className="glass-strong max-w-[17rem] p-5 text-center">
-        <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[var(--surface-2)]">
+    <div className="ts-fade absolute inset-0 z-30 grid place-items-center bg-black/70 p-4">
+      <div className="panel-strong max-w-[17rem] p-5 text-center">
+        <span className="mx-auto grid h-11 w-11 place-items-center rounded-[var(--r-sm)] bg-[var(--surface-2)]">
           <Lock size={20} strokeWidth={1.75} />
         </span>
-        <p className="font-display mt-3 text-lg font-semibold leading-snug">This episode is for Premium members</p>
+        <p className="font-display mt-3 text-2xl leading-tight">This episode is for Premium members</p>
         <p className="mt-1 text-sm text-muted">The rest of {show.title} opens with a plan.</p>
         <Link href="/pricing" className="btn btn-primary mt-4 w-full">
           See plans
@@ -168,7 +168,7 @@ export default function MediaStage({
         onKeyDown={wake}
         // reel: 9:16, as tall as fits the screen (never wider than the column); wide: 16:9, full width
         style={reel ? { width: "min(100%, calc(min(78dvh, 50rem) * 9 / 16))", aspectRatio: "9 / 16" } : undefined}
-        className={`relative mx-auto overflow-hidden rounded-[var(--r-lg)] bg-black shadow-[0_24px_60px_-24px_rgb(0_0_0/0.7)] [&:fullscreen]:rounded-none [&:fullscreen]:shadow-none ${
+        className={`relative mx-auto overflow-hidden rounded-[var(--r-sm)] bg-black [&:fullscreen]:rounded-none ${
           ratio === "wide" ? "aspect-video w-full" : ""
         } [&:fullscreen]:aspect-auto [&:fullscreen]:!w-full`}
       >
@@ -194,7 +194,7 @@ export default function MediaStage({
                 type="button"
                 aria-label={fs ? "Exit fullscreen" : "Fullscreen"}
                 onClick={fullscreen}
-                className={`icon-btn glass-pill ${pe} !absolute right-3 top-3 !text-fg`}
+                className={`icon-btn pill ${pe} !absolute right-3 top-3 !text-fg`}
               >
                 {fs ? <Minimize2 size={18} strokeWidth={1.75} /> : <Maximize2 size={18} strokeWidth={1.75} />}
               </button>
@@ -202,7 +202,7 @@ export default function MediaStage({
                 type="button"
                 aria-label={playing ? "Pause" : "Play"}
                 onClick={onToggle}
-                className={`glass-pill ${pe} absolute left-1/2 top-1/2 grid h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center text-fg transition-transform duration-200 active:scale-95`}
+                className={`pill ${pe} absolute left-1/2 top-1/2 grid h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center text-fg transition-transform duration-200 active:scale-95`}
               >
                 {buffering ? (
                   <Lottie name="loading-ring" className="block h-9 w-9 [&>div]:h-full [&>div]:w-full" />
@@ -216,14 +216,14 @@ export default function MediaStage({
                 // minimal floating controls: a slim seek line, and a few small round buttons under it
                 <div className={`${pe} absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 px-4 pb-3 sm:px-8 sm:pb-5`}>
                   <div className="flex items-center gap-2">
-                    <button type="button" aria-label="Back 10 seconds" onClick={() => player.skip(-10)} className="icon-btn glass-pill !h-10 !min-h-10 !w-10 !min-w-10 !p-0 !text-fg">
+                    <button type="button" aria-label="Back 10 seconds" onClick={() => player.skip(-10)} className="icon-btn pill !h-10 !min-h-10 !w-10 !min-w-10 !p-0 !text-fg">
                       <RotateCcw size={18} strokeWidth={1.75} />
                     </button>
-                    <SpeedMenu rate={st.rate} onChange={player.setRate} iconOnly className="glass-pill !h-10 !min-h-10 !px-3.5 !text-fg" />
-                    <button type="button" aria-label="Forward 30 seconds" onClick={() => player.skip(30)} className="icon-btn glass-pill !h-10 !min-h-10 !w-10 !min-w-10 !p-0 !text-fg">
+                    <SpeedMenu rate={st.rate} onChange={player.setRate} iconOnly className="pill !h-10 !min-h-10 !px-3.5 !text-fg" />
+                    <button type="button" aria-label="Forward 30 seconds" onClick={() => player.skip(30)} className="icon-btn pill !h-10 !min-h-10 !w-10 !min-w-10 !p-0 !text-fg">
                       <RotateCw size={18} strokeWidth={1.75} />
                     </button>
-                    <button type="button" aria-label={st.muted ? "Unmute" : "Mute"} onClick={player.toggleMute} className="icon-btn glass-pill !h-10 !min-h-10 !w-10 !min-w-10 !p-0 !text-fg">
+                    <button type="button" aria-label={st.muted ? "Unmute" : "Mute"} onClick={player.toggleMute} className="icon-btn pill !h-10 !min-h-10 !w-10 !min-w-10 !p-0 !text-fg">
                       {st.muted || st.volume === 0 ? <VolumeX size={18} strokeWidth={1.75} /> : <Volume2 size={18} strokeWidth={1.75} />}
                     </button>
                   </div>
@@ -241,7 +241,7 @@ export default function MediaStage({
               className="group absolute inset-0 z-10 grid place-items-center rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
             >
               <span
-                className={`glass-pill grid h-[72px] w-[72px] place-items-center text-fg transition-[opacity,transform] duration-300 [transition-timing-function:var(--ease)] group-active:scale-95 ${
+                className={`pill grid h-[72px] w-[72px] place-items-center text-fg transition-[opacity,transform] duration-300 [transition-timing-function:var(--ease)] group-active:scale-95 ${
                   playing && !buffering ? "scale-90 opacity-0 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100" : "opacity-100"
                 }`}
               >
@@ -257,8 +257,8 @@ export default function MediaStage({
 
   return (
     <div className="mx-auto w-[min(78vw,22rem)] lg:w-[min(100%,clamp(15rem,calc(100dvh-26rem),26rem))]">
-      <div className="relative rounded-[var(--r-lg)] shadow-[0_28px_60px_-22px_rgb(0_0_0/0.65)]">
-        <Cover show={show} ratio="1 / 1" rounded="rounded-[var(--r-lg)]" eager />
+      <div className="relative rounded-[var(--r-sm)]">
+        <Cover show={show} ratio="1 / 1" rounded="rounded-[var(--r-sm)]" eager />
         {!overlay && (
           <button
             type="button"
@@ -267,8 +267,8 @@ export default function MediaStage({
             className="absolute inset-0 z-10 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
           />
         )}
-        {/* state pill: equalizer while playing, ring while buffering, pause mark otherwise */}
-        <span className="glass-pill pointer-events-none !absolute bottom-3 left-3 z-20 grid h-10 min-w-10 place-items-center px-2 text-fg" aria-hidden>
+        {/* state mark: equalizer while playing, ring while buffering, pause mark otherwise */}
+        <span className="pill pointer-events-none !absolute bottom-3 left-3 z-20 grid h-10 min-w-10 place-items-center px-2 text-fg" aria-hidden>
           {buffering ? (
             <Lottie name="loading-ring" className="block h-6 w-6 [&>div]:h-full [&>div]:w-full" />
           ) : playing ? (

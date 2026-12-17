@@ -101,7 +101,7 @@ export default function AdminProviders({ children }: { children: React.ReactNode
             <div
               key={t.id}
               role={t.kind === "error" ? "alert" : "status"}
-              className="adm-sheet glass-strong pointer-events-auto flex w-full max-w-sm items-start gap-3 !rounded-[var(--r-md)] px-4 py-3 text-sm md:w-auto md:min-w-72"
+              className="adm-sheet panel-strong pointer-events-auto flex w-full max-w-sm items-start gap-3  px-4 py-3 text-sm md:w-auto md:min-w-72"
             >
               {t.kind === "success" ? (
                 <CircleCheck size={20} className="mt-0.5 shrink-0 text-accent" aria-hidden />
@@ -113,7 +113,7 @@ export default function AdminProviders({ children }: { children: React.ReactNode
               <p className="min-w-0 flex-1 break-words leading-snug">{t.text}</p>
               <button
                 type="button"
-                className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted hover:text-fg"
+                className="-m-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-sm)] text-muted hover:text-fg"
                 aria-label="Dismiss message"
                 onClick={() => setToasts((x) => x.filter((i) => i.id !== t.id))}
               >
@@ -150,23 +150,23 @@ function ConfirmDialog({ opts, onClose }: { opts: ConfirmOptions; onClose: (v: b
   }, []);
 
   return (
-    <div className="adm-fade fixed inset-0 z-[85] flex items-end justify-center bg-bg/70 p-0 md:items-center md:p-6" onClick={() => onClose(false)}>
+    <div className="adm-fade fixed inset-0 z-[85] flex items-end justify-center bg-black/65 p-0 md:items-center md:p-6" onClick={() => onClose(false)}>
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="adm-confirm-title"
         aria-describedby={opts.body ? "adm-confirm-body" : undefined}
         onClick={(e) => e.stopPropagation()}
-        className="adm-sheet glass-strong w-full max-w-md !rounded-b-none p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:!rounded-b-[var(--r-lg)] md:p-6"
+        className="adm-sheet panel-strong w-full max-w-md !rounded-b-none p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:!rounded-b-[var(--r-lg)] md:p-6"
       >
         <div className="flex items-start gap-3">
           {opts.danger && (
-            <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+            <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-accent-soft text-accent">
               <TriangleAlert size={20} aria-hidden />
             </span>
           )}
           <div className="min-w-0">
-            <h2 id="adm-confirm-title" className="font-display text-xl leading-snug">
+            <h2 id="adm-confirm-title" className="text-lg leading-snug">
               {opts.title}
             </h2>
             {opts.body && (

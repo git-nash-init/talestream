@@ -46,7 +46,7 @@ function PasswordField({
           autoComplete={autoComplete}
           required
           maxLength={LIMITS.password}
-          className="glass-input adm-input !pr-12"
+          className="field adm-input !pr-12"
           aria-describedby={describedBy}
           {...(controlled ? { value, onChange: (e: React.ChangeEvent<HTMLInputElement>) => onChange?.(e.target.value) } : {})}
         />
@@ -55,7 +55,7 @@ function PasswordField({
           onClick={() => setShow((s) => !s)}
           aria-label={show ? "Hide password" : "Show password"}
           aria-pressed={show}
-          className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-fg"
+          className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[var(--r-sm)] text-muted hover:text-fg"
         >
           {show ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
         </button>
@@ -69,9 +69,9 @@ function PasswordField({
 export function LoginForm({ next }: { next: string }) {
   const [state, action, pending] = useActionState<AuthFormState, FormData>((prev, fd) => loginAction(prev, fd), null);
   return (
-    <form action={action} className="glass space-y-5 p-6 md:p-8">
+    <form action={action} className="panel space-y-5 p-6 md:p-8">
       <div>
-        <h1 className="font-display text-[clamp(1.6rem,5vw,2rem)] leading-tight">Sign in</h1>
+        <h1 className="text-[1.75rem] leading-tight">Sign in</h1>
         <p className="mt-1 text-[0.9375rem] text-muted">Admin panel for TaleStream.</p>
       </div>
       {state?.error && <ErrorBanner message={state.error} />}
@@ -80,7 +80,7 @@ export function LoginForm({ next }: { next: string }) {
         <label htmlFor="login-email" className="adm-label">
           Email
         </label>
-        <input id="login-email" name="email" type="email" autoComplete="username" required maxLength={LIMITS.email} className="glass-input adm-input" inputMode="email" autoCapitalize="none" spellCheck={false} />
+        <input id="login-email" name="email" type="email" autoComplete="username" required maxLength={LIMITS.email} className="field adm-input" inputMode="email" autoCapitalize="none" spellCheck={false} />
       </div>
       <PasswordField id="login-password" name="password" label="Password" autoComplete="current-password" />
       <button type="submit" className="btn btn-primary w-full" disabled={pending}>
@@ -109,9 +109,9 @@ export function SetupForm() {
   const st = strength(pw);
   const mismatch = confirmPw.length > 0 && confirmPw !== pw;
   return (
-    <form action={action} className="glass space-y-5 p-6 md:p-8">
+    <form action={action} className="panel space-y-5 p-6 md:p-8">
       <div>
-        <h1 className="font-display text-[clamp(1.6rem,5vw,2rem)] leading-tight">Set up your admin account</h1>
+        <h1 className="text-[1.75rem] leading-tight">Set up your admin account</h1>
         <p className="mt-1 text-[0.9375rem] text-muted">This only appears once. After this, the page is closed and you sign in as usual.</p>
       </div>
       {state?.error && <ErrorBanner message={state.error} />}
@@ -119,7 +119,7 @@ export function SetupForm() {
         <label htmlFor="setup-token" className="adm-label">
           Setup code
         </label>
-        <input id="setup-token" name="token" type="password" autoComplete="off" required maxLength={LIMITS.setupToken} className="glass-input adm-input" aria-describedby="setup-token-hint" spellCheck={false} />
+        <input id="setup-token" name="token" type="password" autoComplete="off" required maxLength={LIMITS.setupToken} className="field adm-input" aria-describedby="setup-token-hint" spellCheck={false} />
         <p id="setup-token-hint" className="adm-hint">
           The SETUP_TOKEN value from your server settings.
         </p>
@@ -128,7 +128,7 @@ export function SetupForm() {
         <label htmlFor="setup-email" className="adm-label">
           Your email
         </label>
-        <input id="setup-email" name="email" type="email" autoComplete="username" required maxLength={LIMITS.email} className="glass-input adm-input" inputMode="email" autoCapitalize="none" spellCheck={false} />
+        <input id="setup-email" name="email" type="email" autoComplete="username" required maxLength={LIMITS.email} className="field adm-input" inputMode="email" autoCapitalize="none" spellCheck={false} />
       </div>
       <div>
         <PasswordField id="setup-password" name="password" label="Password" autoComplete="new-password" value={pw} onChange={setPw} describedBy="setup-strength" />

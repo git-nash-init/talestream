@@ -12,7 +12,7 @@ import type { AdminViewer } from "./types";
 export default function ViewersTable({ viewers, filtered }: { viewers: AdminViewer[]; filtered: boolean }) {
   if (viewers.length === 0) {
     return (
-      <div className="glass overflow-hidden">
+      <div className="panel overflow-hidden">
         <EmptyState
           icon={<Users size={22} aria-hidden />}
           title={filtered ? "No viewers match" : "No viewers yet"}
@@ -22,8 +22,8 @@ export default function ViewersTable({ viewers, filtered }: { viewers: AdminView
     );
   }
   return (
-    <div className="glass overflow-hidden">
-      <div className="hidden border-b border-border px-4 py-2.5 text-[0.8125rem] font-semibold text-muted md:grid md:grid-cols-[minmax(0,1fr)_8rem_8rem_9.5rem] md:gap-4" aria-hidden>
+    <div className="panel overflow-hidden">
+      <div className="hidden border-b border-border px-4 py-2.5 text-[0.8125rem] font-semibold text-muted lg:grid lg:grid-cols-[minmax(0,1fr)_8rem_8rem_9.5rem] lg:gap-4" aria-hidden>
         <span>Viewer</span>
         <span>Joined</span>
         <span>Last seen</span>
@@ -62,14 +62,14 @@ function ViewerRow({ v }: { v: AdminViewer }) {
   };
 
   return (
-    <li className="px-3 py-3 md:px-4">
-      <div className="flex flex-col gap-2 md:grid md:grid-cols-[minmax(0,1fr)_8rem_8rem_9.5rem] md:items-center md:gap-4">
+    <li className="px-3 py-3 lg:px-4">
+      <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_8rem_8rem_9.5rem] lg:items-center lg:gap-4">
         <div className="flex min-w-0 items-center gap-3">
           {v.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={v.avatarUrl} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 shrink-0 rounded-full border border-border object-cover" />
+            <img src={v.avatarUrl} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 shrink-0 rounded-[var(--r-sm)] border border-border object-cover" />
           ) : (
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface font-display text-lg" aria-hidden>
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-border bg-surface text-lg font-semibold" aria-hidden>
               {(v.name.trim()[0] ?? "?").toUpperCase()}
             </span>
           )}
@@ -80,11 +80,11 @@ function ViewerRow({ v }: { v: AdminViewer }) {
           </div>
         </div>
         <p className="text-sm tabular-nums text-muted">
-          <span className="md:hidden">Joined </span>
+          <span className="lg:hidden">Joined </span>
           {formatDate(v.createdAt)}
         </p>
-        <p className="hidden text-sm tabular-nums text-muted md:block">{v.lastLoginAt ? formatDate(v.lastLoginAt) : "Never"}</p>
-        <div className="md:justify-self-end">
+        <p className="hidden text-sm tabular-nums text-muted lg:block">{v.lastLoginAt ? formatDate(v.lastLoginAt) : "Never"}</p>
+        <div className="lg:justify-self-end">
           <Switch checked={on} onChange={change} busy={pending} label={`Subscriber: ${v.name}`} onText="Subscribed" offText="Free" />
         </div>
       </div>

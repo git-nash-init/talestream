@@ -196,7 +196,7 @@ function describeAccept(kinds: MediaKind[]) {
   const exts = new Set<string>();
   for (const v of Object.values(ALLOWED_MIME)) if (kinds.includes(v.kind)) exts.add(v.ext.toUpperCase());
   const caps = kinds.map((k) => `${k} up to ${formatBytes(MAX_BYTES[k])}`).join(", ");
-  return `${[...exts].join(", ")} · ${caps}`;
+  return `${[...exts].join(", ")}, ${caps}`;
 }
 
 function KindIcon({ kind }: { kind: MediaKind }) {
@@ -507,18 +507,18 @@ export function UploadDropzone({
         }}
         onDrop={onDrop}
         data-drag={drag || undefined}
-        className="glass glass-sheen group flex min-h-40 cursor-pointer select-none items-center gap-4 overflow-hidden px-6 py-7 text-left transition-transform duration-200 [transition-timing-function:var(--ease)] active:scale-[0.99] sm:min-h-44 sm:px-8"
+        className="panel group flex min-h-40 cursor-pointer select-none items-center gap-4 overflow-hidden px-6 py-7 text-left transition-transform duration-200 [transition-timing-function:var(--ease)] active:scale-[0.99] sm:min-h-44 sm:px-8"
       >
-        {/* dashed inner frame carries the drop state (utilities cannot override the unlayered .glass border) */}
+        {/* dashed inner frame carries the drop state */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-2 rounded-[calc(var(--r-lg)-6px)] border border-dashed border-border transition-[border-color,background-color] duration-200 [transition-timing-function:var(--ease)] group-hover:border-[var(--muted)] group-data-[drag]:border-accent group-data-[drag]:bg-[rgb(var(--tint-a)/0.08)]"
+          className="pointer-events-none absolute inset-2 rounded-[var(--r-sm)] border border-dashed border-border transition-[border-color,background-color] duration-200 [transition-timing-function:var(--ease)] group-hover:border-[var(--muted)] group-data-[drag]:border-accent group-data-[drag]:bg-[rgb(var(--tint-a)/0.08)]"
         />
-        <span className="glass-pill relative flex h-14 w-14 shrink-0 items-center justify-center text-accent transition-transform duration-300 [transition-timing-function:var(--ease)] group-data-[drag]:-translate-y-1">
+        <span className="pill relative flex h-14 w-14 shrink-0 items-center justify-center text-accent transition-transform duration-300 [transition-timing-function:var(--ease)] group-data-[drag]:-translate-y-1">
           <CloudUpload className="h-6 w-6" strokeWidth={1.75} aria-hidden />
         </span>
         <span className="relative flex min-w-0 flex-col gap-1">
-          <span className="font-display text-lg leading-tight text-fg sm:text-xl">
+          <span className="text-lg font-semibold leading-tight text-fg sm:text-xl">
             {drag ? "Drop to upload" : heading}
           </span>
           <span className="text-[15px] text-fg">
@@ -578,10 +578,10 @@ export function UploadDropzone({
                       </p>
                       <p className="text-[13px] tabular-nums text-muted">
                         {it.status === "uploading"
-                          ? `${formatBytes(it.sent)} of ${formatBytes(it.file.size)} · ${pct}%`
+                          ? `${formatBytes(it.sent)} of ${formatBytes(it.file.size)}, ${pct}%`
                           : it.status === "done" && it.media
-                            ? `${formatBytes(it.file.size)} · saved as ${it.media.storedName}`
-                            : `${formatBytes(it.file.size)} · ${STATUS_TEXT[it.status]}`}
+                            ? `${formatBytes(it.file.size)}, saved as ${it.media.storedName}`
+                            : `${formatBytes(it.file.size)}, ${STATUS_TEXT[it.status]}`}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
@@ -589,7 +589,7 @@ export function UploadDropzone({
                         <button
                           type="button"
                           onClick={() => retry(it.key)}
-                          className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-border px-3 text-[14px] font-medium text-fg transition-colors [@media(hover:hover)]:hover:border-[var(--muted)]"
+                          className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-border px-3 text-[14px] font-medium text-fg transition-colors [@media(hover:hover)]:hover:border-[var(--muted)]"
                           aria-label={`Retry ${it.file.name}`}
                         >
                           <RotateCcw className="h-4 w-4" strokeWidth={1.75} aria-hidden />
@@ -599,7 +599,7 @@ export function UploadDropzone({
                       <button
                         type="button"
                         onClick={() => (running || it.status === "queued" ? cancel(it.key) : remove(it.key))}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors [@media(hover:hover)]:hover:text-fg"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--r-sm)] text-muted transition-colors [@media(hover:hover)]:hover:text-fg"
                         aria-label={running || it.status === "queued" ? `Cancel ${it.file.name}` : `Remove ${it.file.name} from the list`}
                       >
                         <X className="h-5 w-5" strokeWidth={1.75} aria-hidden />
@@ -616,8 +616,8 @@ export function UploadDropzone({
                       aria-valuenow={pct}
                     >
                       <div
-                        className="h-full rounded-full bg-accent transition-[width] duration-300 [transition-timing-function:var(--ease)]"
-                        style={{ width: `${it.status === "finishing" ? 100 : pct}%` }}
+                        className="h-full origin-left rounded-full bg-accent transition-transform duration-300 [transition-timing-function:var(--ease)]"
+                        style={{ transform: `scaleX(${it.status === "finishing" ? 1 : pct / 100})` }}
                       />
                     </div>
                   )}

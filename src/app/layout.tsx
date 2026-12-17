@@ -9,6 +9,7 @@ const sans = Anek_Latin({ variable: "--f-sans", subsets: ["latin"], display: "sw
 const deva = Anek_Devanagari({ variable: "--f-deva", subsets: ["devanagari"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://talestream.creatorbyte.in"),
   title: "TaleStream – Audiobooks, Series & Podcasts",
   description: "Stream audiobooks, audio series and short video shows.",
 };

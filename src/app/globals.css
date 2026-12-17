@@ -20,6 +20,8 @@
   --line-strong: #83786f;   /* edges a control needs to be seen by */
   --fg: #f8f3ec;
   --muted: #b5aaa0;
+  --brand: #a81628;         /* logo only, the same in both themes */
+  --brand-ink: #fff0d6;
   --accent: #d3263a;        /* fills, always with --accent-ink on top */
   --accent-hover: #b91c2f;
   --accent-text: #ff6b72;   /* red used as ink on the page */

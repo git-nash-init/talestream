@@ -56,7 +56,7 @@ export default function TopNav() {
       <BrowseStyles />
       <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-4 sm:px-6 lg:h-16 lg:gap-8 xl:gap-10 lg:px-10">
         <Link href="/" aria-label="TaleStream home" className="flex min-h-11 shrink-0 items-center">
-          <Wordmark className="text-2xl min-[360px]:text-[1.75rem]" />
+          <Wordmark className="text-2xl min-[400px]:text-[1.75rem]" markClassName="max-[359px]:hidden" />
         </Link>
 
         <nav aria-label="Browse" className="max-lg:hidden">

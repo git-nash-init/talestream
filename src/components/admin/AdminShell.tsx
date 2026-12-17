@@ -31,7 +31,7 @@ const isActive = (path: string, n: NavItem) => (n.exact ? path === n.href : path
 function Brand() {
   return (
     <Link href="/admin" aria-label="TaleStream admin" className="flex min-h-11 items-center gap-2.5 px-1">
-      <Wordmark className="text-2xl" />
+      <Wordmark className="text-xl" />
       <span className="text-sm text-muted">Admin</span>
     </Link>
   );

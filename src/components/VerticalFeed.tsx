@@ -236,7 +236,7 @@ function Card({
         {/* caption */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-4 pr-[4.75rem] text-white">
           <p className="mb-1 text-sm text-white/85">Part {clip.part}</p>
-          <Link href={`/show/${show.slug}`} className="font-display block text-[1.875rem] leading-none">
+          <Link href={`/show/${show.slug}`} className="font-display block break-words text-[1.875rem] leading-none">
             {show.title}
           </Link>
           <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-white/80">{show.description}</p>

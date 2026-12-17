@@ -95,7 +95,7 @@ function SlotCard({ slot, current }: { slot: SiteImageSlot; current: { mediaId: 
       <div className="flex items-center gap-2 px-3 py-2.5">
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{slot.label}</p>
-          <p className="text-[0.8125rem] text-muted">{current ? "Custom image" : fallback ? "Default image" : "Using generated artwork"}</p>
+          <p className="truncate text-[0.8125rem] text-muted">{current ? "Custom image" : fallback ? "Default image" : "Using generated artwork"}</p>
         </div>
         <button type="button" className="btn btn-ghost !min-h-10 !px-3" onClick={() => setPicker(true)}>
           <ImagePlus size={16} aria-hidden /> {current ? "Change" : "Add"}

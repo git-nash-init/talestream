@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Hanken_Grotesk, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
+import { TimeMachineScroll } from "../components/TimeMachineScroll";
 
 // Display: Fraunces (warm, high-contrast serif) for titles. UI: Hanken Grotesk. Hindi: Noto Sans Devanagari.
 const display = Fraunces({ variable: "--f-display", subsets: ["latin"], axes: ["opsz"], display: "swap" });
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TimeMachineScroll />
+        {children}
+      </body>
     </html>
   );
 }
